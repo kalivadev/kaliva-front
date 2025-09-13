@@ -1,0 +1,44 @@
+.btn-outline {
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -40px;
+        width: 0;
+        height: 100%;
+        background: #fff;
+        transition: 0.2s all ease-in-out;
+        border-radius: 16px;
+    }
+
+    span {
+        z-index: 2;
+    }
+
+    &:hover:before {
+        width: calc(100% + 80px);
+    }
+}
+
+
+.btn-secondary {
+    &:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -40px;
+        width: 0;
+        height: 100%;
+        background: #000;
+        transition: 0.2s all ease-in-out;
+        border-radius: 16px;
+    }
+
+    span {
+        z-index: 2;
+    }
+
+    &:hover:before {
+        width: calc(100% + 80px);
+    }
+}

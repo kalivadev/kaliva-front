@@ -26,6 +26,8 @@ const props = withDefaults(defineProps<Props>(), {
       :class="cn(buttonVariants({ variant, size }), props.class)"
   >
     <Spinner v-if="loading" class="w-4 h-4 mx-auto"/>
-    <slot v-else/>
+    <span class="flex items-center gap-2" v-else>
+      <slot/>
+    </span>
   </Primitive>
 </template>

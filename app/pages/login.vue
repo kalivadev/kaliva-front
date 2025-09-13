@@ -8,7 +8,7 @@
         estate journey
         with us.</p>
       <div class="mt-8 opacity-0" ref="buttonsRef">
-        <Button variant="outline" class="w-full" type="submit">
+        <Button variant="outline" class="w-full btn-outline" type="submit">
           <GoogleIcon class="!w-6 !h-6"/>
           Sign in with Google
         </Button>
