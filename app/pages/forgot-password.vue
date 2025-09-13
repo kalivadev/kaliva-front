@@ -1,6 +1,6 @@
 <template>
   <div class="flex items-center justify-center">
-    <div class="min-w-[560px] max-w-[520px]">
+    <div class="md:min-w-[560px] max-w-[520px]">
       <h4 class="text-4xl font-bold" ref="titleRef">Forgot Your Password?</h4>
       <p class="text-lg mt-2 max-w-xl" ref="descriptionRef">
         Enter the email address linked to your account, and we’ll send<br> you a link to reset your password.
