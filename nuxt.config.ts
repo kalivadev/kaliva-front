@@ -1,0 +1,17 @@
+// https://nuxt.com/docs/api/configuration/nuxt-config
+import tailwindcss from '@tailwindcss/vite'
+
+export default defineNuxtConfig({
+    devtools: {enabled: true},
+    compatibilityDate: '2025-07-15',
+    modules: ['@nuxt/image', '@nuxt/fonts', '@nuxtjs/tailwindcss', 'shadcn-nuxt', '@vueuse/nuxt', 'nuxt-svgo', 'v-gsap-nuxt'],
+    css: ['~/assets/css/tailwind.css', '~/assets/css/style.css'],
+    vite: {
+        plugins: [tailwindcss(),],
+    },
+    shadcn: {
+        prefix: '',
+        componentDir: "./app/components/ui",
+    },
+
+})
