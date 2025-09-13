@@ -1,12 +1,13 @@
 <template>
   <div class="flex items-center justify-center">
     <div class="max-w-[560px]">
-      <h4 class="text-4xl font-bold" ref="titleRef">Welcome Back</h4>
-      <p class="text-lg mt-2 max-w-xl" ref="descriptionRef">Log in to explore properties, manage your favorites, and
+      <h4 class="text-4xl font-bold opacity-0" ref="titleRef">Welcome Back</h4>
+      <p class="text-lg mt-2 max-w-xl opacity-0" ref="descriptionRef">Log in to explore properties, manage your
+        favorites, and
         continue your real
         estate journey
         with us.</p>
-      <div class="mt-8" ref="buttonsRef">
+      <div class="mt-8 opacity-0" ref="buttonsRef">
         <Button variant="outline" class="w-full" type="submit">
           <GoogleIcon class="!w-6 !h-6"/>
           Sign in with Google
@@ -56,10 +57,12 @@ import CInput from '~/components/common/form/CInput.vue'
 import PasswordInput from '~/components/common/form/PasswordInput.vue'
 import GoogleIcon from '~/components/icons/GoogleIcon.vue'
 import gsap from "gsap";
+import transitionConfig from '~/helpers/transitionConfig'
 
 definePageMeta({
   layout: 'auth',
   title: "Login",
+  pageTransition: transitionConfig,
 })
 
 const loading = ref(false)
@@ -82,7 +85,6 @@ const Login = () => {
 
 // Handle component mounting
 onMounted(async () => {
-  await nextTick()
   animate()
 })
 
@@ -94,6 +96,7 @@ const buttonsRef = ref(null)
 function animate() {
   const elements = [titleRef.value, descriptionRef.value, buttonsRef.value,]
   if (elements.every(Boolean)) {
+    gsap.set(elements, {opacity: 0, y: 40})
 
     gsap.set([titleRef.value, descriptionRef.value, buttonsRef.value,], {opacity: 1})
 

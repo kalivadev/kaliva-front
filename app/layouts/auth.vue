@@ -1,6 +1,6 @@
 <template>
   <div class="grid md:grid-cols-2 gap-6 h-screen md:overflow-hidden p-6 md:pr-6 md:p-0 auth">
-    <div class="bg-[url('/auth/background.png')] bg-no-repeat bg-cover bg-center hidden md:block"></div>
+    <div class="bg-[url('/auth/background.png')] bg-no-repeat bg-cover bg-center hidden md:block z-20"></div>
     <slot></slot>
   </div>
 </template>
