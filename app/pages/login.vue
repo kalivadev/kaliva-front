@@ -97,8 +97,7 @@ function animate() {
   const elements = [titleRef.value, descriptionRef.value, buttonsRef.value,]
   if (elements.every(Boolean)) {
     gsap.set(elements, {opacity: 0, y: 40})
-
-    gsap.set([titleRef.value, descriptionRef.value, buttonsRef.value,], {opacity: 1})
+    gsap.set(elements, {opacity: 1})
 
     gsap.timeline()
         .from(titleRef.value, {y: 50, opacity: 0, duration: 0.8, ease: 'power3.out'})

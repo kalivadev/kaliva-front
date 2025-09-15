@@ -1,0 +1,46 @@
+.btn {
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -40px;
+    width: 0;
+    height: 100%;
+    transition: 0.2s all ease-in-out;
+    border-radius: 16px;
+  }
+
+  span {
+    z-index: 2;
+  }
+
+  &:hover:before {
+    width: calc(100% + 80px);
+  }
+}
+
+.btn-outline {
+  &:before {
+    background: #fff;
+  }
+}
+
+
+.btn-secondary {
+  &:before {
+    background: #000;
+  }
+}
+
+
+body {
+  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg") 2 0,
+  auto;
+}
+
+a,
+button, .cursor-custom {
+  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg") 12 0,
+  pointer;
+}
+
