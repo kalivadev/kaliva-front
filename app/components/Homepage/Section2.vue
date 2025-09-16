@@ -21,7 +21,7 @@
 
     <img
         ref="ipadImg"
-        src="/homepage/ipad.png"
+        src="/homepage/Ipad.png"
         class="z-20 opacity-0 absolute bottom-0 left-1/2 -translate-x-1/2 mx-auto border-[10px] border-b-0 rounded-br-none rounded-bl-none border-black overflow-hidden rounded-[46px] mt-[116px]"
         alt="ipad"
     />
