@@ -13,5 +13,10 @@ export default defineNuxtConfig({
         prefix: '',
         componentDir: "./app/components/ui",
     },
-
+    vgsap: {
+        presets: [],
+        breakpoint: 768,
+        scroller: '',
+        composable: true
+    }
 })

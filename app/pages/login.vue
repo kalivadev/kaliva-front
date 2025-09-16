@@ -104,8 +104,6 @@ function animate() {
         .from(descriptionRef.value, {y: 30, opacity: 0, duration: 0.7, ease: 'power3.out'}, '-=0.4')
         .from(buttonsRef.value, {y: 20, opacity: 0, duration: 0.6, ease: 'power3.out'}, '-=0.3')
 
-  } else {
-    console.warn('Refs not ready for animation.')
   }
 }
 </script>

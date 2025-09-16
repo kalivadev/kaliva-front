@@ -25,8 +25,14 @@ const {toggleTransitionComplete} = useTransitionComposable();
 
 
 // Initialize the smooth scroll plugin
+
+
 onBeforeMount(() => {
+  const wrapper = document.querySelector('#wrapper');
+  const content = document.querySelector('#content');
   ScrollSmoother.create({
+    wrapper: wrapper,
+    content: content,
     smooth: 2,
     effects: true,
     normalizeScroll: true
@@ -58,11 +64,15 @@ router.beforeEach(() => {
     <Meta content="Kaliva app" name="description"/>
   </Head>
   <Body>
-  <NuxtLoadingIndicator/>
-  <Toaster richColors position="top-right"/>
-  <NuxtLayout>
-    <NuxtPage/>
-  </NuxtLayout>
+  <div id="wrapper">
+    <div id="content" class="snap-y snap-mandatory">
+      <!--    <NuxtLoadingIndicator/>-->
+      <Toaster richColors position="top-right"/>
+      <NuxtLayout>
+        <NuxtPage/>
+      </NuxtLayout>
+    </div>
+  </div>
   </Body>
   </Html>
 </template>
