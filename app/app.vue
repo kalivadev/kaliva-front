@@ -16,7 +16,7 @@ const title = computed(() =>
 );
 
 
-if (process.client) {
+  if (process.client) {
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
   gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
 }
