@@ -96,6 +96,7 @@
     <Section2/>
     <Section3/>
   </div>
+
 </template>
 
 <script setup>
@@ -107,6 +108,7 @@ import EyeLock from '~/components/icons/EyeLock.vue'
 import HeroMenu from '~/components/HeroMenu.vue'
 import Section2 from "~/components/Homepage/Section2.vue";
 import Section3 from "~/components/Homepage/Section3.vue";
+
 
 const router = useRouter()
 const isPageLoading = useState('isPageLoading', () => true)

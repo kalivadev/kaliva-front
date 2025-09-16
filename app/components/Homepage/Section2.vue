@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="min-h-screen  py-20 font-secondary ">
+  <section ref="section" class="min-h-screen py-20 font-secondary">
     <h1 ref="headline1" class="opacity-0 translate-y-10 text-[80px] max-w-5xl text-center mx-auto leading-[80px]">
       les meilleures opportunités sont
       <span class="font-bold">invisibles.</span>
@@ -30,6 +30,7 @@
         ref="bgBox"
         class="absolute opacity-0 container left-1/2 -translate-x-1/2 bottom-0 w-full bg-[#E9E9E9] h-[362px] rounded-3xl z-10"
     ></div>
+    <CircleArrowDown stroke-width="1px" size="68px" class="absolute animate-bounce right-12 bottom-6"/>
   </section>
 </template>
 
@@ -37,6 +38,7 @@
 import { onMounted, ref } from "vue";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CircleArrowDown } from "lucide-vue-next";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -53,12 +55,11 @@ const bgBox = ref(null)
 onMounted(() => {
   gsap.set([ipadImg.value, bgBox.value], {opacity: 0})
 
-
   gsap.timeline({
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=150%",
+      end: "+=120%",
       pin: true,
       scrub: true,
     }
