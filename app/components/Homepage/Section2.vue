@@ -51,6 +51,7 @@ const bgBox = ref(null)
 onMounted(() => {
   gsap.set([ipadImg.value, bgBox.value], {opacity: 0})
 
+
   gsap.timeline({
     scrollTrigger: {
       trigger: section.value,
