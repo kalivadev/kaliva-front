@@ -1,5 +1,5 @@
 <template>
-  <section class="mt-40 py-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
+  <section class="mt-40 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
     <div class="container">
       <div class="flex gap-8">
         <h1 class="text-6xl leading-[70px] max-w-lg">
@@ -67,7 +67,7 @@
       </div>
     </div>
 
-
+    <Footer/>
   </section>
 </template>
 <script setup lang="ts">
@@ -85,6 +85,7 @@ import CInput from "~/components/common/form/CInput.vue";
 import {email, helpers, required} from "@vuelidate/validators";
 import {ArrowRight} from 'lucide-vue-next'
 import {Textarea} from '@/components/ui/textarea'
+import Footer from "~/components/homepage/Footer.vue";
 
 const loading = ref(false)
 const form = ref({
