@@ -89,7 +89,6 @@ const startSection2 = () => {
     },
   });
 
-  // 🔹 Phase 1: Grow the container
   tl.to(imagesContainerRef.value, {
     margin: 0,
     top: '50%',

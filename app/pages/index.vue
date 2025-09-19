@@ -115,9 +115,9 @@ import HeroDescription from '~/components/icons/HeroDescription.vue'
 import Five from '~/components/icons/Five.vue'
 import EyeLock from '~/components/icons/EyeLock.vue'
 import HeroMenu from '~/components/HeroMenu.vue'
-import Section2 from "~/components/Homepage/Section2.vue";
-import Section3 from "~/components/Homepage/Section3.vue";
-import RotatingFive from "~/components/Homepage/RotatingFive.vue";
+import Section2 from "~/components/homepage/Section2.vue";
+import Section3 from "~/components/homepage/Section3.vue";
+import RotatingFive from "~/components/homepage/RotatingFive.vue";
 import Section4 from "~/components/homepage/Section4.vue";
 import Section5 from "~/components/homepage/Section5.vue";
 import Section6 from "~/components/homepage/Section6.vue";
