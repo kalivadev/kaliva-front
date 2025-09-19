@@ -43,7 +43,7 @@
       </aside>
       <!-- hero content -->
       <div
-          class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-none"
+          class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
           ref="heroSection" @click="router.push('/signup')" @mouseenter="setUpCursor">
         <!-- custom cursor button  -->
 
@@ -67,13 +67,13 @@
 
             <!-- top bar -->
             <div
-                class="bg-black group-hover:bg-[#555] h-0.5 w-20 transition-all ease-in-out origin-center"
+                class="bg-black group-hover:bg-[#555] h-0.5 w-20 transition-all ease-in-out origin-center "
                 :class="[showMenu ? 'rotate-45 translate-y-3.5' : 'rotate-0 translate-y-0']"
             ></div>
 
             <!-- bottom bar -->
             <div
-                class="bg-black group-hover:bg-[#555] h-0.5 w-20 mt-7 transition-all ease-in-out origin-center"
+                class="bg-black group-hover:bg-[#555] h-0.5 w-20 transition-all ease-in-out origin-center mt-7"
                 :class="[showMenu ? '-rotate-45 -translate-y-3.5' : 'rotate-0 translate-y-0']"
             ></div>
           </div>
@@ -84,8 +84,8 @@
         </div>
         <div class="text-center">
           <!--          animate-rotate-y-->
-          <Five class="mx-auto "/>
-          <h1 class="text-6xl font-secondary mt-10" v-gsap.whenVisible.from="{ opacity: 0, x: -32 }">opportunités</h1>
+          <RotatingFive/>
+          <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
           <h1 class="text-6xl font-secondary font-bold">off market</h1>
           <EyeLock class="mx-auto mt-6"/>
         </div>
@@ -95,6 +95,15 @@
 
     <Section2/>
     <Section3/>
+    <Section4/>
+    <Section5/>
+    <Section6/>
+    <Section7/>
+    <Section8/>
+    <Section9/>
+    <Section10/>
+    <Section11/>
+    <Section12/>
   </div>
 
 </template>
@@ -108,6 +117,16 @@ import EyeLock from '~/components/icons/EyeLock.vue'
 import HeroMenu from '~/components/HeroMenu.vue'
 import Section2 from "~/components/Homepage/Section2.vue";
 import Section3 from "~/components/Homepage/Section3.vue";
+import RotatingFive from "~/components/Homepage/RotatingFive.vue";
+import Section4 from "~/components/homepage/Section4.vue";
+import Section5 from "~/components/homepage/Section5.vue";
+import Section6 from "~/components/homepage/Section6.vue";
+import Section7 from "~/components/homepage/Section7.vue";
+import Section8 from "~/components/homepage/Section8.vue";
+import Section9 from "~/components/homepage/Section9.vue";
+import Section10 from "~/components/homepage/Section10.vue";
+import Section11 from "~/components/homepage/Section11.vue";
+import Section12 from "~/components/homepage/Section12.vue";
 
 
 const router = useRouter()
@@ -315,7 +334,7 @@ const setUpCursor = () => {
     gsap.to(cursor, {
       x,
       y,
-      duration: 0.6,
+      duration: 2,
       ease: "power3.out",
     });
   };
@@ -326,15 +345,15 @@ const setUpCursor = () => {
 
   section.addEventListener("mouseleave", () => {
     const rect = section.getBoundingClientRect();
-    const centerX = rect.width / 2 - cursor.offsetWidth / 2;
-    const centerY = rect.height / 2 - cursor.offsetHeight / 2;
+    const centerX = rect.width / 2 - 100;
+    const centerY = rect.height / 2 - 100;
 
     // 🔹 Smoothly move to center and stay there
     gsap.to(cursor, {
       x: 400,
       y: centerY + 100,
-      duration: 0.6,
-      ease: "power3.inOut",
+      duration: 2,
+      ease: "power3.out",
 
     });
   });
@@ -344,7 +363,6 @@ const setUpCursor = () => {
   // 🔹 When hovering menuIcon → grow cursor
   menuIcon.addEventListener("mouseenter", () => {
     gsap.to(cursor, {
-      scale: 0,   // increase size
       duration: 0.3,
       ease: "power2.out",
     });

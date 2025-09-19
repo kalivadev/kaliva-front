@@ -1,5 +1,5 @@
 <template>
-  <section class="container py-20 font-secondary">
+  <section class="container mt-40 py-20 font-secondary">
     <Badge class="rounded-full mx-auto flex">
       <SheildIcon/>
       À propos de KΛLIVΛ

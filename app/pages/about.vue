@@ -1,72 +1,57 @@
 <template>
-  <div class="h-screen"></div>
-  <div class="bg-foreground text-background">
-    <section ref="section" class="container py-20 font-secondary">
-      <Badge ref="badgeRef" class="rounded-full mx-auto flex opacity-0">
-        <SheildIcon/>
-        À propos de KΛLIVΛ
-      </Badge>
-
-      <h1 ref="titleRef" class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0">
-        chez KΛLIVΛ, nous pensons <br> que l’immobilier <span class="font-bold">mérite mieux.</span>
-      </h1>
-
-
-      <div class="grid grid-cols-3 gap-15 mt-20">
-        <div v-for="(card, index) in cards " :key="index" class="text-[40px]">
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">0{{ index + 1 }}</h1>
-          <h1 class="mt-15 leading-[50px]">
-            <span class="font-bold">mieux</span> {{ card }}
-          </h1>
+  <section class="mt-40 py-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white border-t border-white/15">
+    <div class="container py-[112px]">
+      <div class="grid grid-cols-3">
+        <h1 class="text-lg max-w-lg">Kaliva a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
+          et transparent. Nous
+          connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
+          commissions inutiles.</h1>
+        <div class="mx-auto">
+          <h1 class="font-bold text-lg">navigation</h1>
+          <div class="mt-8 ">
+            <ul class="mt-4 space-y-2">
+              <li>
+                <NuxtLink to="/" class="hover:underline">Accueil</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink to="/about" class="hover:underline">À propos</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink to="/resources" class="hover:underline">investisseurs</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink to="/contact" class="hover:underline">Propriétaires</NuxtLink>
+              </li>
+              <li>
+                <NuxtLink to="/contact" class="hover:underline">Contact</NuxtLink>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="mx-auto">
+          <h1 class="font-bold text-lg">Contact</h1>
+          <div class="mt-8">
+            <h5>+xx xxxx xxxxx</h5>
+            <h5>hello@kaliva.com</h5>
+          </div>
+          <div class="mt-8">
+            <h5 class="text-lg">Suivez nous</h5>
+            <div class="flex items-center gap-4 mt-2">
+              <InstagramIcon/>
+              <XIcon/>
+              <YoutubeIcon/>
+            </div>
+          </div>
         </div>
       </div>
-
-      <div
-          class="mt-[140px] rounded-3xl bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center">
-        <h1 class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]">
-          <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter directement les propriétaires et
-          les
-          investisseurs sérieux, sans intermédiaire, sans pourcentage, et sans perte de valeur.
-        </h1>
-      </div>
-    </section>
-  </div>
-  <div class="h-screen"></div>
+    </div>
+    <FooterText class="w-full h-auto px-6"/>
+  </section>
 </template>
+
 <script setup lang="ts">
-import gsap from "gsap";
-import SheildIcon from "~/components/icons/SheildIcon.vue";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
-import {onMounted} from "vue";
-
-if (process.client) {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-const cards = ref([
-  'qu’un système opaque, long, et coûteux.',
-  'qu’une commission calculée sur votre succès.',
-  'qu’une simple vitrine digitale sans sélection.',
-])
-
-const section = ref(null)
-const badgeRef = ref(null)
-const titleRef = ref(null)
-
-
-onMounted(() => {
-  gsap.timeline({
-    scrollTrigger: {
-      trigger: section.value,
-      start: "top top",
-      end: "+=100%",
-      pin: true,
-      scrub: true,
-    }
-  })
-      .to(badgeRef.value.$el, {y: 0, opacity: 1, duration: 0.5, ease: "power3.out"})
-      .to(titleRef.value, {y: 0, opacity: 1, duration: 0.5, ease: "power3.out"}, "-=0.4")
-
-})
-
+import InstagramIcon from "~/components/icons/InstagramIcon.vue";
+import XIcon from "~/components/icons/XIcon.vue";
+import YoutubeIcon from "~/components/icons/YoutubeIcon.vue";
+import FooterText from "~/components/icons/FooterText.vue";
 </script>
