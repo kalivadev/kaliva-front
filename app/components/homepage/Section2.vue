@@ -29,7 +29,9 @@
             class="z-20 w-full object-cover snap-center flex-shrink-0"
             alt="ipad"
         />
-
+        <h1 ref="kalivaRef"
+            class="text-9xl font-bold absolute top-[40%] left-1/2 -translate-1/2 z-20 translate-y-10 opacity-0">
+          KΛLIVΛ</h1>
       </div>
     </section>
   </div>
@@ -50,6 +52,7 @@ const ctaBtn = ref(null);
 const imagesContainerRef = ref(null);
 const ipadImg = ref(null)
 const section2 = ref(null)
+const kalivaRef = ref(null)
 
 onMounted(() => {
   // gsap.set(imagesContainerRef.value, {left: '50%', translateX: '-50%',})
@@ -81,10 +84,9 @@ const startSection2 = () => {
     scrollTrigger: {
       trigger: section2.value,
       start: "top top",
-      end: "+=150%",
+      end: "+=200%",
       pin: true,
       scrub: true,
-
     },
   });
 
@@ -94,10 +96,12 @@ const startSection2 = () => {
     height: '100%',
     border: '0',
     borderRadius: '0',
-    duration: 0.3,
-
-    ease: "power2.out"
-  });
+    duration: 0.8,
+  }).to(kalivaRef.value, {
+    opacity: 1,
+    duration: 0.7,
+    y: 0
+  }).to({}, {duration: 0.5})
 
 
 };

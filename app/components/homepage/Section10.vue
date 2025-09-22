@@ -49,6 +49,6 @@
   </section>
 </template>
 <script setup lang="ts">
-
+import HandGive from "~/components/icons/HandGive.vue";
 import {Check as TickIcon} from "lucide-vue-next";
 </script>

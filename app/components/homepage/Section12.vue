@@ -26,7 +26,7 @@
           <div class="max-w-2xl bg-white rounded-2xl text-black p-6">
 
             <CForm class="space-y-7  [&_label]:mb-4 font-medium text-muted-foreground" :initialValues="form"
-                   :onSubmit="Login" :schema="schema">
+                   :schema="schema">
               <CField label="Nom complet" name="email">
                 <CInput class="border-0 bg-[#F6F7F6] rounded-full " v-model="form.email" placeholder="Votre nom"
                         type="text"/>

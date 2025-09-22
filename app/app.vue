@@ -21,6 +21,7 @@ if (process.client) {
 }
 
 const {toggleTransitionComplete} = useTransitionComposable();
+const isPageLoading = useState('isPageLoading')
 
 
 // Initialize the smooth scroll plugin
@@ -48,7 +49,7 @@ onMounted(async () => {
   </Head>
   <Body>
   <div id="wrapper">
-    <div id="content" class="snap-y snap-mandatory">
+    <div id="content" class="snap-y snap-mandatory" :class="{ '!overflow-hidden !h-screen' : isPageLoading}">
       <!--    <NuxtLoadingIndicator/>-->
       <Toaster richColors position="top-right"/>
       <NuxtLayout>

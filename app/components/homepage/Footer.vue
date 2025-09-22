@@ -17,13 +17,13 @@
                 <NuxtLink to="/about" class="hover:underline">À propos</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/resources" class="hover:underline">investisseurs</NuxtLink>
+                <NuxtLink to="/#" class="hover:underline">investisseurs</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/contact" class="hover:underline">Propriétaires</NuxtLink>
+                <NuxtLink to="/#" class="hover:underline">Propriétaires</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/contact" class="hover:underline">Contact</NuxtLink>
+                <NuxtLink to="/#" class="hover:underline">Contact</NuxtLink>
               </li>
             </ul>
           </div>
