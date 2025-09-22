@@ -1,6 +1,5 @@
 <template>
   <div>
-
     <section ref="section" class="min-h-screen py-20 font-secondary">
       <h1 ref="headline1" class="opacity-0 translate-y-10 text-[80px] max-w-5xl text-center mx-auto leading-[80px]">
         les meilleures opportunités sont
@@ -21,9 +20,9 @@
         </NuxtLink>
       </div>
     </section>
-    <section class="-mt-[calc(100vh-40vh)] h-screen" ref="section2">
+    <section class="-mt-[calc(100vh-300px)] h-screen" ref="section2">
       <div ref="imagesContainerRef"
-           class="absolute flex opacity-0 border-[10px] border-black rounded-[46px] overflow-y-hidden overflow-x-auto scrollbar-hide mt-[116px] w-[60%] h-[800px] snap-mandatory snap-x">
+           class="absolute flex opacity-0 border-[10px] border-black rounded-[46px] mt-[116px] w-[60%] h-[800px] left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 overflow-hidden">
         <img
             ref="ipadImg"
             src="/homepage/Ipad.png"
@@ -53,7 +52,7 @@ const ipadImg = ref(null)
 const section2 = ref(null)
 
 onMounted(() => {
-  gsap.set(imagesContainerRef.value, {left: '50%', translateX: '-50%',})
+  // gsap.set(imagesContainerRef.value, {left: '50%', translateX: '-50%',})
 
   const tl = gsap.timeline({
     scrollTrigger: {
@@ -62,7 +61,7 @@ onMounted(() => {
       end: "+=150%",
       pin: true,
       scrub: 2,
-
+      markers: true
     },
   });
 
@@ -82,7 +81,7 @@ const startSection2 = () => {
     scrollTrigger: {
       trigger: section2.value,
       start: "top top",
-      end: "+=250%",
+      end: "+=150%",
       pin: true,
       scrub: true,
 
@@ -91,15 +90,12 @@ const startSection2 = () => {
 
   tl.to(imagesContainerRef.value, {
     margin: 0,
-    top: '50%',
-    translateY: '-50%',
-    left: '50%',
-    translateX: '-50%',
     width: '100%',
     height: '100%',
     border: '0',
     borderRadius: '0',
     duration: 0.3,
+
     ease: "power2.out"
   });
 
