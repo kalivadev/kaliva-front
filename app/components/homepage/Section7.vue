@@ -21,16 +21,19 @@
   </section>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import { onMounted, ref } from "vue";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
-const section = ref<HTMLElement | null>(null);
-const sectionTitle = ref<HTMLElement | null>(null);
-const cardsWrapper = ref<HTMLElement | null>(null);
+
+const section = ref(null);
+const sectionTitle = ref(null);
+const cardsWrapper = ref(null);
 
 const cards = [
   {
@@ -63,7 +66,7 @@ onMounted(() => {
   // Animate section title with scrub
   gsap.fromTo(
       sectionTitle.value,
-      { opacity: 0, y: -50 },
+      {opacity: 0, y: -50},
       {
         opacity: 1,
         y: 0,
@@ -85,7 +88,7 @@ onMounted(() => {
     // Rotate cards from normal → tilted
     gsap.fromTo(
         card,
-        { rotate: 0, opacity: 0 },
+        {rotate: 0, opacity: 0},
         {
           rotate: i % 2 === 0 ? -15 : 15,
           opacity: 1,
@@ -102,7 +105,7 @@ onMounted(() => {
     // Animate inner text
     gsap.fromTo(
         [count, title, desc],
-        { opacity: 0, y: 30 },
+        {opacity: 0, y: 30},
         {
           opacity: 1,
           y: 0,
