@@ -1,163 +1,110 @@
 <template>
-  <div class="bg-white text-black">
+  <section ref="section" class="container mt-40 py-20 font-secondary bg-w">
+    <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
+      <HandGive class="!w-4 !h-4"/>
+      vous êtes propriétaire ?
+    </Badge>
 
+    <h1
+        ref="headline"
+        class="text-[80px] mx-auto leading-[80px] text-center max-w-7xl mt-20 opacity-0 translate-y-10"
+    >
+      Vendre un bien immobilier ne <span class="font-bold">devrait pas être</span> complexe, long ou coûteux.
+    </h1>
 
-    <section class="min-h-screen"></section>
-    <section ref="section" class="container mt-20 py-20 font-secondary">
-      <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
-        <SheildIcon/>
-        À propos de KΛLIVΛ
-      </Badge>
+    <p ref="description" class="mt-8 text-4xl text-center opacity-0 translate-y-10">
+      chez KΛLIVΛ, nous vous redonnons le contrôle.
+    </p>
 
-      <h1
-          ref="headline"
-          class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
-      >
-        chez KΛLIVΛ, nous pensons <br/>
-        que l’immobilier <span class="font-bold">mérite mieux.</span>
-      </h1>
-
-      <div ref="cardsContainer" class="grid grid-cols-3 gap-15 mt-20 opacity-0">
+    <section
+        ref="cardsContainer"
+        class="mt-40 grid grid-cols-3 items-center gap-8 max-w-7xl mx-auto opacity-0"
+    >
+      <div class="flex flex-col justify-between h-full gap-1">
         <div
-            v-for="(card, index) in cards"
-            :key="index"
-            class="text-[40px] opacity-0 translate-y-10"
-            :ref="el => cardsRefs[index] = el"
+            class="border text-center rounded-[24px] px-6 py-4 opacity-0 translate-y-10"
+            ref="card"
         >
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-            0{{ index + 1 }}
-          </h1>
-          <h1 class="mt-15 leading-[50px]">
-            <span class="font-bold">mieux</span> {{ card }}
-          </h1>
+          <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
+          <h1 class="text-2xl font-bold">zéro commission</h1>
+          <p class="mt-5">vous payez un forfait fixe chaque mois. Ce que vous vendez reste à vous, sans aucune
+            restriction.</p>
+        </div>
+        <div
+            class="border text-center rounded-[24px] px-6 py-4 opacity-0 translate-y-10"
+            ref="card"
+        >
+          <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
+          <h1 class="text-2xl font-bold">accès direct aux investisseurs</h1>
+          <p class="mt-5">votre bien est présenté à un réseau privé d’investisseurs qualifiés, sans vitrine publique inutile.</p>
         </div>
       </div>
 
-    </section>
-    <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
-      <div
-          class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
-      >
-        <h1
-            ref="aboutTextRef"
-            class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]"
+      <div>
+        <img src="/homepage/ka.png" alt="ka" class="w-full opacity-0 translate-y-10" ref="centerImage"/>
+      </div>
+
+      <div class="flex flex-col justify-between h-full gap-1">
+        <div
+            class="border text-center rounded-[24px] px-6 py-4 opacity-0 translate-y-10"
+            ref="card"
         >
-          <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
-          directement les propriétaires et les investisseurs sérieux, sans
-          intermédiaire, sans pourcentage, et sans perte de valeur.
-        </h1>
+          <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
+          <h1 class="text-2xl font-bold">discrétion & efficacité</h1>
+          <p class="mt-5">chaque annonce est diffusée en toute confidentialité. Vous recevez des offres fermes
+            d’acheteurs sérieux en un délai limité.</p>
+        </div>
+        <div
+            class="border text-center rounded-[24px] px-6 py-4 opacity-0 translate-y-10"
+            ref="card"
+        >
+          <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
+          <h1 class="text-2xl font-bold">prix de réserve</h1>
+          <p class="mt-5">un prix de réserve est fixé entre vous et KΛLIVΛ. Si atteint, la vente se réalise. Sinon, vous
+            décidez d’accepter ou non.</p>
+        </div>
       </div>
     </section>
-    <section class="min-h-screen"></section>
-  </div>
+  </section>
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted} from "vue";
+import { ref, onMounted } from "vue";
 import gsap from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
-import SheildIcon from "~/components/icons/SheildIcon.vue";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+import HandGive from "~/components/icons/HandGive.vue";
+import { Check as TickIcon } from "lucide-vue-next";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const section = ref<HTMLElement | null>(null);
-const badge = ref<HTMLElement | null>(null);
-const headline = ref<HTMLElement | null>(null);
-const cardsContainer = ref<HTMLElement | null>(null);
-const cardsRefs = ref<HTMLElement[]>([]);
-const bgSection = ref<HTMLElement | null>(null);
-const aboutTextRef = ref<HTMLElement | null>(null);
-
-const cards = ref([
-  "qu’un système opaque, long, et coûteux.",
-  "qu’une commission calculée sur votre succès.",
-  "qu’une simple vitrine digitale sans sélection.",
-]);
+const section = ref(null);
+const badge = ref(null);
+const headline = ref(null);
+const description = ref(null);
+const cardsContainer = ref(null);
+const cards = ref<HTMLElement[]>([]);
+const centerImage = ref(null);
 
 onMounted(() => {
-  // Main section animation
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=1200",
+      end: "+=1500",
       scrub: true,
-      markers: true,
       pin: true,
+      markers: true, // remove in production
     },
   });
 
-  tl.to(badge.value?.$el || badge.value, {
-    y: 0,
-    opacity: 1,
-    duration: 0.6,
-    ease: "power2.out",
-  })
-      .to(
-          headline.value,
-          {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},
-          "-=0.3"
-      )
-      .to(cardsContainer.value, {opacity: 1, duration: 0.1})
-      .to(
-          cardsRefs.value,
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.2,
-            duration: 0.6,
-            ease: "power2.out",
-          },
-          "-=0.2"
-      )
-
-
-  // === Text split + letter animation for aboutTextRef ===
-  const aboutText = aboutTextRef.value;
-  if (aboutText) {
-    const text = aboutText.textContent?.trim() || "";
-    const hasProcessed = aboutText.querySelector(".letter");
-
-    if (!hasProcessed) {
-      // Replace content with wrapped spans
-      aboutText.innerHTML =
-          text
-              .split(" ")
-              .map(
-                  (word) =>
-                      `<span class="word" style="will-change: opacity; display: inline-block;">${word
-                          .split("")
-                          .map(
-                              (letter) =>
-                                  `<span class="letter text-white" style="will-change: opacity; display: inline-block;">${letter}</span>`
-                          )
-                          .join("")}</span>`
-              )
-              .join(" ") + " ";
-
-      const letters = aboutText.querySelectorAll(".letter");
-      gsap.set(letters, {opacity: 0.2});
-
-      gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: bgSection.value,
-              start: "top -10%",
-              end: "+=1600",
-              scrub: 1,
-              pin: true,
-              markers: {startColor: 'pink', endColor: 'pink',}, // remove in production
-            },
-          })
-          .to(letters, {
-            opacity: 1,
-            duration: 1,
-            stagger: 0.02,
-            ease: "power2.out",
-          });
-    }
-  }
+  tl.to(badge.value, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" })
+      .to(headline.value, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, "-=0.3")
+      .to(description.value, { y: 0, opacity: 1, duration: 0.6, ease: "power2.out" }, "-=0.2")
+      .to(cardsContainer.value, { opacity: 1, duration: 0.1 })
+      .to(cards.value, { y: 0, opacity: 1, stagger: 0.3, duration: 1, ease: "power2.out" }, "-=0.2")
+      .to(centerImage.value, { y: 0, opacity: 1, duration: 1, ease: "power2.out" }, "-=0.4");
 });
 </script>

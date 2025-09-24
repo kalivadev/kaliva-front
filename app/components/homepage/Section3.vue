@@ -50,7 +50,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup>
 import {ref, onMounted} from "vue";
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
@@ -60,13 +60,13 @@ if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const section = ref<HTMLElement | null>(null);
-const badge = ref<HTMLElement | null>(null);
-const headline = ref<HTMLElement | null>(null);
-const cardsContainer = ref<HTMLElement | null>(null);
-const cardsRefs = ref<HTMLElement[]>([]);
-const bgSection = ref<HTMLElement | null>(null);
-const aboutTextRef = ref<HTMLElement | null>(null);
+const section = ref(null);
+const badge = ref(null);
+const headline = ref(null);
+const cardsContainer = ref(null);
+const cardsRefs = ref([]);
+const bgSection = ref(null);
+const aboutTextRef = ref(null);
 
 const cards = ref([
   "qu’un système opaque, long, et coûteux.",
@@ -80,7 +80,7 @@ onMounted(() => {
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=1200",
+      end: "+=1600",
       scrub: true,
       markers: true,
       pin: true,
@@ -104,8 +104,8 @@ onMounted(() => {
           {
             y: 0,
             opacity: 1,
-            stagger: 0.2,
-            duration: 0.6,
+            stagger: 0.4,
+            duration: 1.2,
             ease: "power2.out",
           },
           "-=0.2"
