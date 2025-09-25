@@ -1,19 +1,21 @@
 <template>
   <section ref="section" class="container mt-40 py-20 bg-white text-black font-secondary">
-    <h1 ref="sectionTitle" class="text-[62px] font-bold text-center mx-auto">
+    <h1 ref="sectionTitle" class="text-[62px] font-bold text-center mx-auto opacity-0 translate-y-10">
       comment fonctionne KΛLIVΛ ?
     </h1>
-    <div ref="cardsWrapper" class="grid grid-cols-4 mt-20 max-w-7xl mx-auto">
+    <div ref="cardsWrapper" class="grid grid-cols-4 mt-20 max-w-7xl mx-auto opacity-0">
       <div
           v-for="(card, i) in cards"
           :key="i"
-          class="p-8 bg-[#DDDDDD] rounded-4xl"
+          :ref="el => cardRefs[i] = el"
+          class="p-8 bg-[#DDDDDD] rounded-4xl opacity-0 scale-95"
+          :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
       >
         <div class="flex gap-6 items-center">
-          <h1 class="count text-[#B4B4B4] text-6xl font-bold font-tertiary">{{ card.count }}</h1>
-          <h1 class="card-title text-xl font-bold">{{ card.title }}</h1>
+          <h1 :ref="el => countRefs[i] = el" class="count text-[#B4B4B4] text-6xl font-bold font-tertiary opacity-0 translate-y-5">{{ card.count }}</h1>
+          <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold opacity-0 translate-y-5">{{ card.title }}</h1>
         </div>
-        <p class="desc text-xl mt-4">
+        <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 opacity-0 translate-y-5">
           {{ card.desc }}
         </p>
       </div>
@@ -24,16 +26,19 @@
 <script setup>
 import { onMounted, ref } from "vue";
 import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-
 const section = ref(null);
 const sectionTitle = ref(null);
 const cardsWrapper = ref(null);
+const cardRefs = ref([]);
+const countRefs = ref([]);
+const titleRefs = ref([]);
+const descRefs = ref([]);
 
 const cards = [
   {
@@ -49,7 +54,7 @@ const cards = [
   {
     count: "03",
     title: "faites votre offre en toute discrétion.",
-    desc: "chaque offre est transmise au vendeur sans qu’elle soit communiquée sur KALIVA.",
+    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KALIVA.",
   },
   {
     count: "04",
@@ -59,66 +64,51 @@ const cards = [
 ];
 
 onMounted(() => {
-  if (!cardsWrapper.value) return;
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section.value,
+      start: "top top",
+      end: "+=2000",
+      scrub: true,
+      pin: true,
+      markers: true, // remove in production
+    },
+  });
 
-  const cardEls = cardsWrapper.value.querySelectorAll(".p-8");
+  // Section title slides up
+  tl.to(sectionTitle.value, {
+    y: 0,
+    opacity: 1,
+    duration: 0.8,
+    ease: "power2.out"
+  })
 
-  // Animate section title with scrub
-  gsap.fromTo(
-      sectionTitle.value,
-      {opacity: 0, y: -50},
-      {
+      // Cards wrapper fades in
+      .to(cardsWrapper.value, {
         opacity: 1,
-        y: 0,
-        scrollTrigger: {
-          trigger: section.value,
-          start: "top 30%",
-          end: "+=2000",
-          scrub: true,
-        },
-      }
-  );
+        duration: 0.2
+      })
 
-  // Animate each card
-  cardEls.forEach((card, i) => {
-    const count = card.querySelector(".count");
-    const title = card.querySelector(".card-title");
-    const desc = card.querySelector(".desc");
+      // Cards animate in with stagger
+      .to(cardRefs.value, {
+        opacity: 1,
+        scale: 1,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power2.out"
+      }, "-=0.1");
 
-    // Rotate cards from normal → tilted
-    gsap.fromTo(
-        card,
-        {rotate: 0, opacity: 0},
-        {
-          rotate: i % 2 === 0 ? -15 : 15,
-          opacity: 1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            end: "top 30%",
-            scrub: true,
-          },
-        }
-    );
+  // Animate card contents with stagger for each card
+  cardRefs.value.forEach((card, i) => {
+    if (!card) return;
 
-    // Animate inner text
-    gsap.fromTo(
-        [count, title, desc],
-        {opacity: 0, y: 30},
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.1,
-          ease: "none",
-          scrollTrigger: {
-            trigger: card,
-            start: "top 90%",
-            end: "top 30%",
-            scrub: true,
-          },
-        }
-    );
+    tl.to([countRefs.value[i], titleRefs.value[i], descRefs.value[i]], {
+      y: 0,
+      opacity: 1,
+      stagger: 0.1,
+      duration: 0.6,
+      ease: "power2.out"
+    }, `-=${1.5 - (i * 0.2)}`);
   });
 });
 </script>

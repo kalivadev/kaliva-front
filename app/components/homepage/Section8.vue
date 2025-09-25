@@ -46,7 +46,10 @@ import {onMounted, ref} from "vue";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
 
 const section = ref<HTMLElement | null>(null);
 const leftPanel = ref<HTMLElement | null>(null);
