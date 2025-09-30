@@ -38,10 +38,10 @@
               familiales ou
               bureaux professionnels. nous KΛLIVΛ vous aidons à trouver le lieu idéal pour vivre ou investir</p>
             <div class="basis-2/12 relative cornor-btn">
-              <div class="bg-white p-4 rounded-[20px] rounded-tr-none rounded-br-none rounded-bl-none">
+              <div class="bg-white p-4 pr-2 pb-1.5  rounded-[20px] rounded-tr-none rounded-br-none rounded-bl-none">
 
                 <Button
-                    class="rounded-[10px] text-xl font-bold h-14 mx-auto flex ring-2 ring-offset-4 ring-gray-300 z-50 relative">
+                    class="rounded-[10px] text-xl font-bold h-14 w-full flex ring-2 ring-offset-4 ring-gray-300 z-50 relative">
                   explorer nos biens
                 </Button>
               </div>
