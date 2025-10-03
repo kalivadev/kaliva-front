@@ -9,33 +9,28 @@ import Lenis from 'lenis';
 import "vue-sonner/style.css";
 
 const route = useRoute();
-const router = useRouter();
-const nuxtApp = useNuxtApp()
 const title = computed(() =>
     route.meta.title ? `${route.meta.title} | Kaliva` : "Kaliva"
 );
-
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger, ScrollSmoother)
 }
 
 const {toggleTransitionComplete} = useTransitionComposable();
-const isPageLoading = useState('isPageLoading')
 
-
-// Initialize the smooth scroll plugin
 onBeforeMount(() => {
   const lenis = new Lenis({lerp: 0.2});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => {
-    lenis.raf(time * 1000);
+    lenis.raf(time * 300);
   });
   gsap.ticker.lagSmoothing(0);
 })
 
 onMounted(async () => {
   toggleTransitionComplete(true);
+
 })
 
 
@@ -49,12 +44,14 @@ onMounted(async () => {
   </Head>
   <Body>
   <div id="wrapper">
-    <div id="content" class="snap-y snap-mandatory" :class="{ '!overflow-hidden !h-screen' : isPageLoading}">
-      <!--    <NuxtLoadingIndicator/>-->
+    <div id="content">
+      <NuxtLoadingIndicator/>
       <Toaster richColors position="top-right"/>
       <NuxtLayout>
         <NuxtPage/>
       </NuxtLayout>
+
+
     </div>
   </div>
   </Body>

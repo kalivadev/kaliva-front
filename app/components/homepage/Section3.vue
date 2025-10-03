@@ -15,7 +15,7 @@
         que l’immobilier <span class="font-bold">mérite mieux.</span>
       </h1>
 
-      <div ref="cardsContainer" class="grid grid-cols-3 gap-15 mt-20 opacity-0">
+      <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
         <div
             v-for="(card, index) in cards"
             :key="index"
@@ -25,7 +25,7 @@
           <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
             0{{ index + 1 }}
           </h1>
-          <h1 class="mt-15 leading-[50px]">
+          <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
             <span class="font-bold">mieux</span> {{ card }}
           </h1>
         </div>

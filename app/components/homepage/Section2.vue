@@ -1,9 +1,21 @@
 <template>
   <div>
-    <section ref="section" class="min-h-screen py-20 font-secondary">
+    <section ref="section" class="py-20 pb-14 font-secondary">
       <h1 class="text-[80px] max-w-5xl text-center mx-auto leading-[80px]">
-        <span ref="headline1" class="block opacity-0 translate-y-10">
-          les meilleures opportunités
+        <span ref="headline1" class="block">
+           <SplitText
+               v-if="showHeading"
+               text="les meilleures opportunités"
+               :delay="20"
+               :duration="0.3"
+               ease="power3.out"
+               split-type="chars"
+               :from="{ opacity: 0, y: 40 }"
+               :to="{ opacity: 1, y: 0 }"
+               :threshold="0.1"
+               root-margin="-100px"
+               text-align="center"
+           />
         </span>
         <span ref="headline1b" class="block  opacity-0 translate-y-10">
           sont
@@ -23,17 +35,17 @@
         <NuxtLink to="/signup">
           <Button
               variant="outline"
-              class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-6 text-3xl mx-auto flex"
+              class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-6 text-3xl mx-auto flex cursor-target hover:text-white"
           >
             rejoindre KΛLIVΛ
           </Button>
         </NuxtLink>
       </div>
     </section>
-    <section class="-mt-[calc(100vh-300px)] h-screen" ref="section2">
+    <section class="h-screen" ref="section2">
       <div
           ref="imagesContainerRef"
-          class="absolute flex opacity-0 border-[10px] border-black rounded-[46px] mt-[116px] w-[60%] h-[800px] left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 overflow-hidden"
+          class="absolute flex border-[10px] border-black rounded-[46px] w-[60%] h-[80%] left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 overflow-hidden"
       >
         <img
             ref="ipadImg"
@@ -43,9 +55,21 @@
         />
         <h1
             ref="kalivaRef"
-            class="text-9xl font-bold absolute top-[40%] left-1/2 -translate-1/2 z-20 translate-y-10 opacity-0"
+            class="text-9xl font-bold absolute top-[40%] left-1/2 -translate-1/2 z-20"
         >
-          KΛLIVΛ
+
+          <BlurText
+              v-if="showKalivaText"
+              text="KΛLIVΛ"
+              :delay="200"
+              class-name="text-9xl font-bold  text-center"
+              animate-by="letters"
+              direction="top"
+              :threshold="0.1"
+              root-margin="0px"
+              :step-duration="0.35"
+
+          />
         </h1>
       </div>
     </section>
@@ -53,9 +77,12 @@
 </template>
 
 <script setup>
-import {onMounted, ref} from "vue";
+import { onMounted, ref } from "vue";
 import gsap from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import AnimatedContent from "~/components/AnimatedContent/AnimatedContent.vue";
+import SplitText from "~/components/SplitText/SplitText.vue";
+import BlurText from "~/components/BlurText/BlurText.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -71,6 +98,8 @@ const imagesContainerRef = ref(null);
 const ipadImg = ref(null);
 const section2 = ref(null);
 const kalivaRef = ref(null);
+const showKalivaText = ref(false);
+const showHeading = ref(false);
 
 onMounted(() => {
   const tl = gsap.timeline({
@@ -79,17 +108,21 @@ onMounted(() => {
       start: "top 70%",
       end: "+=70%",
       scrub: 2,
-      markers: true,
     },
   });
 
   // Animate first line, then second line, then headline2
-  tl.to(headline1.value, {y: 0, opacity: 1, ease: "power2.out"})
+  tl.to(headline1.value, {
+    y: 0,
+    opacity: 1,
+    ease: "power2.out",
+    onStart: () => (showHeading.value = true),
+    onReverseComplete: () => (showHeading.value = false),
+  })
       .to(headline1b.value, {y: 0, opacity: 1, ease: "power2.out"})
       .to(headline2.value, {y: 0, opacity: 1, ease: "power2.out"})
       .to(headline2b.value, {y: 0, opacity: 1, ease: "power2.out"})
       .to(ctaBtn.value, {y: 0, opacity: 1, ease: "power2.out"})
-      .to(imagesContainerRef.value, {y: 0, opacity: 1, ease: "power2.out"});
 
   startSection2();
 });
@@ -102,10 +135,12 @@ const startSection2 = () => {
       end: "+=200%",
       pin: true,
       scrub: true,
+      markers: true
     },
   });
 
   tl.to(imagesContainerRef.value, {
+    y: 0, opacity: 1, ease: "power2.out",
     margin: 0,
     width: "100%",
     height: "100%",
@@ -114,10 +149,10 @@ const startSection2 = () => {
     duration: 0.8,
   })
       .to(kalivaRef.value, {
-        opacity: 1,
-        duration: 0.7,
-        y: 0,
+        onStart: () => (showKalivaText.value = true),
+        onReverseComplete: () => (showKalivaText.value = false),
       })
       .to({}, {duration: 0.5});
 };
+
 </script>

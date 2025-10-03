@@ -15,13 +15,15 @@
       </div>
 
       <!-- RIGHT (Scroll content) -->
-      <section ref="rightPanel">
+      <div ref="rightPanel">
         <div
             v-for="(step, i) in steps"
             :key="i"
-            class="border-8 border-[#e3e3e3] rounded-4xl rounded-tl-none rounded-bl-none p-10 h-[560px] flex flex-col justify-between   bg-white"
+            class="border-8 border-[#e3e3e3] rounded-4xl rounded-tl-none rounded-bl-none p-10 h-[560px] flex flex-col justify-between bg-white"
         >
-          <h1 class="text-[150px] leading-[150px] text-[#E5E7EB] font-tertiray">
+          <h1
+              class="text-[150px] leading-[150px] text-[#E5E7EB] font-tertiray"
+          >
             {{ step.num }}
           </h1>
           <h6 class="text-6xl">
@@ -36,24 +38,24 @@
             </Button>
           </NuxtLink>
         </div>
-      </section>
+      </div>
     </div>
   </section>
 </template>
 
-<script setup lang="ts">
-import {onMounted, ref} from "vue";
+<script setup>
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+ 
 
+// ✅ Register plugins (CSSPlugin + ScrollTrigger)
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-
-const section = ref<HTMLElement | null>(null);
-const leftPanel = ref<HTMLElement | null>(null);
-const rightPanel = ref<HTMLElement | null>(null);
+const section = ref(null);
+const leftPanel = ref(null);
+const rightPanel = ref(null);
 
 const steps = [
   {num: "01", title: "détecter la bonne opportunité"},
@@ -61,7 +63,9 @@ const steps = [
   {num: "03", title: "optimiser vos rendements"},
 ];
 
-onMounted(() => {
+onMounted(async () => {
+  await nextTick();
+
   if (!section.value || !leftPanel.value || !rightPanel.value) return;
 
   // Pin left panel while right content scrolls
@@ -69,9 +73,9 @@ onMounted(() => {
     trigger: section.value,
     start: "top top",
     end: () =>
-        `+=${rightPanel.value!.scrollHeight - leftPanel.value!.offsetHeight}`,
+        `+=${rightPanel.value.scrollHeight - leftPanel.value.offsetHeight}`,
     pin: leftPanel.value,
-    pinSpacing: false, // prevent extra space after pin
+    pinSpacing: false,
     scrub: false,
   });
 });

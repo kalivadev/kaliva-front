@@ -1,18 +1,19 @@
 <template>
-  <div class="text-4xl space-y-6 text-center" @mouseleave="resetAll">
-    <h1
-        v-for="(link, index) in links"
-        :key="index"
-        ref="itemRefs"
-        class="cursor-custom hover:font-bold"
-        @mouseenter="handleHover(index)"
-    >
-      {{ link.label }}
-    </h1>
+  <div class="text-4xl space-y-6 text-center text-foreground hover:text-foreground/50" @mouseleave="resetAll">
+    <AnimatedContent :delay="0.4 + index * 0.1" v-for="(link, index) in links" :key="index">
+      <h1
+          ref="itemRefs"
+          class="cursor-custom hover:font-bold cursor-target px-8 w-fit mx-auto hover:text-foreground"
+          @mouseenter="handleHover(index)"
+      >
+        {{ link.label }}
+      </h1>
+    </AnimatedContent>
   </div>
 </template>
 <script setup>
 import gsap from 'gsap'
+import AnimatedContent from '~/components/AnimatedContent/AnimatedContent.vue'
 
 const links = [
   {label: 'a propos de kaliva', href: '#about'},
@@ -37,7 +38,7 @@ const handleHover = (hoveredIndex) => {
 
     timeline.to(item, {
       scale,
-      duration: 0.3,
+      duration: 1,
       ease: "back.out(1.7)",
     }, 0)
   })

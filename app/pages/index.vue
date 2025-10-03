@@ -1,109 +1,128 @@
 <template>
-  <div class="bg-foreground text-background min-h-screen " :class="{ 'overflow-hidden !h-screen' : isPageLoading}">
+  <div class="bg-foreground text-background min-h-screen" :class="{ 'overflow-hidden !h-screen' : isPageLoading}">
     <!-- page loader-->
     <div
         v-if="isPageLoading"
         class="fixed inset-0 z-[9999] flex items-center justify-center bg-foreground"
     >
-      <Logo v-show="showLogo" ref="animatedLogo"/>
+      <Logo v-show="showLogo" ref="animatedLogo" class="cursor-target"/>
     </div>
-    <!--hero section -->
+    <!--page loader ends-->
+    <!--HeroSection -->
     <section class="flex min-h-screen relative">
-      <aside class="px-4 py-5 w-[176px] flex flex-col justify-between ">
-        <Logo ref="headerLogo"/>
+      <aside class="px-4 py-5 w-[190px] flex flex-col justify-between ">
+        <Logo class="cursor-target cursor-pointer" ref="headerLogo"/>
         <div>
-          <h1 class="text-3xl opacity-0" ref="titleRef">accedez a un réseau exclusif !</h1>
-          <Button ref="signupRef" variant="outline"
-                  class="rounded bg-gradient-to-b from-black to-[#333] w-full mt-6 opacity-0">
-            rejoindre KALIVA
-          </Button>
-          <Button ref="loginRef" class="rounded lowercase w-full mt-2.5  opacity-0" variant="secondary">SE COnNecTER
-          </Button>
 
-          <nav ref="navRef" class=" opacity-0">
-            <ul
-                class="list-disc pl-5 mt-[120px] lowercase text-muted-foreground space-y-1"
-                @mouseleave="resetAll"
-            >
-              <li
-                  v-for="(city, index) in cities"
-                  :key="city"
-                  ref="itemRefs"
-                  class="cursor-custom hover:text-black"
-                  @mouseenter="handleHover(index)"
-              >
-                {{ city }}
-              </li>
-            </ul>
-          </nav>
+          <template v-if="!isPageLoading">
+            <BlurText
+                text="accedez a un réseau exclusif !"
+                :delay="0"
+                class-name="text-3xl"
+                animate-by="words"
+                direction="top"
+                :threshold="0.1"
+                root-margin="0px"
+                :step-duration="0.35"
+            />
+            <AnimatedContent :delay="0.5">
+              <NuxtLink to="/signup">
+                <Button variant="outline"
+                        class="rounded bg-gradient-to-b from-black to-[#333] w-full hover:text-foreground mt-6">
+                  rejoindre KALIVA
+                </Button>
+              </NuxtLink>
+            </AnimatedContent>
+            <AnimatedContent :delay="0.6">
+              <NuxtLink to="/login">
+                <Button class="rounded lowercase w-full mt-2.5" variant="secondary">SE COnNecTER
+                </Button>
+              </NuxtLink>
+            </AnimatedContent>
+            <AnimatedContent :delay="0.7">
+              <nav>
+                <ul
+                    class="list-disc pl-5 mt-[120px] lowercase text-muted-foreground space-y-2"
+                    @mouseleave="resetAll"
+                >
+                  <li
+                      v-for="(city, index) in cities"
+                      :key="city"
+                      ref="itemRefs"
+                      class=" cursor-pointer hover:text-black cursor-target w-fit text-nowrap leading-tight"
+                      @mouseenter="handleHover(index)"
+                  >
+                    {{ city }}
+                  </li>
+                </ul>
+              </nav>
+            </AnimatedContent>
+          </template>
         </div>
-        <p ref="footerRef" class="border-t pt-1.5 text-sm leading-[14px]  opacity-0">KALIVA -
-          {{ new Date().getFullYear() }} <br>
-          tous droits reserves</p>
+        <AnimatedContent :distance="-100" v-if="!isPageLoading">
+          <p class="border-t pt-1.5 text-sm leading-[14px]">KALIVA -
+            {{ new Date().getFullYear() }} <br>
+            tous droits reserves</p>
+        </AnimatedContent>
       </aside>
       <!-- hero content -->
       <div
           class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
-          ref="heroSection" @click="router.push('/signup')" @mouseenter="setUpCursor">
-        <!-- custom cursor button  -->
-
-        <div class="absolute top-0 left-0" ref="joinButtonCursor">
-          <button
-              class="pointer-events-none relative z-20
-             rounded-full w-[165px] h-[165px] font-bold text-3xl
-             bg-gradient-to-b from-black to-[#333] flex items-center
-             justify-center text-white transition-opacity"
-          >
-            rejoindre <br/> KALIVA
-          </button>
-          <span
-              class="absolute top-0 inline-flex h-full w-full animate-ping rounded-full bg-black opacity-10 z-10"></span>
-        </div>
-
+          ref="heroSection">
         <div @click.stop="toggleMenu($event)">
-          <div ref="menuIconRef" class="absolute right-16 cursor-pointer group p-6 z-40"
-               @mouseenter="showHoverAnimation" @mouseleave="hideHoverAnimation">
-            <div class="absolute inset-0 bg-white origin-bottom scale-y-0" ref="menuBg"></div>
+          <div ref="menuIconRef"
+               class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
+               :class="[showMenu ? '' : 'hover:bg-white']">
 
             <!-- top bar -->
             <div
-                class="bg-black group-hover:bg-[#555] h-0.5 w-20 transition-all ease-in-out origin-center "
-                :class="[showMenu ? 'rotate-45 translate-y-3.5' : 'rotate-0 translate-y-0']"
+                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full "
+                :class="[showMenu ? 'bg-white rotate-45 translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
             ></div>
 
             <!-- bottom bar -->
             <div
-                class="bg-black group-hover:bg-[#555] h-0.5 w-20 transition-all ease-in-out origin-center mt-7"
-                :class="[showMenu ? '-rotate-45 -translate-y-3.5' : 'rotate-0 translate-y-0']"
+                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full mt-7"
+                :class="[showMenu ? 'bg-white -rotate-45 -translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
             ></div>
           </div>
         </div>
         <div @click.stop ref="menuOverlay"
-             class="flex items-center justify-center absolute top-0 left-0 w-full h-full bg-white z-30 cursor-auto opacity-0 pointer-events-none">
-          <HeroMenu/>
+             class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
+          <div class="h-screen w-full absolute top-0 left-0 -z-10">
+            <DarkVeil
+                :hue-shift="200"
+                :noise-intensity="0"
+                :scanline-intensity="3"
+                :speed="2"
+                :scanline-frequency="10"
+                :warp-amount="5"
+                :resolution-scale="1"
+            />
+          </div>
+          <HeroMenu v-if="showMenu"/>
         </div>
-        <div class="text-center">
-          <!--          animate-rotate-y-->
-          <RotatingFive/>
-          <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
-          <h1 class="text-6xl font-secondary font-bold">off market</h1>
-          <EyeLock class="mx-auto mt-6"/>
+        <div class="text-center" v-if="!isPageLoading">
+          <AnimatedContent :delay="0.8">
+            <RotatingText text="5"/>
+          </AnimatedContent>
+          <AnimatedContent :delay="0.9">
+            <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
+          </AnimatedContent>
+          <AnimatedContent :delay="1">
+            <h1 class="text-6xl font-secondary font-bold">off market</h1>
+          </AnimatedContent>
+          <AnimatedContent :delay="1.1">
+            <EyeLock class="mx-auto mt-6"/>
+          </AnimatedContent>
         </div>
-        <HeroDescription/>
+        <FadeContent v-if="!isPageLoading" :delay="1.2">
+          <HeroDescription/>
+        </FadeContent>
       </div>
     </section>
 
-    <Section2/>
-    <Section3/>
-    <Section4/>
-    <Section5/>
-    <Section6/>
-    <Section7/>
-    <Section8/>
-    <Section9/>
-    <Section10/>
-    <Section11/>
-    <Section12/>
+    <ComponentsWrapper v-if="!isPageLoading"/>
   </div>
 
 </template>
@@ -112,21 +131,14 @@
 import Logo from '~/components/icons/Logo.vue'
 import gsap from 'gsap'
 import HeroDescription from '~/components/icons/HeroDescription.vue'
-import Five from '~/components/icons/Five.vue'
 import EyeLock from '~/components/icons/EyeLock.vue'
 import HeroMenu from '~/components/HeroMenu.vue'
-import Section2 from "~/components/homepage/Section2.vue";
-import Section3 from "~/components/homepage/Section3.vue";
-import RotatingFive from "~/components/homepage/RotatingFive.vue";
-import Section4 from "~/components/homepage/Section4.vue";
-import Section5 from "~/components/homepage/Section5.vue";
-import Section6 from "~/components/homepage/Section6.vue";
-import Section7 from "~/components/homepage/Section7.vue";
-import Section8 from "~/components/homepage/Section8.vue";
-import Section9 from "~/components/homepage/Section9.vue";
-import Section10 from "~/components/homepage/Section10.vue";
-import Section11 from "~/components/homepage/Section11.vue";
-import Section12 from "~/components/homepage/Section12.vue";
+import BlurText from '~/components/BlurText/BlurText.vue'
+import AnimatedContent from "~/components/AnimatedContent/AnimatedContent.vue";
+import FadeContent from "~/components/FadeContent/FadeContent.vue";
+import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
+import RotatingText from "~/components/RotatingText.vue";
+import DarkVeil from "~/components/DarkVeil/DarkVeil.vue";
 
 
 const router = useRouter()
@@ -134,21 +146,15 @@ const isPageLoading = useState('isPageLoading', () => true)
 const animatedLogo = ref(null)
 const headerLogo = ref(null)
 const showLogo = ref(false)
-const joinButtonCursor = ref(null)
 const heroSection = ref(null);
 const menuIconRef = ref(null)
 const showMenu = ref(false)
 const menuOverlay = ref(null)
-const menuBg = ref(null)
 
 // Page Load Animation
 onMounted(() => {
   if (isPageLoading.value) {
     startLoadingAnimation()
-  } else {
-    // navigation case → directly animate elements
-    animationElements()
-    setUpCursor()
   }
 })
 
@@ -194,8 +200,7 @@ const startLoadingAnimation = async () => {
                   ease: 'power2.inOut',
                   onComplete: () => {
                     isPageLoading.value = false
-                    animationElements()
-                    setUpCursor()
+
                   },
                 })
               },
@@ -205,61 +210,6 @@ const startLoadingAnimation = async () => {
     )
   }
 }
-
-const titleRef = ref(null)
-const signupRef = ref(null)
-const loginRef = ref(null)
-const navRef = ref(null)
-const footerRef = ref(null)
-
-const animationElements = () => {
-  const elements = [
-    titleRef.value,
-    signupRef.value?.$el,
-    loginRef.value?.$el,
-    navRef.value,
-    footerRef.value,
-  ];
-
-  if (elements.every(Boolean)) {
-    // Reset state
-    gsap.set(elements, {opacity: 0, y: 50, scale: 0.95});
-
-    // Animate in sequence with stagger
-    gsap.timeline({defaults: {ease: "power3.out"}})
-        .to(titleRef.value, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.8,
-        })
-        .to(signupRef.value.$el, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.7,
-        }, "-=0.5") // overlap
-        .to(loginRef.value.$el, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.6,
-        }, "-=0.4")
-        .to(navRef.value, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.5,
-          stagger: 0.1, // each nav item slightly delayed
-        }, "-=0.3")
-        .to(footerRef.value, {
-          opacity: 1,
-          y: 0,
-          scale: 1,
-          duration: 0.4,
-        }, "-=0.2");
-  }
-};
 
 
 const cities = [
@@ -309,100 +259,6 @@ const resetAll = () => {
   })
 }
 
-const setUpCursor = () => {
-  const section = heroSection.value;
-  const cursor = joinButtonCursor.value;
-  const menuIcon = menuIconRef.value
-
-
-  const rect = section.getBoundingClientRect();
-  const centerX = rect.width / 2 - cursor.offsetWidth / 2;
-  const centerY = rect.height / 2 - cursor.offsetHeight / 2;
-
-  // 🔹 Set initial position at center on load
-  gsap.set(cursor, {
-    x: 400,
-    y: centerY + 100,
-    opacity: 1, // hidden until mouse enters
-  });
-
-  const moveCursor = (e) => {
-    const rect = section.getBoundingClientRect();
-    const x = e.clientX - rect.left - cursor.offsetWidth / 2;
-    const y = e.clientY - rect.top - cursor.offsetHeight / 2;
-
-    gsap.to(cursor, {
-      x,
-      y,
-      duration: 2,
-      ease: "power3.out",
-    });
-  };
-
-  section.addEventListener("mouseenter", () => {
-    gsap.to(cursor, {opacity: 1, duration: 0.3});
-  });
-
-  section.addEventListener("mouseleave", () => {
-    const rect = section.getBoundingClientRect();
-    const centerX = rect.width / 2 - 100;
-    const centerY = rect.height / 2 - 100;
-
-    // 🔹 Smoothly move to center and stay there
-    gsap.to(cursor, {
-      x: 400,
-      y: centerY + 100,
-      duration: 2,
-      ease: "power3.out",
-
-    });
-  });
-
-  section.addEventListener("mousemove", moveCursor);
-
-  // 🔹 When hovering menuIcon → grow cursor
-  menuIcon.addEventListener("mouseenter", () => {
-    gsap.to(cursor, {
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  });
-
-  // 🔹 When leaving menuIcon → reset cursor size
-  menuIcon.addEventListener("mouseleave", () => {
-    gsap.to(cursor, {
-      scale: 1,
-      duration: 0.3,
-      ease: "power2.out",
-    });
-  });
-};
-
-const animation = () => {
-  const {top, left, width, height} = document.documentElement.getBoundingClientRect();
-  const x = left + width / 2;
-  const y = top + height / 2;
-  const right = window.innerWidth - left;
-  const bottom = window.innerHeight - top;
-  const maxRadius = Math.hypot(
-      Math.max(left, right),
-      Math.max(top, bottom),
-  );
-
-
-  document.documentElement.animate(
-      {
-        clipPath: [
-          `circle(0px at ${x}px ${y}px)`,
-          `circle(${maxRadius}px at ${x}px ${y}px)`,
-        ],
-      },
-      {
-        duration: 600,
-        easing: 'ease-in-out',
-      }
-  );
-}
 
 const createCircularAnimation = (centerX, centerY, isOpening = true) => {
   const {top, left, width, height} = document.documentElement.getBoundingClientRect();
@@ -461,32 +317,7 @@ const toggleMenu = () => {
   }
 };
 
-const showHoverAnimation = (e) => {
-  const bounds = menuIconRef.value.getBoundingClientRect()
-  const offsetX = e.clientX - bounds.left
-  const offsetY = e.clientY - bounds.top
 
-  // Set transform origin dynamically
-  const percentX = (offsetX / bounds.width) * 100
-  const percentY = (offsetY / bounds.height) * 100
-
-  // Set transform origin at cursor position
-  gsap.set(menuBg.value, {transformOrigin: `${percentX}% ${percentY}%`})
-
-  gsap.to(menuBg.value, {
-    scale: 1,       // grows in both X and Y
-    duration: 0.5,
-    ease: "power3.out",
-  })
-}
-
-const hideHoverAnimation = () => {
-  gsap.to(menuBg.value, {
-    scaleY: 0,
-    duration: 0.4,
-    ease: "power2.in",
-  })
-}
 </script>
 
 

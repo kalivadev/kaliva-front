@@ -25,10 +25,10 @@ const props = withDefaults(defineProps<Props>(), {
       :as="as"
       :as-child="asChild"
       :class="cn(buttonVariants({ variant, size }), props.class)"
+      data-cursor="true"
+
   >
     <Spinner v-if="loading" class="w-4 h-4 mx-auto"/>
-    <span class="flex items-center gap-2" v-else>
-      <slot/>
-    </span>
+    <slot v-else/>
   </Primitive>
 </template>

@@ -3,7 +3,6 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from 'vue'
 import * as THREE from 'three'
 import { TTFLoader } from 'three/examples/jsm/loaders/TTFLoader.js'
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js'

@@ -10,10 +10,10 @@ useHead({
 </script>
 
 <template>
-  <main class="h-screen flex justify-center items-center flex-col container">
+  <main class="h-screen flex justify-center items-center flex-col container cursor-pointer">
     <h1 class="text-4xl font-extrabold mb-5">{{ statusCode }}</h1>
 
-      {{ error }}
+    {{ error }}
 
   </main>
 </template>
