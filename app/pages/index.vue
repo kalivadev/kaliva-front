@@ -65,7 +65,7 @@
             tous droits reserves</p>
         </AnimatedContent>
       </aside>
-      <!-- hero content -->
+      <!-- HeroContent -->
       <div
           class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
           ref="heroSection">
@@ -74,13 +74,13 @@
                class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
                :class="[showMenu ? '' : 'hover:bg-white']">
 
-            <!-- top bar -->
+            <!-- MenuTopBar -->
             <div
                 class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full "
                 :class="[showMenu ? 'bg-white rotate-45 translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
             ></div>
 
-            <!-- bottom bar -->
+            <!-- MenuBottomBar -->
             <div
                 class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full mt-7"
                 :class="[showMenu ? 'bg-white -rotate-45 -translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
@@ -89,7 +89,7 @@
         </div>
         <div @click.stop ref="menuOverlay"
              class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
-          <div class="h-screen w-full absolute top-0 left-0 -z-10">
+          <div v-if="showMenu" class="h-screen w-full absolute top-0 left-0 -z-10">
             <DarkVeil
                 :hue-shift="200"
                 :noise-intensity="0"
