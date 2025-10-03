@@ -13,7 +13,6 @@
       <aside class="px-4 py-5 w-[190px] flex flex-col justify-between ">
         <Logo class="cursor-target cursor-pointer" ref="headerLogo"/>
         <div>
-
           <template v-if="!isPageLoading">
             <BlurText
                 text="accedez a un réseau exclusif !"
@@ -66,60 +65,62 @@
         </AnimatedContent>
       </aside>
       <!-- HeroContent -->
-      <div
-          class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
-          ref="heroSection">
-        <div @click.stop="toggleMenu($event)">
-          <div ref="menuIconRef"
-               class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
-               :class="[showMenu ? '' : 'hover:bg-white']">
+      <FadeContent v-if="!isPageLoading" class-name="w-full h-screen">
+        <div
+            class="bg-[url('/hero/heroBackground.png')] h-full bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
+            ref="heroSection">
+          <div @click.stop="toggleMenu($event)">
+            <div ref="menuIconRef"
+                 class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
+                 :class="[showMenu ? '' : 'hover:bg-white']">
 
-            <!-- MenuTopBar -->
-            <div
-                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full "
-                :class="[showMenu ? 'bg-white rotate-45 translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
-            ></div>
+              <!-- MenuTopBar -->
+              <div
+                  class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full "
+                  :class="[showMenu ? 'bg-white rotate-45 translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
+              ></div>
 
-            <!-- MenuBottomBar -->
-            <div
-                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full mt-7"
-                :class="[showMenu ? 'bg-white -rotate-45 -translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
-            ></div>
+              <!-- MenuBottomBar -->
+              <div
+                  class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full mt-7"
+                  :class="[showMenu ? 'bg-white -rotate-45 -translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
+              ></div>
+            </div>
           </div>
-        </div>
-        <div @click.stop ref="menuOverlay"
-             class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
-          <div v-if="showMenu" class="h-screen w-full absolute top-0 left-0 -z-10">
-            <DarkVeil
-                :hue-shift="200"
-                :noise-intensity="0"
-                :scanline-intensity="3"
-                :speed="2"
-                :scanline-frequency="10"
-                :warp-amount="5"
-                :resolution-scale="1"
-            />
+          <div @click.stop ref="menuOverlay"
+               class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
+            <div v-if="showMenu" class="h-screen w-full absolute top-0 left-0 -z-10">
+              <DarkVeil
+                  :hue-shift="200"
+                  :noise-intensity="0"
+                  :scanline-intensity="3"
+                  :speed="2"
+                  :scanline-frequency="10"
+                  :warp-amount="5"
+                  :resolution-scale="1"
+              />
+            </div>
+            <HeroMenu v-if="showMenu"/>
           </div>
-          <HeroMenu v-if="showMenu"/>
+          <div class="text-center" v-if="!isPageLoading">
+            <AnimatedContent :delay="0.8">
+              <RotatingText text="5"/>
+            </AnimatedContent>
+            <AnimatedContent :delay="0.9">
+              <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
+            </AnimatedContent>
+            <AnimatedContent :delay="1">
+              <h1 class="text-6xl font-secondary font-bold">off market</h1>
+            </AnimatedContent>
+            <AnimatedContent :delay="1.1">
+              <EyeLock class="mx-auto mt-6"/>
+            </AnimatedContent>
+          </div>
+          <FadeContent v-if="!isPageLoading" :delay="1.2">
+            <HeroDescription/>
+          </FadeContent>
         </div>
-        <div class="text-center" v-if="!isPageLoading">
-          <AnimatedContent :delay="0.8">
-            <RotatingText text="5"/>
-          </AnimatedContent>
-          <AnimatedContent :delay="0.9">
-            <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
-          </AnimatedContent>
-          <AnimatedContent :delay="1">
-            <h1 class="text-6xl font-secondary font-bold">off market</h1>
-          </AnimatedContent>
-          <AnimatedContent :delay="1.1">
-            <EyeLock class="mx-auto mt-6"/>
-          </AnimatedContent>
-        </div>
-        <FadeContent v-if="!isPageLoading" :delay="1.2">
-          <HeroDescription/>
-        </FadeContent>
-      </div>
+      </FadeContent>
     </section>
 
     <ComponentsWrapper v-if="!isPageLoading"/>
@@ -139,6 +140,7 @@ import FadeContent from "~/components/FadeContent/FadeContent.vue";
 import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
 import RotatingText from "~/components/RotatingText.vue";
 import DarkVeil from "~/components/DarkVeil/DarkVeil.vue";
+import SplitText from "~/components/SplitText/SplitText.vue";
 
 
 const router = useRouter()
@@ -200,7 +202,6 @@ const startLoadingAnimation = async () => {
                   ease: 'power2.inOut',
                   onComplete: () => {
                     isPageLoading.value = false
-
                   },
                 })
               },

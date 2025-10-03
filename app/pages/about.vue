@@ -1,161 +1,119 @@
 <template>
-  <div>
+  <section class="h-screen"></section>
 
-    <section ref="section" class="container mt-20 py-20 font-secondary">
-      <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
-        <SheildIcon/>
-        À propos de KΛLIVΛ
-      </Badge>
+  <section ref="section" class="py-20 pb-14 font-secondary relative bg-white text-black border-8 border-red-400">
+    <h1 class="text-[80px] max-w-5xl text-center mx-auto leading-[80px] mt-10 border-8 ">
+      <span ref="headline1">
 
-      <h1
-          ref="headline"
-          class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
-      >
-        chez KΛLIVΛ, nous pensons <br/>
-        que l’immobilier <span class="font-bold">mérite mieux.</span>
-      </h1>
+      <SplitText
+          v-if="showHeading"
+          text="les meilleures opportunités"
+          :delay="20"
+          :duration="0.3"
+          ease="power3.out"
+          split-type="chars"
+          :from="{ opacity: 0, y: 40 }"
+          :to="{ opacity: 1, y: 0 }"
+          :threshold="0.1"
+          root-margin="-100px"
+          text-align="center"
+          :class-name="[showHeading ? '' : 'opacity-0']"
+      />
+      </span>
 
-      <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
-        <div
-            v-for="(card, index) in cards"
-            :key="index"
-            class="text-[40px] opacity-0 translate-y-10"
-            :ref="el => cardsRefs[index] = el"
+      <span ref="headline1b" class="block  opacity-0 translate-y-10">
+          sont
+        <span class="font-bold">
+          invisibles.
+        </span>
+        </span>
+    </h1>
+    <h1 class="border-4 border-blue-900" ref="testRef"></h1>
+
+    <h1 ref="headline2" class="opacity-0 translate-y-10 mx-auto mt-6 text-[32px] max-w-3xl text-center">
+      KΛLIVΛ est le cercle privé qui vous donne accès au
+    </h1>
+    <h1 ref="headline2b" class="opacity-0 translate-y-10 mx-auto text-[32px] text-center">
+      marché immobilier caché.
+    </h1>
+    <div ref="ctaBtn" class="opacity-0 translate-y-10">
+      <NuxtLink to="/signup">
+        <Button
+            variant="outline"
+            class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-6 text-3xl mx-auto flex cursor-target hover:text-white"
         >
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-            0{{ index + 1 }}
-          </h1>
-          <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-            <span class="font-bold">mieux</span> {{ card }}
-          </h1>
-        </div>
-      </div>
+          rejoindre KΛLIVΛ
+        </Button>
+      </NuxtLink>
+    </div>
 
-    </section>
-    <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
-      <div
-          class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
-      >
-        <h1
-            ref="aboutTextRef"
-            class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]"
-        >
-          <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
-          directement les propriétaires et les investisseurs sérieux, sans
-          intermédiaire, sans pourcentage, et sans perte de valeur.
-        </h1>
-      </div>
-    </section>
 
-  </div>
+    <div ref="ipadRef"
+         class="flex border-[10px] border-black rounded-[46px] mt-20 w-[60%] h-[800px] mx-auto overflow-hidden opacity-0 translate-y-10">
+      <img
+          src="/homepage/Ipad.png"
+          class="z-20 w-full object-cover"
+          alt="ipad"
+      />
+    </div>
+
+
+  </section>
+  <div class="h-screen"></div>
 </template>
 
 <script setup>
-import { ref, onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SheildIcon from "~/components/icons/SheildIcon.vue";
+import AnimatedContent from "~/components/AnimatedContent/AnimatedContent.vue";
+import SplitText from "~/components/SplitText/SplitText.vue";
+import BlurText from "~/components/BlurText/BlurText.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const section = ref(null);
-const badge = ref(null);
-const headline = ref(null);
-const cardsContainer = ref(null);
-const cardsRefs = ref([]);
-const bgSection = ref(null);
-const aboutTextRef = ref(null);
-
-const cards = ref([
-  "qu’un système opaque, long, et coûteux.",
-  "qu’une commission calculée sur votre succès.",
-  "qu’une simple vitrine digitale sans sélection.",
-]);
+const headline1 = ref(null);
+const headline1b = ref(null);
+const headline2 = ref(null);
+const headline2b = ref(null);
+const ctaBtn = ref(null);
+const ipadRef = ref(null);
+const testRef = ref(null);
+const showHeading = ref(false);
 
 onMounted(() => {
-  // Main section animation
   const tl = gsap.timeline({
     scrollTrigger: {
+      pinnedContainer: section.value,
       trigger: section.value,
       start: "top top",
-      end: "+=1600",
-      scrub: true,
-      markers: true,
+      end: "+=70%",
+      scrub: 2,
       pin: true,
+      markers: true,
+      pinSpacer: true,
+      pinSpacing: true,
+      pinType: "fixed"
     },
   });
 
-  tl.to(badge.value?.$el || badge.value, {
+  // Animate first line, then second line, then headline2
+  tl.to(headline1.value, {
     y: 0,
     opacity: 1,
-    duration: 0.6,
     ease: "power2.out",
+    onStart: () => (showHeading.value = true),
+    onReverseComplete: () => (showHeading.value = false),
   })
-      .to(
-          headline.value,
-          {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},
-          "-=0.3"
-      )
-      .to(cardsContainer.value, {opacity: 1, duration: 0.1})
-      .to(
-          cardsRefs.value,
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.4,
-            duration: 1.2,
-            ease: "power2.out",
-          },
-          "-=0.2"
-      )
-
-
-  // === Text split + letter animation for aboutTextRef ===
-  const aboutText = aboutTextRef.value;
-  if (aboutText) {
-    const text = aboutText.textContent?.trim() || "";
-    const hasProcessed = aboutText.querySelector(".letter");
-
-    if (!hasProcessed) {
-      // Replace content with wrapped spans
-      aboutText.innerHTML =
-          text
-              .split(" ")
-              .map(
-                  (word) =>
-                      `<span class="word" style="will-change: opacity; display: inline-block;">${word
-                          .split("")
-                          .map(
-                              (letter) =>
-                                  `<span class="letter text-white" style="will-change: opacity; display: inline-block;">${letter}</span>`
-                          )
-                          .join("")}</span>`
-              )
-              .join(" ") + " ";
-
-      const letters = aboutText.querySelectorAll(".letter");
-      gsap.set(letters, {opacity: 0.2});
-
-      gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: bgSection.value,
-              start: "top -10%",
-              end: "+=1600",
-              scrub: 1,
-              pin: true,
-              markers: {startColor: 'pink', endColor: 'pink',}, // remove in production
-            },
-          })
-          .to(letters, {
-            opacity: 1,
-            duration: 1,
-            stagger: 0.02,
-            ease: "power2.out",
-          });
-    }
-  }
+      .to(headline1b.value, {y: 0, opacity: 1, ease: "power2.out"})
+      .to(headline2.value, {y: 0, opacity: 1, ease: "power2.out"})
+      .to(headline2b.value, {y: 0, opacity: 1, ease: "power2.out"})
+      .to(ctaBtn.value, {y: 0, opacity: 1, ease: "power2.out"})
+      .to(ipadRef.value, {y: 0, opacity: 1, ease: "power2.out"})
 });
+
+
 </script>

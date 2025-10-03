@@ -1,60 +1,72 @@
 <template>
-  <div>
+  <section ref="section" class="container  py-20 font-secondary h-screen">
+    <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
+      <SheildIcon/>
+      À propos de KΛLIVΛ
+    </Badge>
 
-    <section ref="section" class="container mt-20 py-20 font-secondary">
-      <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
-        <SheildIcon/>
-        À propos de KΛLIVΛ
-      </Badge>
+    <h1
+        ref="headline"
+        class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
+    >
 
-      <h1
-          ref="headline"
-          class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
-      >
-        chez KΛLIVΛ, nous pensons <br/>
-        que l’immobilier <span class="font-bold">mérite mieux.</span>
-      </h1>
 
-      <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
-        <div
-            v-for="(card, index) in cards"
-            :key="index"
-            class="text-[40px] opacity-0 translate-y-10"
-            :ref="el => cardsRefs[index] = el"
-        >
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-            0{{ index + 1 }}
-          </h1>
-          <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-            <span class="font-bold">mieux</span> {{ card }}
-          </h1>
-        </div>
-      </div>
+      <BlurText
+          v-if="showHeadline"
+          text="chez KΛLIVΛ, nous pensons que l’immobilier mérite mieux."
+          :delay="200"
+          class-name="text-[80px] font-semibold text-center justify-center"
+          animate-by="words"
+          direction="top"
+          :threshold="0.1"
+          root-margin="0px"
+          :step-duration="0.35"
+      />
 
-    </section>
-    <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
+      <!--      chez KΛLIVΛ, nous pensons <br/>-->
+      <!--      que l’immobilier <span class="font-bold">mérite mieux.</span>-->
+    </h1>
+
+    <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
       <div
-          class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
+          v-for="(card, index) in cards"
+          :key="index"
+          class="text-[40px] opacity-0 translate-y-10"
+          :ref="el => cardsRefs[index] = el"
+          :class="{ '-mr-5' : index ===2 }"
       >
-        <h1
-            ref="aboutTextRef"
-            class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]"
-        >
-          <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
-          directement les propriétaires et les investisseurs sérieux, sans
-          intermédiaire, sans pourcentage, et sans perte de valeur.
+        <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
+          0{{ index + 1 }}
+        </h1>
+        <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
+          <span class="font-bold">mieux</span> {{ card }}
         </h1>
       </div>
-    </section>
+    </div>
 
-  </div>
+  </section>
+  <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
+    <div
+        class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
+    >
+      <h1
+          ref="aboutTextRef"
+          class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]"
+      >
+        <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
+        directement les propriétaires et les investisseurs sérieux, sans
+        intermédiaire, sans pourcentage, et sans perte de valeur.
+      </h1>
+    </div>
+  </section>
 </template>
 
 <script setup>
-import {ref, onMounted} from "vue";
+import { ref, onMounted } from "vue";
 import gsap from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SheildIcon from "~/components/icons/SheildIcon.vue";
+import BlurText from "~/components/BlurText/BlurText.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -67,6 +79,7 @@ const cardsContainer = ref(null);
 const cardsRefs = ref([]);
 const bgSection = ref(null);
 const aboutTextRef = ref(null);
+const showHeadline = ref(false)
 
 const cards = ref([
   "qu’un système opaque, long, et coûteux.",
@@ -78,12 +91,15 @@ onMounted(() => {
   // Main section animation
   const tl = gsap.timeline({
     scrollTrigger: {
+      pinnedContainer: section.value,
       trigger: section.value,
       start: "top top",
       end: "+=1600",
       scrub: true,
-      markers: true,
       pin: true,
+      anticipatePin: 1,
+      pinType: "transform",
+      pinSpacing: true,
     },
   });
 
@@ -95,7 +111,10 @@ onMounted(() => {
   })
       .to(
           headline.value,
-          {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},
+          {
+            y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => (showHeadline.value = true),
+            onReverseComplete: () => (showHeadline.value = false),
+          },
           "-=0.3"
       )
       .to(cardsContainer.value, {opacity: 1, duration: 0.1})
@@ -146,7 +165,9 @@ onMounted(() => {
               end: "+=1600",
               scrub: 1,
               pin: true,
-              markers: {startColor: 'pink', endColor: 'pink',}, // remove in production
+              anticipatePin: 1,
+              pinType: "transform",
+              pinSpacing: true,
             },
           })
           .to(letters, {

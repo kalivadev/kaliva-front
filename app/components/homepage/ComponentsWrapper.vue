@@ -1,15 +1,15 @@
 <template>
   <Section2/>
   <Section3/>
-<!--  <Section4/>-->
-<!--  <Section5/>-->
-<!--  <Section6/>-->
-<!--  <Section7/>-->
-<!--  <Section8/>-->
-<!--  <Section9/>-->
-<!--  <Section10/>-->
-<!--  <Section11/>-->
-<!--  <Section12/>-->
+  <Section4/>
+  <Section5/>
+  <Section6/>
+  <Section7/>
+  <Section8/>
+  <Section9/>
+  <Section10/>
+  <Section11/>
+  <Section12/>
 </template>
 
 <script setup>

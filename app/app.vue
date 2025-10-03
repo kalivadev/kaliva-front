@@ -23,7 +23,7 @@ onBeforeMount(() => {
   const lenis = new Lenis({lerp: 0.2});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => {
-    lenis.raf(time * 300);
+    lenis.raf(time * 500);
   });
   gsap.ticker.lagSmoothing(0);
 })
