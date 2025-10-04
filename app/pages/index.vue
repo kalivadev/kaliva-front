@@ -27,7 +27,7 @@
             <AnimatedContent :delay="0.5">
               <NuxtLink to="/signup">
                 <Button variant="outline"
-                        class="rounded bg-gradient-to-b from-black to-[#333] w-full hover:text-foreground mt-6">
+                        class="rounded bg-gradient-to-b from-black to-[#333] w-full mt-6 hover:from-white hover:to-white hover:text-black">
                   rejoindre KALIVA
                 </Button>
               </NuxtLink>

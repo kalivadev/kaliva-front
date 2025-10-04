@@ -107,6 +107,9 @@ onMounted(() => {
       scrub: true,
       pin: true,
       markers: true, // remove later
+      anticipatePin: 1,
+      pinType: "transform",
+      pinSpacing: true,
     },
   });
 

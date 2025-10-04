@@ -142,6 +142,9 @@ onMounted(() => {
       scrub: true,
       pin: true,
       markers: true, // remove in production
+      anticipatePin: 1,
+      pinType: "transform",
+      pinSpacing: true,
     },
   });
 
