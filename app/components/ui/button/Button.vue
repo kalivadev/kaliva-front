@@ -26,7 +26,6 @@ const props = withDefaults(defineProps<Props>(), {
       :as-child="asChild"
       :class="cn(buttonVariants({ variant, size }), props.class)"
       data-cursor="true"
-
   >
     <Spinner v-if="loading" class="w-4 h-4 mx-auto"/>
     <slot v-else/>

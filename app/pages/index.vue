@@ -12,6 +12,7 @@
     <section class="flex min-h-screen relative">
       <aside class="px-4 py-5 w-[190px] flex flex-col justify-between ">
         <Logo class="cursor-target cursor-pointer" ref="headerLogo"/>
+
         <div>
           <template v-if="!isPageLoading">
             <BlurText
@@ -26,16 +27,19 @@
             />
             <AnimatedContent :delay="0.5">
               <NuxtLink to="/signup">
-                <Button variant="outline"
-                        class="rounded bg-gradient-to-b from-black to-[#333] w-full mt-6 hover:from-white hover:to-white hover:text-black">
+                <GsapButton variant="outlined"
+                            class="!rounded !border border-black bg-gradient-to-b from-black to-[#333] w-full mt-6 hover:text-black"
+                            type="submit">
                   rejoindre KALIVA
-                </Button>
+                </GsapButton>
               </NuxtLink>
             </AnimatedContent>
+
             <AnimatedContent :delay="0.6">
               <NuxtLink to="/login">
-                <Button class="rounded lowercase w-full mt-2.5" variant="secondary">SE COnNecTER
-                </Button>
+                <GsapButton variant="filled" class="!rounded w-full mt-2" flair-class="bg-black" type="submit">
+                  SE COnNecTER
+                </GsapButton>
               </NuxtLink>
             </AnimatedContent>
             <AnimatedContent :delay="0.7">
@@ -48,7 +52,7 @@
                       v-for="(city, index) in cities"
                       :key="city"
                       ref="itemRefs"
-                      class=" cursor-pointer hover:text-black cursor-target w-fit text-nowrap leading-tight"
+                      class=" cursor-pointer hover:text-blcursor-target w-fit text-nowrap leading-tight"
                       @mouseenter="handleHover(index)"
                   >
                     {{ city }}
@@ -140,7 +144,7 @@ import FadeContent from "~/components/FadeContent/FadeContent.vue";
 import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
 import RotatingText from "~/components/RotatingText.vue";
 import DarkVeil from "~/components/DarkVeil/DarkVeil.vue";
-import SplitText from "~/components/SplitText/SplitText.vue";
+import GsapButton from "~/components/common/GsapButton.vue";
 
 
 const router = useRouter()
