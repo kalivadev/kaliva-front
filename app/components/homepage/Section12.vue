@@ -41,21 +41,13 @@
                 <Textarea class="border-0 bg-[#F6F7F6] rounded-2xl h-40" placeholder="Écrivez votre message" rows="10"/>
               </CField>
 
-                <GsapButton variant="outlined"
-                            class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
-                            type="submit">
-                  rejoindre KΛLIVΛ
-                </GsapButton>
-
-              <Button
+              <GsapButton
                   variant="outlined"
-                  class="rounded-full w-full px-6 h-12 bg-gradient-to-b from-black to-[#333] mt-6 block text-white hover:ring-2 ring-black ring-offset-2"
-              >
-                <div class="w-full flex justify-between items-center">
-                  Envoyer le message
-                  <ArrowRight class="ms-auto"/>
-                </div>
-              </Button>
+                  class="!rounded-full h-12 px-10 mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black ">
+                Envoyer le message
+                <ArrowRight class="ms-auto"/>
+              </GsapButton>
+
             </CForm>
           </div>
         </div>
@@ -97,6 +89,7 @@ import {email, helpers, required} from "@vuelidate/validators";
 import {ArrowRight} from 'lucide-vue-next'
 import {Textarea} from '@/components/ui/textarea'
 import Footer from "~/components/homepage/Footer.vue";
+import GsapButton from '@/components/common/GsapButton.vue'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
