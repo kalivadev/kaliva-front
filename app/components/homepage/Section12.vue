@@ -5,7 +5,8 @@
         <h1 ref="faqTitle" class="text-6xl leading-[70px] max-w-lg opacity-0 translate-x-[-50px]">
           foire aux questions <br> (faq)
         </h1>
-        <div ref="faqCard" class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto opacity-0 translate-x-[50px]">
+        <div ref="faqCard"
+             class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto opacity-0 translate-x-[50px]">
           <Tabs default-value="account" class="w-full ">
             <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2">
               <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-lg">
@@ -24,7 +25,8 @@
 
       <div ref="contactRow" class="flex gap-8 mt-40 opacity-0">
         <div class="flex-1">
-          <div ref="contactForm" class="max-w-2xl bg-white rounded-2xl text-black p-6 opacity-0 translate-y-10 scale-95">
+          <div ref="contactForm"
+               class="max-w-2xl bg-white rounded-2xl text-black p-6 opacity-0 translate-y-10 scale-95">
             <CForm class="space-y-7 [&_label]:mb-4 font-medium text-muted-foreground" :initialValues="form"
                    :schema="schema">
               <CField label="Nom complet" name="email">
@@ -38,6 +40,12 @@
               <CField label="Message" name="email">
                 <Textarea class="border-0 bg-[#F6F7F6] rounded-2xl h-40" placeholder="Écrivez votre message" rows="10"/>
               </CField>
+
+                <GsapButton variant="outlined"
+                            class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
+                            type="submit">
+                  rejoindre KΛLIVΛ
+                </GsapButton>
 
               <Button
                   variant="outlined"
@@ -71,9 +79,9 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import {ref, onMounted} from "vue";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
 import {
   Tabs,
   TabsContent,
@@ -85,9 +93,9 @@ import CForm from "~/components/common/form/CForm.vue";
 import PasswordInput from "~/components/common/form/PasswordInput.vue";
 import CField from "~/components/common/form/CField.vue";
 import CInput from "~/components/common/form/CInput.vue";
-import { email, helpers, required } from "@vuelidate/validators";
-import { ArrowRight } from 'lucide-vue-next'
-import { Textarea } from '@/components/ui/textarea'
+import {email, helpers, required} from "@vuelidate/validators";
+import {ArrowRight} from 'lucide-vue-next'
+import {Textarea} from '@/components/ui/textarea'
 import Footer from "~/components/homepage/Footer.vue";
 
 if (process.client) {
@@ -115,7 +123,7 @@ const schema = {
     email: helpers.withMessage('Type a valid email', email),
     required: helpers.withMessage('Email is required', required)
   },
-  password: { required: helpers.withMessage('Password is required', required) }
+  password: {required: helpers.withMessage('Password is required', required)}
 }
 
 onMounted(() => {
@@ -126,7 +134,6 @@ onMounted(() => {
       end: "+=2500",
       scrub: true,
       pin: true,
-      markers: true, // remove in production
     },
   });
 

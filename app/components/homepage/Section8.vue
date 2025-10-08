@@ -29,13 +29,14 @@
           <h6 class="text-6xl">
             {{ step.title }}
           </h6>
+
+
           <NuxtLink to="/signup">
-            <Button
-                variant="outline"
-                class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-6 text-3xl flex"
-            >
+            <GsapButton variant="outlined"
+                        class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                        type="submit">
               rejoindre KΛLIVΛ
-            </Button>
+            </GsapButton>
           </NuxtLink>
         </div>
       </div>
@@ -46,7 +47,8 @@
 <script setup>
 import gsap from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
- 
+import GsapButton from '@/components/common/GsapButton.vue'
+
 
 // ✅ Register plugins (CSSPlugin + ScrollTrigger)
 if (process.client) {

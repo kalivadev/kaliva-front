@@ -8,12 +8,17 @@
           v-for="(card, i) in cards"
           :key="i"
           :ref="el => cardRefs[i] = el"
-          class="p-8 bg-[#DDDDDD] rounded-4xl opacity-0 scale-95"
+          class="p-8 bg-[#DDDDDD] rounded-4xl opacity-0 scale-95 mt-20"
           :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
       >
         <div class="flex gap-6 items-center">
-          <h1 :ref="el => countRefs[i] = el" class="count text-[#B4B4B4] text-6xl font-bold font-tertiary opacity-0 translate-y-5">{{ card.count }}</h1>
-          <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold opacity-0 translate-y-5">{{ card.title }}</h1>
+          <h1 :ref="el => countRefs[i] = el"
+              class="count text-[#B4B4B4] text-6xl font-bold font-tertiary opacity-0 translate-y-5">{{
+              card.count
+            }}</h1>
+          <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold opacity-0 translate-y-5">{{
+              card.title
+            }}</h1>
         </div>
         <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 opacity-0 translate-y-5">
           {{ card.desc }}
@@ -71,7 +76,6 @@ onMounted(() => {
       end: "+=2000",
       scrub: true,
       pin: true,
-      markers: true, // remove in production
     },
   });
 
@@ -94,6 +98,7 @@ onMounted(() => {
         opacity: 1,
         scale: 1,
         stagger: 0.2,
+        margin: 0,
         duration: 1,
         ease: "power2.out"
       }, "-=0.1");

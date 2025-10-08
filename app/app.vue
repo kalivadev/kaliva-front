@@ -51,7 +51,6 @@ onMounted(async () => {
       <NuxtLayout>
         <NuxtPage/>
       </NuxtLayout>
-
       <TargetCursor :spinDuration="10"/>
     </div>
   </div>

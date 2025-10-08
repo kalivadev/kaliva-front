@@ -6,7 +6,17 @@
     </Badge>
 
     <h1 ref="headline" class="text-[80px] mx-auto leading-[80px] text-center max-w-7xl mt-20 opacity-0 translate-y-10">
-      Vendre un bien immobilier ne <span class="font-bold">devrait pas être</span> complexe, long ou coûteux.
+      <BlurText
+          v-if="showHeading"
+          text="Vendre un bien immobilier ne devrait pas être complexe, long ou coûteux."
+          :delay="200"
+          animate-by="words"
+          direction="top"
+          :threshold="0.1"
+          root-margin="0px"
+          :step-duration="0.35"
+          class-name="justify-center"
+      />
     </h1>
 
     <p ref="subheadline" class="mt-8 text-4xl text-center opacity-0 translate-y-10">
@@ -54,11 +64,12 @@
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import {ref, onMounted} from "vue";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
 import HandGive from "~/components/icons/HandGive.vue";
-import { Check as TickIcon } from "lucide-vue-next";
+import {Check as TickIcon} from "lucide-vue-next";
+import BlurText from "~/components/BlurText/BlurText.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -70,6 +81,8 @@ const headline = ref(null);
 const subheadline = ref(null);
 const featuresGrid = ref(null);
 const centerImage = ref(null);
+const showHeading = ref(false)
+
 
 onMounted(() => {
   const tl = gsap.timeline({
@@ -79,7 +92,6 @@ onMounted(() => {
       end: "+=1500",
       scrub: true,
       pin: true,
-      markers: true, // remove in production
     },
   });
 
@@ -98,7 +110,9 @@ onMounted(() => {
         y: 0,
         opacity: 1,
         duration: 0.8,
-        ease: "power2.out"
+        ease: "power2.out",
+        onStart: () => (showHeading.value = true),
+        onReverseComplete: () => (showHeading.value = false),
       }, "-=0.3")
       .to(subheadline.value, {
         y: 0,

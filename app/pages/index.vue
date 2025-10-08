@@ -1,5 +1,5 @@
 <template>
-  <div class="bg-foreground text-background min-h-screen" :class="{ 'overflow-hidden !h-screen' : isPageLoading}">
+  <div class="bg-foreground text-background min-h-screen">
     <!-- page loader-->
     <div
         v-if="isPageLoading"
@@ -52,8 +52,10 @@
                       v-for="(city, index) in cities"
                       :key="city"
                       ref="itemRefs"
-                      class=" cursor-pointer hover:text-blcursor-target w-fit text-nowrap leading-tight"
+                      class="cursor-pointer hover:text-blcursor-target w-fit text-nowrap leading-tight transition"
+                      :class="{ 'text-black scale-[1.1] font-semibold' : current === index + 1}"
                       @mouseenter="handleHover(index)"
+                      @click="onThumbClick(index)"
                   >
                     {{ city }}
                   </li>
@@ -69,13 +71,30 @@
         </AnimatedContent>
       </aside>
       <!-- HeroContent -->
-      <FadeContent v-if="!isPageLoading" class-name="w-full h-screen">
+      <FadeContent v-if="!isPageLoading" class-name="w-full min-h-screen">
         <div
-            class="bg-[url('/hero/heroBackground.png')] h-full bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
+            class="h-full bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between select-none"
             ref="heroSection">
+
+          <Carousel
+              class="w-full absolute top-0 left-0"
+              :opts="{align: 'start',loop: true,}"
+              :plugins="[Autoplay({delay: 3000,})]"
+              @init-api="setApi"
+          >
+            <CarouselContent class="h-screen w-full ml-0">
+              <CarouselItem class="bg-[url('/hero/heroBackground.png')] blur-3xl  bg-cover w-full pl-0"></CarouselItem>
+              <CarouselItem class="bg-[url('/property-2.png')] blur-3xl  bg-cover  w-full pl-0"></CarouselItem>
+              <CarouselItem class="bg-[url('/hero/heroBackground.png')] blur-3xl bg-cover  w-full pl-0"></CarouselItem>
+              <CarouselItem class="bg-[url('/property-2.png')] blur-3xl  bg-cover  w-full pl-0"></CarouselItem>
+              <CarouselItem class="bg-[url('/hero/heroBackground.png')] blur-3xl bg-cover  w-full pl-0"></CarouselItem>
+            </CarouselContent>
+
+          </Carousel>
+
           <div @click.stop="toggleMenu($event)">
             <div ref="menuIconRef"
-                 class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
+                 class="absolute top-6 right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
                  :class="[showMenu ? '' : 'hover:bg-white']">
 
               <!-- MenuTopBar -->
@@ -92,7 +111,7 @@
             </div>
           </div>
           <div @click.stop ref="menuOverlay"
-               class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
+               class="flex items-center justify-center bg-black absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
             <div v-if="showMenu" class="h-screen w-full absolute top-0 left-0 -z-10">
               <DarkVeil
                   :hue-shift="200"
@@ -111,7 +130,7 @@
               <RotatingText text="5"/>
             </AnimatedContent>
             <AnimatedContent :delay="0.9">
-              <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
+              <h1 class="text-6xl font-secondary">opportunités</h1>
             </AnimatedContent>
             <AnimatedContent :delay="1">
               <h1 class="text-6xl font-secondary font-bold">off market</h1>
@@ -121,7 +140,7 @@
             </AnimatedContent>
           </div>
           <FadeContent v-if="!isPageLoading" :delay="1.2">
-            <HeroDescription/>
+            <HeroDescription class="mb-6 relative"/>
           </FadeContent>
         </div>
       </FadeContent>
@@ -145,6 +164,14 @@ import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
 import RotatingText from "~/components/RotatingText.vue";
 import DarkVeil from "~/components/DarkVeil/DarkVeil.vue";
 import GsapButton from "~/components/common/GsapButton.vue";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from '@/components/ui/carousel'
+import Autoplay from 'embla-carousel-autoplay'
 
 
 const router = useRouter()
@@ -162,6 +189,33 @@ onMounted(() => {
   if (isPageLoading.value) {
     startLoadingAnimation()
   }
+})
+
+const api = ref()
+const totalCount = ref(0)
+const current = ref(0)
+
+
+const setApi = (val) => {
+  api.value = val
+}
+
+const onThumbClick = (index) => {
+  if (!api.value)
+    return
+  api.value.scrollTo(index)
+}
+
+watchOnce(api, (api) => {
+  if (!api)
+    return
+
+  totalCount.value = api.scrollSnapList().length
+  current.value = api.selectedScrollSnap() + 1
+
+  api.on("select", () => {
+    current.value = api.selectedScrollSnap() + 1
+  })
 })
 
 const startLoadingAnimation = async () => {
@@ -244,7 +298,7 @@ const handleHover = (hoveredIndex) => {
 
     timeline.to(item, {
       scale,
-      duration: 0.3,
+      duration: 0.1,
       ease: "back.out(1.7)",
     }, 0)
   })
@@ -298,7 +352,6 @@ const createCircularAnimation = (centerX, centerY, isOpening = true) => {
 const toggleMenu = () => {
   // Get the center point of the menu icon
   const iconRect = menuIconRef.value.getBoundingClientRect();
-  console.log(iconRect)
   const centerX = (iconRect.left - 150) + iconRect.width / 2;
   const centerY = iconRect.top + iconRect.height / 2;
 

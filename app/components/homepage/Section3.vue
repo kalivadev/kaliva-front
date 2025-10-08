@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="container  py-20 font-secondary h-screen">
+  <section ref="section" class="container py-10 font-secondary h-screen flex flex-col items-center justify-center">
     <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
       <SheildIcon/>
       À propos de KΛLIVΛ
@@ -7,10 +7,8 @@
 
     <h1
         ref="headline"
-        class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
+        class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10 min-h-[160px]"
     >
-
-
       <BlurText
           v-if="showHeadline"
           text="chez KΛLIVΛ, nous pensons que l’immobilier mérite mieux."
@@ -22,12 +20,9 @@
           root-margin="0px"
           :step-duration="0.35"
       />
-
-      <!--      chez KΛLIVΛ, nous pensons <br/>-->
-      <!--      que l’immobilier <span class="font-bold">mérite mieux.</span>-->
     </h1>
 
-    <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
+    <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0 w-full">
       <div
           v-for="(card, index) in cards"
           :key="index"
@@ -39,13 +34,24 @@
           0{{ index + 1 }}
         </h1>
         <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-          <span class="font-bold">mieux</span> {{ card }}
+          <SplitText
+              :text="`mieux ${card}`"
+              :delay="0.3"
+              :duration="0.3"
+              ease="power3.out"
+              split-type="chars"
+              :from="{ opacity: 0, y: 40 }"
+              :to="{ opacity: 1, y: 0 }"
+              :threshold="0.1"
+              root-margin="-100px"
+              text-align="left"
+          />
         </h1>
       </div>
     </div>
 
   </section>
-  <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
+  <section ref="bgSection" class="min-h-screen container flex items-center justify-center">
     <div
         class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
     >
@@ -67,6 +73,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SheildIcon from "~/components/icons/SheildIcon.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
+import SplitText from "~/components/SplitText/SplitText.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -94,12 +101,12 @@ onMounted(() => {
       pinnedContainer: section.value,
       trigger: section.value,
       start: "top top",
-      end: "+=1600",
+      end: "+=2000",
       scrub: true,
       pin: true,
-      anticipatePin: 1,
-      pinType: "transform",
       pinSpacing: true,
+      pinSpacer: true,
+      pinType: "transform",
     },
   });
 
@@ -115,7 +122,6 @@ onMounted(() => {
             y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => (showHeadline.value = true),
             onReverseComplete: () => (showHeadline.value = false),
           },
-          "-=0.3"
       )
       .to(cardsContainer.value, {opacity: 1, duration: 0.1})
       .to(
@@ -123,12 +129,11 @@ onMounted(() => {
           {
             y: 0,
             opacity: 1,
-            stagger: 0.4,
+            stagger: 0.6,
             duration: 1.2,
             ease: "power2.out",
           },
-          "-=0.2"
-      )
+      ).to(cardsRefs.value, {duration: 4,},)
 
 
   // === Text split + letter animation for aboutTextRef ===

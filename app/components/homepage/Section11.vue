@@ -1,17 +1,101 @@
 <template>
-  <section ref="section" class="container mt-40 py-20 font-secondary">
+  <section ref="section" class="container mt-40 font-secondary h-screen flex flex-col justify-between">
+    <div></div>
     <h1 ref="mainTitle" class="text-center text-5xl opacity-0 translate-y-10">
-      comment ça fonctionne ?
+      <BlurText
+          v-if="showTitle"
+          text="comment ça fonctionne?"
+          :delay="200"
+          animate-by="words"
+          direction="top"
+          :threshold="0.1"
+          root-margin="0px"
+          :step-duration="0.35"
+          class-name="justify-center"
+      />
     </h1>
+    <div ref="circlesWrapper" class="h-[530px] relative overflow-hidden opacity-0 translate-y-10">
+      <div class="h-[530px] text-center z-10 relative" style="clip-path:circle(57% at 50% 100%)">
+        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
+        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3">
+          <h1 class="text-6xl">01</h1>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <div>
+            <EmailTickIcon class="mx-auto"/>
+            <h1 class="text-2xl font-bold">Contactez-nous</h1>
+            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+          </div>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
+        </div>
+      </div>
+      <div ref="circle2" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full z-20"
+           style="clip-path:circle(57% at 50% 100%)">
+        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
+        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
+          <h1 class="text-6xl">02</h1>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <div>
+            <EmailTickIcon class="mx-auto"/>
+            <h1 class="text-2xl font-bold">Contactez-nous</h1>
+            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+          </div>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
+        </div>
+      </div>
 
-    <!--    a section is missing here-->
+      <div ref="circle3" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20"
+           style="clip-path:circle(57% at 50% 100%)">
+        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
+        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
+          <h1 class="text-6xl">03</h1>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <div>
+            <EmailTickIcon class="mx-auto"/>
+            <h1 class="text-2xl font-bold">Contactez-nous</h1>
+            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+          </div>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
+        </div>
+      </div>
 
+      <div ref="circle4" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20"
+           style="clip-path:circle(57% at 50% 100%)">
+        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
+        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
+          <h1 class="text-6xl">04</h1>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <div>
+            <EmailTickIcon class="mx-auto"/>
+            <h1 class="text-2xl font-bold">Contactez-nous</h1>
+            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+          </div>
+          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
+          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
+        </div>
+      </div>
+
+    </div>
+  </section>
+  <section ref="section2" class="container font-secondary h-screen">
     <div ref="heroCard"
          class="mt-[140px] rounded-3xl bg-[url('/homepage/bg-graphic.png')] bg-cover bg-no-repeat h-[618px] p-10 flex flex-col justify-between opacity-0 scale-95">
 
       <h1 ref="heroTitle"
           class="text-[70px] text-center mx-auto leading-[70px] text-black font-bold opacity-0 translate-y-10">
-        Votre bien. Votre prix. Votre décision
+        <BlurText
+            v-if="showTitle2"
+            text="Votre bien. Votre prix. Votre décision"
+            :delay="200"
+            animate-by="words"
+            direction="top"
+            :threshold="0.1"
+            root-margin="0px"
+            :step-duration="0.35"
+            class-name="justify-center"
+        />
       </h1>
 
       <div ref="heroContent" class="grid grid-cols-2 text-4xl opacity-0">
@@ -23,14 +107,16 @@
         </h1>
       </div>
 
-      <NuxtLink to="/signup">
-        <Button ref="ctaButton"
-                variant="outline"
-                class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-6 text-3xl mx-auto flex opacity-0 translate-y-10"
-        >
-          rejoindre KΛLIVΛ
-        </Button>
-      </NuxtLink>
+
+      <div class="opacity-0 translate-y-10" ref="ctaButton">
+        <NuxtLink to="/signup">
+          <GsapButton variant="outlined"
+                      class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                      type="submit">
+            rejoindre KΛLIVΛ
+          </GsapButton>
+        </NuxtLink>
+      </div>
     </div>
   </section>
 </template>
@@ -39,20 +125,30 @@
 import {ref, onMounted} from "vue";
 import gsap from "gsap";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
-import SheildIcon from "~/components/icons/SheildIcon.vue";
+import SemiCircle from "~/components/icons/SemiCircle.vue";
+import BlurText from "~/components/BlurText/BlurText.vue";
+import EmailTickIcon from "~/components/icons/EmailTickIcon.vue";
+import GsapButton from '@/components/common/GsapButton.vue'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const section = ref(null);
+const section2 = ref(null);
 const mainTitle = ref(null);
+const showTitle = ref(false);
 const heroCard = ref(null);
 const heroTitle = ref(null);
 const heroContent = ref(null);
 const leftText = ref(null);
 const rightText = ref(null);
 const ctaButton = ref(null);
+const circlesWrapper = ref(null);
+const circle2 = ref(null);
+const circle3 = ref(null);
+const circle4 = ref(null);
+const showTitle2 = ref(null);
 
 const cards = ref([
   "qu'un système opaque, long, et coûteux.",
@@ -65,10 +161,9 @@ onMounted(() => {
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=1800",
+      end: "+=8000",
       scrub: true,
       pin: true,
-      markers: true, // remove in production
     },
   });
 
@@ -77,10 +172,39 @@ onMounted(() => {
     y: 0,
     opacity: 1,
     duration: 0.8,
+    ease: "power2.out",
+    onStart: () => (showTitle.value = true),
+    onReverseComplete: () => (showTitle.value = false),
+  }).to(circlesWrapper.value, {
+    y: 0,
+    opacity: 1,
+    duration: 0.8,
     ease: "power2.out"
+  }).to(circle2.value, {
+    rotate: 0, duration: 2, ease: "power2.out"
+  }).to(circle3.value, {
+    rotate: 0, duration: 2, ease: "power2.out"
+  }).to(circle4.value, {
+    rotate: 0, duration: 2, ease: "power2.out"
   })
 
-      // Hero card container scales and fades in
+
+  animateSection2()
+});
+
+const animateSection2 = () => {
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section2.value,
+      start: "top top",
+      end: "+=2000",
+      scrub: true,
+      pin: true,
+    },
+  });
+
+
+  tl
       .to(heroCard.value, {
         opacity: 1,
         scale: 1,
@@ -93,16 +217,20 @@ onMounted(() => {
         y: 0,
         opacity: 1,
         duration: 0.8,
-        ease: "power2.out"
+        ease: "power2.out",
+        onStart: () => {
+          showTitle2.value = true
+        },
+        onReverseComplete: () => {
+          showTitle2.value = false
+        },
       }, "-=0.4")
 
-      // Content container fades in
       .to(heroContent.value, {
         opacity: 1,
         duration: 0.2
       })
 
-      // Left and right text slide in from opposite sides
       .to(leftText.value, {
         x: 0,
         opacity: 1,
@@ -116,12 +244,12 @@ onMounted(() => {
         ease: "power2.out"
       }, "-=0.6")
 
-      // CTA button slides up at the end
       .to(ctaButton.value, {
         y: 0,
         opacity: 1,
         duration: 0.8,
         ease: "power2.out"
       }, "-=0.3");
-});
+
+}
 </script>
