@@ -1,6 +1,6 @@
 <template>
   <ClientOnly>
-<!--    <ThePreloader @loaded="startAnimation"/>-->
+    <ThePreloader @loaded="startAnimation"/>
 
     <div class="bg-white text-black">
       <header class="flex items-center justify-between container py-8 border-b border-black">
@@ -369,7 +369,6 @@ const startAnimation = () => {
     ease: "power2.out"
   })
 
-
 }
 
 
@@ -381,7 +380,7 @@ const headerLinks = ref([
   {label: 'contact', url: '#contact'},
 ])
 
-let navTimeline = gsap.timeline()
+let navTimeline = null
 const handleHover = (itemIndex) => {
   if (navTimeline) navTimeline.kill()
   navTimeline = gsap.timeline()
