@@ -39,6 +39,4 @@ import GridDistortion from "~/components/GridDistortion/GridDistortion.vue";
     box-shadow: inset 0 0 20px 20px #00000000;
   }
 }
-
-
 </style>

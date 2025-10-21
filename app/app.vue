@@ -8,6 +8,12 @@ import gsap from 'gsap';
 import Lenis from 'lenis';
 import "vue-sonner/style.css";
 import TargetCursor from "~/components/TargetCursor/TargetCursor.vue";
+import Cursor from "~/components/common/Cursor.vue";
+import { useBreakpoints, breakpointsTailwind } from "@vueuse/core"
+
+
+const breakpoints = useBreakpoints(breakpointsTailwind)
+const isMobileOrTablet = breakpoints.smaller("lg") // < lg = mobile + tablet
 
 const route = useRoute();
 const title = computed(() =>
@@ -24,13 +30,14 @@ onBeforeMount(() => {
   const lenis = new Lenis({lerp: 0.2});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => {
-    lenis.raf(time * 500);
+    lenis.raf(time * 300);
   });
   gsap.ticker.lagSmoothing(0);
 })
 
 onMounted(async () => {
   toggleTransitionComplete(true);
+
 
 })
 
@@ -51,7 +58,8 @@ onMounted(async () => {
       <NuxtLayout>
         <NuxtPage/>
       </NuxtLayout>
-      <TargetCursor :spinDuration="10"/>
+      <Cursor/>
+      <TargetCursor v-if="!isMobileOrTablet" :spinDuration="10"/>
     </div>
   </div>
   </Body>

@@ -1,8 +1,7 @@
 <template>
-  <section class="h-screen" ref="section">
-
+  <section class="md:h-screen pb-10 md:pb-0" ref="section">
     <div ref="imageContainerRef"
-         class="absolute flex opacity-0 mt-20 border-[10px] border-black rounded-[46px] w-[60%] h-[70%] left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2 overflow-hidden">
+         class="flex border-4 md:border-[10px] border-black rounded-2xl md:rounded-[46px] md:w-[800px] md:h-[600px] md:mx-auto overflow-hidden relative mx-6 ">
       <img
           ref="ipadImg"
           src="/homepage/Ipad.png"
@@ -40,7 +39,11 @@ const textWrapper = ref(false)
 const showKalivaText = ref(false)
 
 onMounted(() => {
-  startAnimation()
+  const mm = gsap.matchMedia();
+
+  mm.add("(min-width: 768px)", () => {
+    startAnimation()
+  })
 });
 
 const startAnimation = () => {
@@ -50,26 +53,29 @@ const startAnimation = () => {
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=400%",
-      pin: true,
+      end: "bottom top",
       scrub: true,
+      pin: true
     },
   });
 
-  tl.to(imageContainerRef.value, {
-    duration: 0.3,
+  tl.to(textWrapper.value, {
     opacity: 1,
-    margin: 0,
-  }).to(textWrapper.value, {
-    opacity: 1,
-    duration: 0.4,
     onStart: () => (showKalivaText.value = true),
     onReverseComplete: () => (showKalivaText.value = false),
-  }).to(imageContainerRef.value, {
+  })
+
+  gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: section.value, start: "top 50%", end: "bottom 90%", scrub: 1,
+        },
+      }).to(imageContainerRef.value, {
     width: '100%',
     height: '100%',
     border: '0',
     borderRadius: '0',
+    duration: 10
   })
 
 

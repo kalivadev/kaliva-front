@@ -1,18 +1,19 @@
 <template>
   <section ref="section" class="mt-40 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
-    <div class="container">
-      <div ref="faqRow" class="flex gap-8 opacity-0">
-        <h1 ref="faqTitle" class="text-6xl leading-[70px] max-w-lg opacity-0 translate-x-[-50px]">
+    <div class="md:container px-4">
+      <div ref="faqRow" class="md:flex gap-8 md:opacity-0">
+        <h1 ref="faqTitle"
+            class="text-3xl md:text-6xl md:leading-[70px] text-center md:text-start md:max-w-lg md:opacity-0 md:translate-x-[-50px]">
           foire aux questions <br> (faq)
         </h1>
         <div ref="faqCard"
-             class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto opacity-0 translate-x-[50px]">
+             class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto md:opacity-0 md:translate-x-[50px] mt-10 md:mt-0">
           <Tabs default-value="account" class="w-full ">
-            <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2">
-              <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-lg">
+            <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2 ">
+              <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
                 Pour les Propriétaires
               </TabsTrigger>
-              <TabsTrigger value="password" class="rounded-4xl h-11 font-semibold text-lg">
+              <TabsTrigger value="password" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
                 Propriétaire
               </TabsTrigger>
             </TabsList>
@@ -23,10 +24,10 @@
         </div>
       </div>
 
-      <div ref="contactRow" class="flex gap-8 mt-40 opacity-0">
+      <div ref="contactRow" class="flex flex-col md:flex-row gap-8 mt-10 md:mt-40 md:opacity-0">
         <div class="flex-1">
           <div ref="contactForm"
-               class="max-w-2xl bg-white rounded-2xl text-black p-6 opacity-0 translate-y-10 scale-95">
+               class="md:max-w-2xl bg-white rounded-2xl text-black p-6 md:opacity-0 md:translate-y-10 md:scale-95">
             <CForm class="space-y-7 [&_label]:mb-4 font-medium text-muted-foreground" :initialValues="form"
                    :schema="schema">
               <CField label="Nom complet" name="email">
@@ -52,11 +53,12 @@
           </div>
         </div>
 
-        <div ref="contactContent" class="max-w-2xl flex flex-col justify-between opacity-0">
-          <h1 ref="contactTitle" class="text-6xl leading-[70px] ml-auto opacity-0 translate-x-[50px]">
+        <div ref="contactContent" class="max-w-2xl flex flex-col justify-between md:opacity-0">
+          <h1 ref="contactTitle"
+              class="text-3xl md:text-6xl md:leading-[70px] font-semibold ml-auto md:opacity-0 md:translate-x-[50px]">
             Prêt à changer les règles de l'immobilier ?
           </h1>
-          <div ref="contactText" class="space-y-12 opacity-0 translate-y-10">
+          <div ref="contactText" class="space-y-6 md:space-y-12 md:opacity-0 md:translate-y-10 mt-10 md:mt-0">
             <p>Que vous souhaitiez vendre votre bien en toute discrétion ou accéder à des opportunités d'investissement
               exclusives, notre équipe est à votre écoute.</p>
             <p>Remplissez le formulaire ci-dessous ou écrivez-nous directement à kaliva@kaliva.ch. Nous nous engageons à
@@ -120,61 +122,66 @@ const schema = {
 }
 
 onMounted(() => {
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section.value,
-      start: "top top",
-      end: "+=2500",
-      scrub: true,
-      pin: true,
-    },
-  });
+  const mm = gsap.matchMedia();
 
-  // FAQ section animations
-  tl.to(faqRow.value, {
-    opacity: 1,
-    duration: 0.2
+  mm.add("(min-width: 768px)", () => {
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.value,
+        start: "top top",
+        end: "+=2500",
+        scrub: true,
+        pin: true,
+      },
+    });
+
+    // FAQ section animations
+    tl.to(faqRow.value, {
+      opacity: 1,
+      duration: 0.2
+    })
+        .to(faqTitle.value, {
+          x: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        }, "-=0.1")
+        .to(faqCard.value, {
+          x: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        }, "-=0.6")
+
+        // Contact section animations
+        .to(contactRow.value, {
+          opacity: 1,
+          duration: 0.2
+        })
+        .to(contactForm.value, {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          duration: 1,
+          ease: "power2.out"
+        }, "-=0.1")
+        .to(contactContent.value, {
+          opacity: 1,
+          duration: 0.2
+        })
+        .to(contactTitle.value, {
+          x: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        }, "-=0.4")
+        .to(contactText.value, {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          ease: "power2.out"
+        }, "-=0.3");
+
   })
-      .to(faqTitle.value, {
-        x: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.1")
-      .to(faqCard.value, {
-        x: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.6")
-
-      // Contact section animations
-      .to(contactRow.value, {
-        opacity: 1,
-        duration: 0.2
-      })
-      .to(contactForm.value, {
-        y: 0,
-        opacity: 1,
-        scale: 1,
-        duration: 1,
-        ease: "power2.out"
-      }, "-=0.1")
-      .to(contactContent.value, {
-        opacity: 1,
-        duration: 0.2
-      })
-      .to(contactTitle.value, {
-        x: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.4")
-      .to(contactText.value, {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.3");
 });
 </script>

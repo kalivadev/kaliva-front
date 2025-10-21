@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="container mt-40 font-secondary h-screen flex flex-col justify-between">
+  <section ref="section" class="md:container mt-40 font-secondary h-screen flex flex-col justify-between">
     <div></div>
     <h1 ref="mainTitle" class="text-center text-5xl opacity-0 translate-y-10">
       <BlurText
@@ -14,8 +14,8 @@
           class-name="justify-center"
       />
     </h1>
-    <div ref="circlesWrapper" class="h-[530px] relative overflow-hidden opacity-0 translate-y-10">
-      <div class="h-[530px] text-center z-10 relative" style="clip-path:circle(57% at 50% 100%)">
+    <div ref="circlesWrapper" class="h-[530px] relative overflow-hidden">
+      <div class="h-[530px] text-center z-10 relative circle-clip-path">
         <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
         <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3">
           <h1 class="text-6xl">01</h1>
@@ -29,48 +29,49 @@
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
         </div>
       </div>
-      <div ref="circle2" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full z-20"
-           style="clip-path:circle(57% at 50% 100%)">
+      <div ref="circle2"
+           class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full z-20 circle-clip-path">
         <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
         <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
           <h1 class="text-6xl">02</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Contactez-nous</h1>
-            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+            <h1 class="text-2xl font-bold">Nous validons ensemble votre annonce</h1>
+            <p class="max-w-xs  mx-auto">Photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
         </div>
       </div>
 
-      <div ref="circle3" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20"
-           style="clip-path:circle(57% at 50% 100%)">
+      <div ref="circle3"
+           class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20 circle-clip-path">
         <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
         <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
           <h1 class="text-6xl">03</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Contactez-nous</h1>
-            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+            <h1 class="text-2xl font-bold">Votre bien est diffusé aux investisseurs KΛLIVΛ</h1>
+            <p class="max-w-xs  mx-auto">Photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
         </div>
       </div>
 
-      <div ref="circle4" class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20"
-           style="clip-path:circle(57% at 50% 100%)">
+      <div ref="circle4"
+           class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20 circle-clip-path">
         <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2"/>
         <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-white">
           <h1 class="text-6xl">04</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Contactez-nous</h1>
-            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+            <h1 class="text-2xl font-bold">Réception des offres et analyses</h1>
+            <p class="max-w-xs  mx-auto">Vous choisissez la meilleure, sans aucune pression si le prix de réserve n’est
+              pas atteint.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -81,10 +82,10 @@
   </section>
   <section ref="section2" class="container font-secondary h-screen">
     <div ref="heroCard"
-         class="mt-[140px] rounded-3xl bg-[url('/homepage/bg-graphic.png')] bg-cover bg-no-repeat h-[618px] p-10 flex flex-col justify-between opacity-0 scale-95">
+         class="mt-[140px] rounded-3xl bg-[url('/homepage/bg-graphic.png')] bg-cover bg-no-repeat h-[618px] md:p-10 flex flex-col justify-between opacity-0 scale-95">
 
       <h1 ref="heroTitle"
-          class="text-[70px] text-center mx-auto leading-[70px] text-black font-bold opacity-0 translate-y-10">
+          class="text-3xl md:text-[70px] text-center mx-auto md:leading-[70px] text-black font-bold opacity-0 translate-y-10">
         <BlurText
             v-if="showTitle2"
             text="Votre bien. Votre prix. Votre décision"
@@ -98,17 +99,17 @@
         />
       </h1>
 
-      <div ref="heroContent" class="grid grid-cols-2 text-4xl opacity-0">
-        <h1 ref="leftText" class="max-w-md opacity-0 translate-x-[-50px]">
+      <div ref="heroContent" class="grid md:grid-cols-2 text-4xl opacity-0 gap-10 md:gap-0 mt-10 md:mt-0">
+        <h1 ref="leftText" class="md:max-w-md opacity-0 translate-x-[-50px]">
           chez KALIVA, vous vendez librement, rapidement et sans perte de valeur en commission.
         </h1>
-        <h1 ref="rightText" class="max-w-md font-bold text-right ml-auto opacity-0 translate-x-[50px]">
+        <h1 ref="rightText" class="md:max-w-md font-bold text-right ml-auto opacity-0 translate-x-[50px]">
           parce que vous êtes celui qui a investi, vous êtes celui qui décide.
         </h1>
       </div>
 
 
-      <div class="opacity-0 translate-y-10" ref="ctaButton">
+      <div class="opacity-0 translate-y-10 text-center md:text-start" ref="ctaButton">
         <NuxtLink to="/signup">
           <GsapButton variant="outlined"
                       class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
@@ -253,3 +254,10 @@ const animateSection2 = () => {
 
 }
 </script>
+<style lang="scss">
+.circle-clip-path {
+  @media (min-width: 768px) {
+    clip-path: circle(57% at 50% 100%)
+  }
+}
+</style>

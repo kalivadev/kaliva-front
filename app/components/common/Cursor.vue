@@ -1,63 +1,90 @@
 <template>
   <div
       ref="cursorRef"
-      class="fixed w-3 h-3 bg-white rounded-full pointer-events-none z-50 flex mix-blend-difference"
+      class="fixed pointer-events-none z-50"
       :class="{ 'opacity-0': !isVisible }"
-      style="transform-origin: center; top:0; left:0;"
+      style="transform-origin: center; top: 0; left: 0;"
   ></div>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
+import { ref, onMounted, onUnmounted, nextTick } from 'vue'
 import { gsap } from 'gsap'
 
 const cursorRef = ref(null)
-const isClient = ref(false)
 const isVisible = ref(false)
+const cursorClass =
+    '.fixed.top-0.left-0.w-0.h-0.pointer-events-none.mix-blend-difference.transform.opacity-0'
 
 const onMouseMove = (e) => {
-  if (cursorRef.value) {
-    // Show cursor on first mouse movement
-    if (!isVisible.value) {
-      isVisible.value = true
-      // Set initial position without animation
-      gsap.set(cursorRef.value, {
-        x: e.clientX - 6,
-        y: e.clientY - 6,
-      })
-    } else {
-      gsap.to(cursorRef.value, {
-        x: e.clientX - 6,
-        y: e.clientY - 6,
-        duration: 0.2,
-        ease: 'power2.out',
-      })
-    }
+  if (!cursorRef.value) return
+
+  if (!isVisible.value) {
+    isVisible.value = true
+    gsap.set(cursorRef.value, {
+      x: e.clientX - 6,
+      y: e.clientY - 6,
+    })
+  } else {
+    gsap.to(cursorRef.value, {
+      x: e.clientX - 6,
+      y: e.clientY - 6,
+      duration: 0.2,
+      ease: 'power2.out',
+    })
   }
 }
 
-const onMouseEnter = (e) => {
-  if (e.target.dataset.cursor == 'true') {
-    gsap.to(cursorRef.value, {scale: 4, duration: 0.3, ease: 'power2.out'})
+const handleEnter = (target) => {
+  const fixedCursor = document.body.querySelector(cursorClass)
+  if (fixedCursor) fixedCursor.style.display = 'none'
+
+  const mouseEl = target.querySelector('.mouse')
+  if (mouseEl) {
+    let clonedMouse = mouseEl.cloneNode(true)
+    clonedMouse.classList.remove('hidden')
+    clonedMouse.classList.add('flex')
+    cursorRef.value.innerHTML = ''
+    cursorRef.value.appendChild(clonedMouse)
   }
+
+  gsap.to(cursorRef.value, {
+    // scale: 4,
+    duration: 0.3,
+    ease: 'power2.out',
+  })
 }
 
-const onMouseLeave = (e) => {
-  if (e.target.dataset.cursor == 'true') {
-    gsap.to(cursorRef.value, {scale: 1, duration: 0.3, ease: 'power2.out'})
-  }
+const handleLeave = () => {
+  const fixedCursor = document.body.querySelector(cursorClass)
+  if (fixedCursor) fixedCursor.style.display = 'block'
+
+  cursorRef.value.innerHTML = ''
+  gsap.to(cursorRef.value, {
+    duration: 0.3,
+    ease: 'power2.out',
+  })
 }
 
-onMounted(() => {
-  isClient.value = true
+onMounted(async () => {
   document.addEventListener('mousemove', onMouseMove)
-  document.addEventListener('mouseover', onMouseEnter, true)
-  document.addEventListener('mouseout', onMouseLeave, true)
+
+  await nextTick()
+  const cursorTargets = document.querySelectorAll('[data-cursor="true"]')
+
+  cursorTargets.forEach((el) => {
+    el.addEventListener('mouseenter', () => handleEnter(el))
+    el.addEventListener('mouseleave', handleLeave)
+  })
 })
 
 onUnmounted(() => {
   document.removeEventListener('mousemove', onMouseMove)
-  document.removeEventListener('mouseover', onMouseEnter, true)
-  document.removeEventListener('mouseout', onMouseLeave, true)
+
+  const cursorTargets = document.querySelectorAll('[data-cursor="true"]')
+  cursorTargets.forEach((el) => {
+    el.removeEventListener('mouseenter', handleEnter)
+    el.removeEventListener('mouseleave', handleLeave)
+  })
 })
 </script>

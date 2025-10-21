@@ -1,14 +1,14 @@
 <template>
-  <section ref="section" class="container py-20 font-secondary h-screen">
-    <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
+  <section ref="section" class="container py-20 font-secondary md:h-screen">
+    <Badge ref="badge" class="rounded-full mx-auto flex">
       <InfoIcon class="w-[18px] h-[18px]"/>
       propos de KΛLIVΛ
     </Badge>
 
     <h1 ref="headline"
-        class="text-[42px] max-w-lg text-center mx-auto leading-[48px] font-bold mt-12 opacity-0 translate-y-10">
+        class="text-3xl md:text-[42px] max-w-lg text-center mx-auto md:leading-[48px] font-bold mt-12 md:opacity-0 md:translate-y-80">
       <BlurText
-          v-if="showHeadline"
+          v-if="width > 768 ? showHeadline : true"
           text="Un réseau exclusif pour investisseurs qualifiés"
           :delay="200"
           class-name="text-center justify-center"
@@ -21,15 +21,15 @@
     </h1>
 
 
-    <p ref="description" class="max-w-2xl mx-auto text-center mt-6 text-lg opacity-0 translate-y-10">
+    <p ref="description" class="max-w-2xl mx-auto text-center mt-6 text-lg md:opacity-0 md:translate-y-10">
       Notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide : chaque
       annonce est validée, chaque investisseur est filtré, chaque transaction est directe.
     </p>
 
 
-    <div ref="cardsContainer" class="grid grid-cols-3 gap-15 mt-20 opacity-0">
+    <div ref="cardsContainer" class="grid md:grid-cols-3 gap-15 mt-20 md:opacity-0">
       <div :ref="el => cardsRefs[index] = el" v-for="(card, index) in cards"
-           class="opacity-0 translate-y-10"
+           class="md:opacity-0 md:translate-y-10 h-full"
            :key="index">
         <TiltedCard
             :rotate-amplitude="14"
@@ -37,10 +37,11 @@
             :show-mobile-warning="true"
             :show-tooltip="true"
             :display-overlay-content="false"
+
         >
-          <SpotlightCard class-name="!p-0 border-0" spotlight-color="rgba(0, 165, 255, 0.50)">
+          <SpotlightCard class-name="!p-0 border-0 h-full" spotlight-color="rgba(0, 165, 255, 0.50)">
             <div
-                class="text-center border-8 border-muted-foreground/20 rounded-3xl p-6"
+                class="text-center border-8 border-muted-foreground/20 h-full rounded-3xl p-6"
             >
               <div
                   class="bg-gradient-to-b from-black to-[#333] size-10 flex items-center justify-center rounded-[14px] mx-auto">
@@ -57,9 +58,9 @@
 
   </section>
   <section ref="section3" class="container py-20 font-secondary min-h-screen">
-    <div ref="missionValues" class="grid grid-cols-2 gap-10">
-      <div class="space-y-6">
-        <div class=" opacity-0 translate-y-10" v-for="(block, i) in missionBlocks" :key="i"
+    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10">
+      <div class="space-y-10 md:space-y-6">
+        <div class=" md:opacity-0 md:translate-y-10" v-for="(block, i) in missionBlocks" :key="i"
              :ref="el => missionRefs[i] = el">
           <TiltedCard
               :rotate-amplitude="14"
@@ -87,7 +88,7 @@
           </TiltedCard>
         </div>
       </div>
-      <div class="opacity-0 translate-y-10 h-full" :ref="el => missionRefs[2] = el">
+      <div class="md:opacity-0 md:translate-y-10 h-full mt-10 md:mt-0" :ref="el => missionRefs[2] = el">
         <TiltedCard
             :rotate-amplitude="14"
             :scale-on-hover="1.1"
@@ -138,6 +139,7 @@ import TiltedCard from "~/components/TiltedCard/TiltedCard.vue";
 import SpotlightCard from "~/components/SpotlightCard/SpotlightCard.vue";
 import CountUp from "~/components/CountUp/CountUp.vue";
 import CounterAnimation from "~/components/homepage/CounterAnimation.vue";
+import { useWindowSize } from '@vueuse/core'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
@@ -156,6 +158,7 @@ const statsRefs = ref([]);
 const missionValues = ref(null);
 const missionRefs = ref([]);
 const showHeadline = ref(false)
+const {width, height} = useWindowSize()
 
 const cards = [
   {
@@ -191,35 +194,47 @@ const missionBlocks = [
 ];
 
 onMounted(() => {
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section.value,
-      start: "top top",
-      end: "+=2000", // extended scroll range for smoother motion
-      scrub: 1.5, // makes scrub smoother and more elastic,
-      pin: true,
-      pinSpacing: true,
-      pinSpacer: true,
-      pinType: "transform",
 
-    },
-  });
+  const mm = gsap.matchMedia();
 
-  tl.to(badge.value?.$el || badge.value, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"})
-      .to(headline.value, {
-        y: 0,
-        opacity: 1,
-        duration: 1.2,
-        ease: "power2.out",
-        onStart: () => (showHeadline.value = true),
-        onReverseComplete: () => (showHeadline.value = false),
-      }, "-=0.5")
-      .to(description.value, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"}, "-=0.4")
-      .to(cardsContainer.value, {opacity: 1, duration: 0.5})
-      .to(cardsRefs.value, {y: 0, opacity: 1, stagger: 0.4, duration: 1.5, ease: "power2.out"}, "-=0.3")
+  mm.add("(min-width: 768px)", () => {
 
 
-  animateSection3()
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.value,
+        start: "top top",
+        end: "+=1000", // extended scroll range for smoother motion
+        scrub: 1.5, // makes scrub smoother and more elastic,
+        pin: true,
+        pinSpacing: true,
+        pinSpacer: true,
+        pinType: "transform",
+
+      },
+    });
+
+
+    gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: section.value, start: "top bottom", end: "bottom 90%", scrub: 1,
+          },
+        }).to(headline.value, {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: "power2.out",
+      onStart: () => (showHeadline.value = true),
+      onReverseComplete: () => (showHeadline.value = false),
+    }, "-=0.5")
+        .to(description.value, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"}, "-=0.4")
+        .to(cardsContainer.value, {opacity: 1, duration: 0.5})
+        .to(cardsRefs.value, {y: 0, opacity: 1, stagger: 0.4, duration: 1.5, ease: "power2.out"}, "-=0.3")
+
+
+    animateSection3()
+  })
 });
 
 
@@ -228,7 +243,7 @@ const animateSection3 = () => {
     scrollTrigger: {
       trigger: section3.value,
       start: "top top",
-      end: "+=1600", // extended scroll range for smoother motion
+      end: "+=100", // extended scroll range for smoother motion
       scrub: 1.5, // makes scrub smoother and more elastic,
       pin: true,
       pinSpacing: true,
@@ -237,7 +252,14 @@ const animateSection3 = () => {
     },
   });
 
-  tl.to(missionValues.value, {opacity: 1, duration: 1})
+
+  gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: section3.value, start: "top bottom", end: "bottom 90%", scrub: 1,
+        },
+      }).to(missionValues.value, {opacity: 1, duration: 1})
       .to(missionRefs.value, {y: 0, opacity: 1, stagger: 0.4, duration: 1.5, ease: "power2.out"},)
+
 }
 </script>

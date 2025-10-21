@@ -6,6 +6,12 @@ export default defineNuxtConfig({
     compatibilityDate: '2025-07-15',
     modules: ['@nuxt/image', '@nuxt/fonts', '@nuxtjs/tailwindcss', 'shadcn-nuxt', '@vueuse/nuxt', 'nuxt-svgo', 'v-gsap-nuxt'],
     css: ['~/assets/css/tailwind.css', '~/assets/css/style.scss'],
+    components: {
+        dirs: [
+            '~/components',
+            '~/components/homepage',
+        ]
+    },
     vite: {
         plugins: [tailwindcss(),],
     },

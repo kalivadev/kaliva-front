@@ -18,7 +18,6 @@
 
         </AnimatedContent>
         <AnimatedContent :delay="0.3">
-
           <div class="relative my-6">
             <Separator></Separator>
             <span class="absolute left-1/2 top-1/2 -translate-1/2 bg-background px-4 text-sm">Or Sign in with</span>

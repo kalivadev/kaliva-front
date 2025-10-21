@@ -93,6 +93,10 @@ const form = ref({
   confirm_password: ''
 })
 
+onMounted(() => {
+  console.log(transitionState.transitionComplete)
+})
+
 const schema = {
   email: {
     email: helpers.withMessage('Type a valid email', email),

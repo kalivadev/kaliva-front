@@ -1,10 +1,10 @@
 <template>
-  <section ref="section" class="container mt-40 py-20 font-secondary">
-    <div class="grid grid-cols-2 max-w-7xl mx-auto">
+  <section ref="section" class="md:container md:mt-40 py-20 font-secondary">
+    <div class="grid md:grid-cols-2 max-w-7xl mx-auto">
       <!-- LEFT (Pinned) -->
       <div
           ref="leftPanel"
-          class="border-8 border-r-0 border-[#e3e3e3] rounded-4xl rounded-tr-none rounded-br-none p-10 h-[560px] flex flex-col justify-between bg-white"
+          class="border-8 md:border-r-0 border-[#e3e3e3] rounded-4xl md:rounded-tr-none md:rounded-br-none p-10 h-[560px] flex flex-col justify-between bg-white"
       >
         <h1 class="text-4xl">
           Investir, <br/>
@@ -19,14 +19,14 @@
         <div
             v-for="(step, i) in steps"
             :key="i"
-            class="border-8 border-[#e3e3e3] rounded-4xl rounded-tl-none rounded-bl-none p-10 h-[560px] flex flex-col justify-between bg-white"
+            class="border-8 border-[#e3e3e3] rounded-4xl md:rounded-tl-none md:rounded-bl-none p-10 h-[560px] flex flex-col justify-between bg-white mt-10 md:mt-0 "
         >
           <h1
-              class="text-[150px] leading-[150px] text-[#E5E7EB] font-tertiray"
+              class="text-[150px] leading-[150px] text-[#E5E7EB] font-tertiray text-center md:text-start"
           >
             {{ step.num }}
           </h1>
-          <h6 class="text-6xl">
+          <h6 class="md:text-6xl text-4xl text-center md:text-start">
             {{ step.title }}
           </h6>
 
@@ -68,17 +68,23 @@ const steps = [
 onMounted(async () => {
   await nextTick();
 
-  if (!section.value || !leftPanel.value || !rightPanel.value) return;
+  const mm = gsap.matchMedia();
 
-  // Pin left panel while right content scrolls
-  ScrollTrigger.create({
-    trigger: section.value,
-    start: "top top",
-    end: () =>
-        `+=${rightPanel.value.scrollHeight - leftPanel.value.offsetHeight}`,
-    pin: leftPanel.value,
-    pinSpacing: false,
-    scrub: false,
-  });
+  mm.add("(min-width: 768px)", () => {
+
+
+    if (!section.value || !leftPanel.value || !rightPanel.value) return;
+
+    // Pin left panel while right content scrolls
+    ScrollTrigger.create({
+      trigger: section.value,
+      start: "top top",
+      end: () =>
+          `+=${rightPanel.value.scrollHeight - leftPanel.value.offsetHeight}`,
+      pin: leftPanel.value,
+      pinSpacing: false,
+      scrub: false,
+    });
+  })
 });
 </script>

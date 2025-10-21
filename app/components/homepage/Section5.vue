@@ -7,7 +7,7 @@
     >
       <img
           :src="img"
-          class="w-[calc(100%-80px)] h-[calc(100%-80px)] object-cover mx-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl blur"
+          class="w-[calc(100%-80px)] h-[calc(100%-80px)] object-cover mx-auto absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 rounded-3xl blur-3xl"
           alt="property"
       />
       <div class="z-20">

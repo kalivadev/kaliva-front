@@ -60,7 +60,6 @@ onMounted(() => {
       end: "+=900%", // longer to fit horizontal scroll
       pin: true,
       scrub: true,
-      markers: true,
     },
   });
 

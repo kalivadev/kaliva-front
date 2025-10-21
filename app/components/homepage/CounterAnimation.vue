@@ -10,7 +10,7 @@
         scroller-class-name="custom-scroller"
     />
     <div ref="statsRow"
-         class="grid grid-cols-3 border-y-8 h-[218px] text-center border-muted-foreground/20 mt-10 py-10">
+         class="grid md:grid-cols-3 border-y-8 md:h-[218px] text-center border-muted-foreground/20 mt-10 py-10 gap-10 md:gap-0">
       <div ref="counter1" class="opacity-0 translate-y-10 text-center">
         <template v-if="showCounter1">
           <div class="flex items-center text-6xl mb-6 font-bold mx-auto justify-center">
@@ -25,19 +25,8 @@
             />
             %
           </div>
-          <SplitText
-              text="Taux de validation"
-              class-name="text-2xl font-semibold text-center"
-              :delay="100"
-              :duration="0.4"
-              ease="power3.out"
-              split-type="chars"
-              :from="{ opacity: 0, y: 20 }"
-              :to="{ opacity: 1, y: 0 }"
-              :threshold="0.9"
-              root-margin="-100px"
-              text-align="center"
-          />
+          <h6 class="text-2xl font-semibold text-center">Taux de validation</h6>
+
         </template>
       </div>
 
@@ -55,19 +44,7 @@
             />
             h
           </div>
-          <SplitText
-              text="Délai moyen"
-              class-name="text-2xl font-semibold text-center"
-              :delay="100"
-              :duration="0.4"
-              ease="power3.out"
-              split-type="chars"
-              :from="{ opacity: 0, y: 20 }"
-              :to="{ opacity: 1, y: 0 }"
-              :threshold="0.9"
-              root-margin="-100px"
-              text-align="center"
-          />
+          <h6 class="text-2xl font-semibold text-center">Délai moyen</h6>
         </template>
       </div>
 
@@ -85,23 +62,13 @@
             />
             %
           </div>
-          <SplitText
-              text="Transactions sécurisées"
-              class-name="text-2xl font-semibold text-center"
-              :delay="100"
-              :duration="0.4"
-              ease="power3.out"
-              split-type="chars"
-              :from="{ opacity: 0, y: 20 }"
-              :to="{ opacity: 1, y: 0 }"
-              :threshold="0.9"
-              root-margin="-100px"
-              text-align="center"
-          />
+          <h6 class="text-2xl font-semibold text-center">Transactions sécurisées</h6>
+
         </template>
       </div>
     </div>
     <ScrollVelocity
+        class-name="mt-10"
         :texts="['rejoindre KALIVA']"
         :velocity="50"
         :damping="50"
@@ -128,7 +95,11 @@ const showCounter2 = ref(false)
 const showCounter3 = ref(false)
 
 onMounted(() => {
+  const mm = gsap.matchMedia();
+
+  // mm.add("(min-width: 768px)", () => {
   animateSection2()
+  // })
 })
 
 const animateSection2 = () => {

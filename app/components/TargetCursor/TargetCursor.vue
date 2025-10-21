@@ -3,6 +3,7 @@
 import {gsap} from "gsap";
 import {onMounted, onBeforeUnmount, ref, useTemplateRef, watch} from "vue";
 
+
 interface TargetCursorProps {
   targetSelector?: string;
   spinDuration?: number;
@@ -32,6 +33,7 @@ const moveCursor = (x: number, y: number) => {
     x,
     y,
     duration: 0.1,
+    opacity: 1,
     ease: "power3.out",
   });
 };
@@ -68,7 +70,7 @@ const setupAnimation = () => {
     yPercent: -50,
     x: window.innerWidth / 2,
     y: window.innerHeight / 2,
-    opacity: 1,
+    opacity: 0,
     display: "block",
   });
 
@@ -84,7 +86,31 @@ const setupAnimation = () => {
   createSpinTimeline();
 
   const moveHandler = (e: MouseEvent) => moveCursor(e.clientX, e.clientY);
+  const clickHandler = () => {
+    if (!cornersRef.value) return;
+
+    const corners = Array.from(cornersRef.value);
+    const {cornerSize} = constants;
+
+    const positions = [
+      {x: -cornerSize * 1.5, y: -cornerSize * 1.5},
+      {x: cornerSize * 0.5, y: -cornerSize * 1.5},
+      {x: cornerSize * 0.5, y: cornerSize * 0.5},
+      {x: -cornerSize * 1.5, y: cornerSize * 0.5},
+    ];
+
+    gsap.killTweensOf(corners);
+    gsap.to(corners, {
+      x: (i) => positions[i].x,
+      y: (i) => positions[i].y,
+      duration: 0.3,
+      ease: "power3.out",
+      stagger: 0,
+    });
+  };
+
   window.addEventListener("mousemove", moveHandler);
+  window.addEventListener("click", clickHandler);
 
   const enterHandler = (e: MouseEvent) => {
     const directTarget = e.target as Element;
@@ -260,6 +286,7 @@ const setupAnimation = () => {
 
   cleanupAnimation = () => {
     window.removeEventListener("mousemove", moveHandler);
+    window.removeEventListener("click", clickHandler);
     window.removeEventListener("mouseover", enterHandler);
     if (activeTarget) cleanupTarget(activeTarget);
     if (resumeTimeout) clearTimeout(resumeTimeout);
@@ -277,7 +304,8 @@ onBeforeUnmount(cleanupAnimation);
 <template>
   <div
       ref="cursorRef"
-      class="fixed top-0 left-0 z-[9999] w-0 h-0 pointer-events-none mix-blend-difference transform opacity-0"
+      id="target-cursor"
+      class="fixed top-0 left-0 z-[9999] w-0 h-0 pointer-events-none mix-blend-difference transform opacity-0 target-cursor"
       :style="{ willChange: 'transform' }"
   >
     <div
