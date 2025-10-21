@@ -1,6 +1,6 @@
 <template>
   <ClientOnly>
-    <ThePreloader @loaded="startAnimation"/>
+<!--    <ThePreloader @loaded="startAnimation"/>-->
 
     <div class="bg-white text-black">
       <header class="flex items-center justify-between container py-8 border-b border-black">
