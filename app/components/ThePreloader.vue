@@ -4,9 +4,9 @@
   </div>
 </template>
 <script setup>
+import gsap from 'gsap'
 const pageLoaderVisible = useState('pageLoaderVisible', () => true)
 const percentage = ref(0)
-const {gsap} = useGsap()
 const emit = defineEmits(['loaded'])
 
 onMounted(() => {
