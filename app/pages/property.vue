@@ -21,15 +21,15 @@
             </li>
           </ul>
         </nav>
-        <div :ref="el => elements[2] = el" class="scale-0 opacity-0">
-          <NuxtLink to="/signup">
-            <GsapButton variant="outlined"
-                        class="!rounded-[10px] text-xl font-bold h-14 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
-                        type="submit">
-              rejoindre KΛLIVΛ
-            </GsapButton>
-          </NuxtLink>
-        </div>
+        <!--        <div :ref="el => elements[2] = el" class="scale-0 opacity-0">-->
+        <!--&lt;!&ndash;          <NuxtLink to="/signup">&ndash;&gt;-->
+        <!--&lt;!&ndash;            <GsapButton variant="outlined"&ndash;&gt;-->
+        <!--&lt;!&ndash;                        class="!rounded-[10px] text-xl font-bold h-14 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"&ndash;&gt;-->
+        <!--&lt;!&ndash;                        type="submit">&ndash;&gt;-->
+        <!--&lt;!&ndash;              rejoindre KΛLIVΛ&ndash;&gt;-->
+        <!--&lt;!&ndash;            </GsapButton>&ndash;&gt;-->
+        <!--&lt;!&ndash;          </NuxtLink>&ndash;&gt;-->
+        <!--        </div>-->
       </header>
 
       <section :ref="el => elements[3] = el" class=" container px-0 md:mt-16 scale-0 opacity-0">
@@ -208,24 +208,84 @@
 
 
       <Dialog v-model:open="showDetails">
-        <DialogContent :hideClose="width > 768"
-                       class="flex h-full flex-col w-screen sm:max-w-screen bg-white text-black overflow-y-auto">
-          <DialogHeader class="flex md:flex-row md:justify-between">
-            <DialogTitle class="md:text-3xl font-bold">KΛLIVΛ</DialogTitle>
+        <DialogContent hideClose
+                       class="flex h-full flex-col w-screen max-w-screen sm:max-w-screen bg-white text-black overflow-y-auto">
+          <DialogHeader class="hidden md:flex md:flex-row md:justify-between items-center">
+            <DialogTitle class="md:text-3xl font-medium max-w-[450px]">Villa Moderne avec une Piscine Éblouissante,
+              Lausane
+            </DialogTitle>
+            <GsapButton @click="offerDialog = true" variant="outlined"
+                        class="!rounded-full h-15 px-16 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                        type="submit">
+              Faire une offre
+            </GsapButton>
+
+
+            <div class="flex gap-2 font-secondary ">
+              <h6 @click="api.scrollPrev()">Offre Précédante</h6>
+              <p class="font-bold flex items-center justify-center"
+                 :class="[current   === x ? 'bg-black text-white px-1 rounded' : '']"
+                 v-for="x in totalCount"
+                 :key="x">{{ x }}</p>
+              <h6 @click="api.scrollNext()">Offre Suivante</h6>
+            </div>
             <DialogDescription class="md:text-3xl">
-              détails de la suite
+
+              <X class="cursor-target" :size="48" @click="showDetails = false"/>
             </DialogDescription>
           </DialogHeader>
-          <div class="md:flex gap-6 h-full relative mt-6">
+          <DialogHeader class="md:hidden flex flex-md:justify-between items-center">
 
-            <div class="basis-5/12 md:h-full rounded-3xl shadow-2xl p-6 md:p-10">
+            <DialogTitle class="md:text-3xl !text-start font-medium max-w-[450px] flex justify-between items-start">
+              <h6>
+
+                Villa Moderne avec une Piscine
+                Éblouissante,
+                Lausane
+              </h6>
+              <X class="cursor-target" :size="48" @click="showDetails = false"/>
+            </DialogTitle>
+            <DialogDescription class="md:text-3xl w-full">
+
+              <div class="flex items-center justify-between w-full">
+                <GsapButton @click="offerDialog = true" variant="outlined"
+                            class="!rounded-full h-10 !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                            type="submit">
+                  Faire une offre
+                </GsapButton>
+
+
+                <div class="flex gap-2 font-secondary ">
+                  <h6 @click="api.scrollPrev()">
+                    <ArrowLeft/>
+                  </h6>
+                  <p class="font-bold flex items-center justify-center"
+                     :class="[current   === x ? 'bg-black text-white px-1 rounded' : '']"
+                     v-for="x in totalCount"
+                     :key="x">{{ x }}</p>
+                  <h6 @click="api.scrollNext()">
+                    <ArrowRight/>
+                  </h6>
+                </div>
+              </div>
+
+            </DialogDescription>
+
+
+          </DialogHeader>
+
+          <div class="flex flex-col md:flex-row gap-6 h-full relative mt-6">
+
+            <div class="md:basis-5/12 md:h-full rounded-3xl shadow-2xl p-6 md:p-10 border border-gray-200">
               <div class=" ">
                 <Tabs default-value="account" class="w-full  ">
                   <TabsList class="hidden md:grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2 ">
-                    <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-xs md:text-md">
+                    <TabsTrigger value="account"
+                                 class="rounded-4xl h-11 font-semibold text-xs md:text-md cursor-target">
                       informations sur la suite
                     </TabsTrigger>
-                    <TabsTrigger value="password" class="rounded-4xl h-11 font-semibold text-xs md:text-md">
+                    <TabsTrigger value="password"
+                                 class="rounded-4xl h-11 font-semibold text-xs md:text-md cursor-target">
                       les documents à télécharger
                     </TabsTrigger>
                   </TabsList>
@@ -254,15 +314,79 @@
                       velit voluptatem! Asperiores, ratione?</p>
                   </div>
                 </div>
+
+                <div class="mx-auto mt-6">
+                  <GsapButton @click="offerDialog = true" variant="outlined"
+                              class="!rounded-full h-15 px-16 w-full !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                              type="submit">
+                    Faire une offre
+                  </GsapButton>
+                </div>
               </div>
             </div>
-            <div class="flex-1 rounded-3xl overflow-hidden">
-              <div class="bg-[url('/properties/6.jpg')] h-full w-full bg-cover bg-center "></div>
+            <div
+                class="md:flex-1 rounded-3xl overflow-hidden relative min-h-[600px] h-[600px] md:h-auto order-first md:order-last border shadow-2xl">
+
+              <Carousel
+                  class="w-full absolute top-0 left-0 h-full"
+                  :opts="{align: 'start',loop: true,}"
+                  :plugins="[Autoplay({delay: 3000,})]"
+                  @init-api="setApi"
+              >
+                <CarouselContent class="min-h-screen h-full w-full ml-0">
+                  <CarouselItem class="bg-[url('/properties/1.jpg')] bg-cover bg-center w-full pl-0"></CarouselItem>
+                  <CarouselItem class="bg-[url('/properties/2.jpg')] bg-cover bg-center w-full pl-0"></CarouselItem>
+                  <CarouselItem class="bg-[url('/properties/3.jpg')] bg-cover bg-center w-full pl-0"></CarouselItem>
+                  <CarouselItem class="bg-[url('/properties/3.jpg')] bg-cover bg-center w-full pl-0"></CarouselItem>
+                  <CarouselItem class="bg-[url('/properties/6.jpg')] bg-cover bg-center w-full pl-0"></CarouselItem>
+                </CarouselContent>
+
+
+              </Carousel>
+
+              <Button @click="api.scrollNext()" class="absolute right-4 top-1/2 -translate-y-1/2 rounded-full">
+                <ArrowRight/>
+              </Button>
+              <Button @click="api.scrollPrev()" class="absolute left-4 top-1/2 -translate-y-1/2 rounded-full">
+                <ArrowLeft/>
+              </Button>
+
+
+              <div class="absolute top-4 md:bottom-4 flex w-full left-0 h-4 px-4 gap-4">
+                <div class="h-3 w-full rounded-3xl border border-transparent"
+                     :class="[current  === x ? 'bg-black border-white' : 'bg-secondary/80']"
+                     v-for="x in totalCount" :key="x"></div>
+              </div>
             </div>
           </div>
 
         </DialogContent>
       </Dialog>
+      <Dialog v-model:open="offerDialog">
+        <DialogContent class="bg-neutral-100 text-black rounded-2xl">
+          <DialogHeader>
+            <DialogTitle>Faites votre meilleure offre</DialogTitle>
+            <DialogDescription>Faites une offre qui sera comparée aux autres, et vous serez informé si votre proposition
+              est retenue.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div>
+            <Label class="mb-2 font-semibold">Votre Prix *</Label>
+            <Input class="bg-white !rounded-[10px] !ring-1 !ring-black" placeholder="Ex: 1 000 000 CHF" type="text"/>
+          </div>
+          <div>
+            <Label class="mb-2 font-semibold">Une remarque ?</Label>
+            <Textarea class="bg-white !rounded-[10px] !ring-1 !ring-black" placeholder="Votre réponse..."></Textarea>
+          </div>
+
+          <Button class="w-full rounded-full">Faire une offre
+            <SendHorizontal/>
+          </Button>
+
+        </DialogContent>
+      </Dialog>
+
 
     </div>
   </ClientOnly>
@@ -285,8 +409,20 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog"
 import { Tabs, TabsList, TabsTrigger } from "~/components/ui/tabs/index.js";
-import { X } from 'lucide-vue-next'
+import { X, ArrowRight, ArrowLeft, SendHorizontal } from 'lucide-vue-next'
 import { Button } from '@/components/ui/button'
+import Autoplay from "embla-carousel-autoplay";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext
+} from "~/components/ui/carousel/index.js";
+import CForm from "~/components/common/form/CForm.vue";
+import CField from "~/components/common/form/CField.vue";
+import CInput from "~/components/common/form/CInput.vue";
+
 
 const pageLoaderVisible = useState('pageLoaderVisible')
 const elements = ref([])
@@ -296,7 +432,36 @@ const section2 = ref(null)
 const section3 = ref(null)
 const allSections = ref([])
 const showDetails = ref(false)
+const offerDialog = ref(false)
 const {width, height} = useWindowSize()
+
+
+const api = ref()
+const totalCount = ref(0)
+const current = ref(0)
+
+
+const setApi = (val) => {
+  api.value = val
+}
+
+const onThumbClick = (index) => {
+  if (!api.value)
+    return
+  api.value.scrollTo(index)
+}
+
+watchOnce(api, (api) => {
+  if (!api)
+    return
+
+  totalCount.value = api.scrollSnapList().length
+  current.value = api.selectedScrollSnap() + 1
+
+  api.on("select", () => {
+    current.value = api.selectedScrollSnap() + 1
+  })
+})
 
 
 onMounted(async () => {

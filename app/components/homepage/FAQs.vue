@@ -27,19 +27,29 @@ export default {
     return {
       questions: [
         {
-          title: 'Comment fonctionne Kaliva pour vendre mon bien ?',
+          title: 'Zéro commission : combien ça coûte ?',
           content:
-              'Zuporta is a pay-per-session support platform that connects you with certified wellness coaches in real time. Whether you’re feeling overwhelmed, facing a life transition, or simply need someone to talk to, our coaches are here to listen, guide, and support you—right when you need it most.'
+              'Aucun pourcentage sur le prix de vente. Un forfait fixe et transparent couvre la préparation du dossier, la vérification et la diffusion auprès de notre réseau d’investisseurs qualifiés.'
         },
         {
-          title: 'Que signifie "zéro commission" ? Comment Kaliva est-il rémunéré ?',
+          title: 'Qui voit mon bien ?',
           content:
-              'Zuporta is a pay-per-session support platform that connects you with certified wellness coaches in real time. Whether you’re feeling overwhelmed, facing a life transition, or simply need someone to talk to, our coaches are here to listen, guide, and support you—right when you need it most.'
+              'Diffusion off-market uniquement à nos membres vérifiés. Aucune publication sur les portails publics. Les offres vous sont transmises directement.'
         },
         {
-          title: 'Mon annonce sera-t-elle visible sur les grands portails immobiliers ?',
+          title: 'Comment être sûr du sérieux des acheteurs ?',
           content:
-              'Zuporta is a pay-per-session support platform that connects you with certified wellness coaches in real time. Whether you’re feeling overwhelmed, facing a life transition, or simply need someone to talk to, our coaches are here to listen, guide, and support you—right when you need it most.'
+              'Accès payant à la plateforme + filtrage KYC/solvabilité. Nous ne laissons entrer que des investisseurs capables de se positionner.'
+        },
+        {
+          title: 'Prix de réserve : suis-je obligé de vendre ?',
+          content:
+              'Non. Le prix de réserve est votre filet de sécurité. S’il n’est pas atteint, vous gardez la main : accepter, négocier ou retirer.'
+        },
+        {
+          title: 'Délais',
+          content:
+              'Mise en avant 30 jours dans notre réseau pour capter des offres fermes rapidement, sans visites à rallonge ni négociations interminables.'
         },
 
       ]

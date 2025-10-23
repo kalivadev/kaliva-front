@@ -109,7 +109,7 @@
       </div>
 
 
-      <div class="opacity-0 translate-y-10 text-center md:text-start" ref="ctaButton">
+      <div class="opacity-0 translate-y-10 text-center md:text-start mx-auto" ref="ctaButton">
         <NuxtLink to="/signup">
           <GsapButton variant="outlined"
                       class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"

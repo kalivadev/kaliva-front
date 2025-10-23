@@ -8,18 +8,26 @@
         </h1>
         <div ref="faqCard"
              class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto md:opacity-0 md:translate-x-[50px] mt-10 md:mt-0">
-          <Tabs default-value="account" class="w-full ">
+          <Tabs v-model="activeTab" class="w-full ">
             <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2 ">
-              <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
+              <TabsTrigger value="tab1" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
                 Pour les Propriétaires
               </TabsTrigger>
-              <TabsTrigger value="password" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
+              <TabsTrigger value="tab2" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
                 Propriétaire
               </TabsTrigger>
             </TabsList>
           </Tabs>
           <div class="mt-6">
-            <FAQs/>
+            <FAQs v-if="activeTab == 'tab1'"/>
+            <FAQs2 v-else/>
+            <div class="mt-6 text-center">
+              <GsapButton variant="outlined"
+                          class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333]  hover:text-black"
+              >
+                nous contactez
+              </GsapButton>
+            </div>
           </div>
         </div>
       </div>
@@ -83,6 +91,7 @@ import {
   TabsTrigger,
 } from "@/components/ui/tabs"
 import FAQs from "~/components/homepage/FAQs.vue";
+import FAQs2 from "~/components/homepage/FAQs2.vue";
 import CForm from "~/components/common/form/CForm.vue";
 import PasswordInput from "~/components/common/form/PasswordInput.vue";
 import CField from "~/components/common/form/CField.vue";
@@ -106,6 +115,7 @@ const contactForm = ref(null);
 const contactContent = ref(null);
 const contactTitle = ref(null);
 const contactText = ref(null);
+const activeTab = ref('tab1');
 
 const loading = ref(false)
 const form = ref({

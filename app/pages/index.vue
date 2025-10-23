@@ -79,7 +79,7 @@
           </template>
         </div>
 
-        <p v-if="!isPageLoading" class="hidden md:block border-t pt-1.5 text-sm leading-[14px]   anime-elements">KALIVA
+        <p v-if="!isPageLoading" class="hidden md:block border-t pt-1.5 text-sm leading-[14px] anime-elements">KALIVA
           -
           {{ new Date().getFullYear() }} <br>
           tous droits reserves
@@ -161,7 +161,7 @@
         </div>
       </FadeContent>
 
-      <div class="absolute bg-black top-0 h-full w-full hero-overlay opacity-0 inset-0 pointer-events-none"></div>
+      <div class="absolute  top-0 h-full w-full hero-overlay opacity-0 inset-0 pointer-events-none"></div>
 
     </section>
 
