@@ -27,7 +27,7 @@ if (process.client) {
 const {toggleTransitionComplete} = useTransitionComposable();
 
 onBeforeMount(() => {
-  const lenis = new Lenis({lerp: 0.2});
+  const lenis = new Lenis({lerp: 0.2, allowNestedScroll: true});
   lenis.on('scroll', ScrollTrigger.update);
   gsap.ticker.add(time => {
     lenis.raf(time * 300);
