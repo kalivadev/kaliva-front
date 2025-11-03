@@ -61,7 +61,7 @@ onMounted(async () => {
 
   // base API depuis nuxt.config (public.apiBase)
   const { public: cfg } = useRuntimeConfig()
-  const API = (cfg.apiBase || 'http://kaliva.test').replace(/\/$/, '')
+  const API = (cfg.apiBase || 'https://app.kaliva.ch').replace(/\/$/, '')
 
   try {
     statusText.value = 'Initialisation de la session…'

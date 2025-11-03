@@ -8,12 +8,12 @@ export default defineNuxtConfig({
     css: ['~/assets/css/tailwind.css', '~/assets/css/style.scss'],
     runtimeConfig: {
         public: {
-            apiBase: 'http://kaliva.test',
-            dashboardBase: 'http://kaliva.test',
+            apiBase: 'https://app.kaliva.ch',
+            dashboardBase: 'https://app.kaliva.ch',
         },
     },
     devServer: {
-    host: 'http://localhost',
+    host: 'https://kaliva.ch',
     port: 3000,
     https: false, // (ou true si tu mets des certs locaux)
   },

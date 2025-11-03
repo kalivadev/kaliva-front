@@ -30,7 +30,7 @@ export async function requireInvestorSession(): Promise<boolean> {
   // window.location.replace(ssoForward({ to: '/property' }).url)
 
   // Si tu n’as PAS Wayfinder côté front, mets l’URL directe du dashboard :
-//   window.location.replace('https://app.kaliva.ch/sso/forward?to=/property')
-  window.location.replace('http://kaliva.test/sso/forward?to=/property')
+  window.location.replace('https://app.kaliva.ch/sso/forward?to=/property')
+  // window.location.replace('https://kaliva.ch/sso/forward?to=/property')
   return false
 }
