@@ -32,11 +32,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
   try {
     const { public: cfg } = useRuntimeConfig()
-<<<<<<< HEAD
-    const API = (cfg.apiBase || 'http://app.kaliva.ch').replace(/\/$/, '')
-=======
-    const API = (cfg.apiBase || 'http://kaliva.test').replace(/\/$/, '')
->>>>>>> d3cddab17a2f757ba3b2184e16c813c4751c0ff9
+    const API = (cfg.apiBase || 'https://app.kaliva.ch').replace(/\/$/, '')
 
     const fromSso = to.query?.from === 'sso' || sessionStorage.getItem('just_sso') === '1'
     if (fromSso) {
@@ -100,11 +96,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
 function makeSsoForwardUrl(to: ReturnType<typeof useRoute> | any): string {
   const { public: cfg } = useRuntimeConfig()
-<<<<<<< HEAD
   const DASH = (cfg.dashboardBase || 'https://app.kaliva.ch').replace(/\/$/, '')
-=======
-  const DASH = (cfg.dashboardBase || 'http://kaliva.test').replace(/\/$/, '')
->>>>>>> d3cddab17a2f757ba3b2184e16c813c4751c0ff9
   const target = encodeURIComponent(to.fullPath || to.path)
   return `${DASH}/sso/forward?to=${target}`
 }
