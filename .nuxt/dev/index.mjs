@@ -656,8 +656,13 @@ const _inlineRuntimeConfig = {
     }
   },
   "public": {
+<<<<<<< HEAD
     "apiBase": "https://app.kaliva.ch",
     "dashboardBase": "https://app.kaliva.ch",
+=======
+    "apiBase": "http://kaliva.test",
+    "dashboardBase": "http://kaliva.test",
+>>>>>>> d3cddab17a2f757ba3b2184e16c813c4751c0ff9
     "vgsap": {
       "presets": [],
       "breakpoint": 768,

@@ -1,8 +1,15 @@
 /// <reference types="@vueuse/nuxt" />
+<<<<<<< HEAD
 /// <reference types="@nuxt/image" />
 /// <reference types="@nuxt/fonts" />
 /// <reference types="@nuxtjs/tailwindcss" />
 /// <reference types="shadcn-nuxt" />
+=======
+/// <reference types="@nuxt/fonts" />
+/// <reference types="@nuxt/image" />
+/// <reference types="shadcn-nuxt" />
+/// <reference types="@nuxtjs/tailwindcss" />
+>>>>>>> d3cddab17a2f757ba3b2184e16c813c4751c0ff9
 /// <reference types="nuxt-svgo" />
 /// <reference types="v-gsap-nuxt" />
 /// <reference types="@nuxt/devtools" />
