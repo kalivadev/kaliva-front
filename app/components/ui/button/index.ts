@@ -14,13 +14,15 @@ export const buttonVariants = cva(
                     "bg-destructive text-white shadow-xs hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
                 outline:
                     "border bg-background text-foreground hover:bg-foreground hover:text-background btn2 btn2-outline shadow-xs",
-                outlined:
-                    "border text-background shadow-xs hover:bg-background hover:text-foreground",
                 secondary:
                     "bg-secondary hover:bg-primary hover:text-primary-foreground btn2 btn2-secondary border text-secondary-foreground shadow-xs",
                 ghost:
                     "hover:bg-accent hover:text-accent-foreground dark:hover:bg-accent/50",
                 link: "text-primary underline-offset-4 hover:underline",
+                filled:
+                    "border bg-white text-black hover:text-white btn2 shadow-xs",
+                outlined:
+                    "border border-white text-white hover:text-black btn2 shadow-xs",
             },
             size: {
                 default: "h-10 px-4 py-2 has-[>svg]:px-3",

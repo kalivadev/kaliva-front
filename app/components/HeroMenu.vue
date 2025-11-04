@@ -5,8 +5,11 @@
           ref="itemRefs"
           class="cursor-custom hover:font-bold cursor-target px-8 w-fit mx-auto hover:text-foreground"
           @mouseenter="handleHover(index)"
+
       >
-        {{ link.label }}
+        <a :href="link.href">
+          {{ link.label }}
+        </a>
       </h1>
     </AnimatedContent>
   </div>
@@ -18,7 +21,7 @@ import AnimatedContent from '~/components/AnimatedContent/AnimatedContent.vue'
 const links = [
   {label: 'a propos de kaliva', href: '#about'},
   {label: 'Investisseurs', href: '#investors'},
-  {label: 'proprietaire', href: '#owners'},
+  {label: 'proprietaire', href: '/property'},
   {label: 'contact', href: '#contact'}
 ]
 const itemRefs = ref([])

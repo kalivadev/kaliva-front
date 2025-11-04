@@ -2,21 +2,16 @@
 import tailwindcss from '@tailwindcss/vite'
 
 export default defineNuxtConfig({
-    devtools: { enabled: true },
+    devtools: {enabled: true},
     compatibilityDate: '2025-07-15',
     modules: ['@nuxt/image', '@nuxt/fonts', '@nuxtjs/tailwindcss', 'shadcn-nuxt', '@vueuse/nuxt', 'nuxt-svgo', 'v-gsap-nuxt'],
     css: ['~/assets/css/tailwind.css', '~/assets/css/style.scss'],
-    runtimeConfig: {
-        public: {
-            apiBase: 'https://app.kaliva.ch',
-            dashboardBase: 'https://app.kaliva.ch',
-        },
+    components: {
+        dirs: [
+            '~/components',
+            '~/components/homepage',
+        ]
     },
-    devServer: {
-    host: 'https://kaliva.ch',
-    port: 3000,
-    https: false, // (ou true si tu mets des certs locaux)
-  },
     vite: {
         plugins: [tailwindcss(),],
     },
@@ -29,5 +24,5 @@ export default defineNuxtConfig({
         breakpoint: 768,
         scroller: '',
         composable: true
-    },
+    }
 })

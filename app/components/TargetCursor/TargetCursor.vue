@@ -1,10 +1,8 @@
-<!--
-	Installed from https://vue-bits.dev/ui/
--->
-
+<!-- TargetCursor.vue -->
 <script setup lang="ts">
 import {gsap} from "gsap";
 import {onMounted, onBeforeUnmount, ref, useTemplateRef, watch} from "vue";
+
 
 interface TargetCursorProps {
   targetSelector?: string;
@@ -19,6 +17,7 @@ const props = withDefaults(defineProps<TargetCursorProps>(), {
 });
 
 const cursorRef = useTemplateRef("cursorRef");
+const innerDotRef = useTemplateRef("innerDotRef");
 const cornersRef = ref<NodeListOf<HTMLDivElement> | null>(null);
 const spinTl = ref<gsap.core.Timeline | null>(null);
 
@@ -30,11 +29,11 @@ const constants = {
 
 const moveCursor = (x: number, y: number) => {
   if (!cursorRef.value) return;
-
   gsap.to(cursorRef.value, {
     x,
     y,
     duration: 0.1,
+    opacity: 1,
     ease: "power3.out",
   });
 };
@@ -44,16 +43,14 @@ let cleanupAnimation: () => void = () => {
 
 const setupAnimation = () => {
   if (!cursorRef.value) return;
-
   const originalCursor = document.body.style.cursor;
   if (props.hideDefaultCursor) {
     document.body.style.cursor = "none";
   }
 
   const cursor = cursorRef.value;
-  cornersRef.value = cursor.querySelectorAll<HTMLDivElement>(
-      ".target-cursor-corner",
-  );
+  const innerDot = innerDotRef.value;
+  cornersRef.value = cursor.querySelectorAll<HTMLDivElement>(".target-cursor-corner");
 
   let activeTarget: Element | null = null;
   let currentTargetMove: ((ev: Event) => void) | null = null;
@@ -62,12 +59,8 @@ const setupAnimation = () => {
   let resumeTimeout: ReturnType<typeof setTimeout> | null = null;
 
   const cleanupTarget = (target: Element) => {
-    if (currentTargetMove) {
-      target.removeEventListener("mousemove", currentTargetMove);
-    }
-    if (currentLeaveHandler) {
-      target.removeEventListener("mouseleave", currentLeaveHandler);
-    }
+    if (currentTargetMove) target.removeEventListener("mousemove", currentTargetMove);
+    if (currentLeaveHandler) target.removeEventListener("mouseleave", currentLeaveHandler);
     currentTargetMove = null;
     currentLeaveHandler = null;
   };
@@ -77,37 +70,55 @@ const setupAnimation = () => {
     yPercent: -50,
     x: window.innerWidth / 2,
     y: window.innerHeight / 2,
-    opacity: 1,
+    opacity: 0,
     display: "block",
   });
 
   const createSpinTimeline = () => {
-    if (spinTl.value) {
-      spinTl.value.kill();
-    }
-    spinTl.value = gsap
-        .timeline({repeat: -1})
-        .to(cursor, {
-          rotation: "+=360",
-          duration: props.spinDuration,
-          ease: "none",
-        });
+    if (spinTl.value) spinTl.value.kill();
+    spinTl.value = gsap.timeline({repeat: -1}).to(cursor, {
+      rotation: "+=360",
+      duration: props.spinDuration,
+      ease: "none",
+    });
   };
 
   createSpinTimeline();
 
   const moveHandler = (e: MouseEvent) => moveCursor(e.clientX, e.clientY);
+  const clickHandler = () => {
+    if (!cornersRef.value) return;
+
+    const corners = Array.from(cornersRef.value);
+    const {cornerSize} = constants;
+
+    const positions = [
+      {x: -cornerSize * 1.5, y: -cornerSize * 1.5},
+      {x: cornerSize * 0.5, y: -cornerSize * 1.5},
+      {x: cornerSize * 0.5, y: cornerSize * 0.5},
+      {x: -cornerSize * 1.5, y: cornerSize * 0.5},
+    ];
+
+    gsap.killTweensOf(corners);
+    gsap.to(corners, {
+      x: (i) => positions[i].x,
+      y: (i) => positions[i].y,
+      duration: 0.3,
+      ease: "power3.out",
+      stagger: 0,
+    });
+  };
+
   window.addEventListener("mousemove", moveHandler);
+  window.addEventListener("click", clickHandler);
 
   const enterHandler = (e: MouseEvent) => {
     const directTarget = e.target as Element;
-
     const allTargets: Element[] = [];
     let current = directTarget;
+
     while (current && current !== document.body) {
-      if (current.matches(props.targetSelector)) {
-        allTargets.push(current);
-      }
+      if (current.matches(props.targetSelector)) allTargets.push(current);
       current = current.parentElement!;
     }
 
@@ -115,10 +126,7 @@ const setupAnimation = () => {
     if (!target || !cursorRef.value || !cornersRef.value) return;
 
     if (activeTarget === target) return;
-
-    if (activeTarget) {
-      cleanupTarget(activeTarget);
-    }
+    if (activeTarget) cleanupTarget(activeTarget);
 
     if (resumeTimeout) {
       clearTimeout(resumeTimeout);
@@ -127,13 +135,23 @@ const setupAnimation = () => {
 
     activeTarget = target;
     const corners = Array.from(cornersRef.value);
-    corners.forEach((corner) => {
-      gsap.killTweensOf(corner);
-    });
+    corners.forEach((corner) => gsap.killTweensOf(corner));
     gsap.killTweensOf(cursorRef.value, "rotation");
     spinTl.value?.pause();
-
     gsap.set(cursorRef.value, {rotation: 0});
+
+    const rect = target.getBoundingClientRect();
+
+    // 🌟 Expand inner dot when hovering a target
+    if (innerDot) {
+      gsap.to(innerDot, {
+        width: 0, // grows to fill target area
+        height: 0, // grows to fill target area
+        borderRadius: 0,
+        duration: 0.3,
+        ease: "power3.out",
+      });
+    }
 
     const updateCorners = (mouseX?: number, mouseY?: number) => {
       const rect = target.getBoundingClientRect();
@@ -143,7 +161,6 @@ const setupAnimation = () => {
       const cursorCenterY = cursorRect.top + cursorRect.height / 2;
 
       const [tlc, trc, brc, blc] = Array.from(cornersRef.value!);
-
       const {borderWidth, cornerSize, parallaxStrength} = constants;
 
       const tlOffset = {
@@ -169,40 +186,24 @@ const setupAnimation = () => {
         const mouseOffsetX = (mouseX - targetCenterX) * parallaxStrength;
         const mouseOffsetY = (mouseY - targetCenterY) * parallaxStrength;
 
-        tlOffset.x += mouseOffsetX;
-        tlOffset.y += mouseOffsetY;
-        trOffset.x += mouseOffsetX;
-        trOffset.y += mouseOffsetY;
-        brOffset.x += mouseOffsetX;
-        brOffset.y += mouseOffsetY;
-        blOffset.x += mouseOffsetX;
-        blOffset.y += mouseOffsetY;
+        [tlOffset, trOffset, brOffset, blOffset].forEach((offset) => {
+          offset.x += mouseOffsetX;
+          offset.y += mouseOffsetY;
+        });
       }
 
-      const tl = gsap.timeline();
-      const corners = [tlc, trc, brc, blc];
-      const offsets = [tlOffset, trOffset, brOffset, blOffset];
-
-      corners.forEach((corner, index) => {
-        tl.to(
-            corner as HTMLElement,
-            {
-              x: offsets[index].x,
-              y: offsets[index].y,
-              duration: 0.2,
-              ease: "power2.out",
-            },
-            0,
-        );
+      gsap.to([tlc, trc, brc, blc], {
+        x: (i) => [tlOffset.x, trOffset.x, brOffset.x, blOffset.x][i],
+        y: (i) => [tlOffset.y, trOffset.y, brOffset.y, blOffset.y][i],
+        duration: 0.2,
+        ease: "power2.out",
+        stagger: 0,
       });
     };
 
     isAnimatingToTarget = true;
     updateCorners();
-
-    setTimeout(() => {
-      isAnimatingToTarget = false;
-    }, 1);
+    setTimeout(() => (isAnimatingToTarget = false), 1);
 
     let moveThrottle: number | null = null;
     const targetMove = (ev: Event) => {
@@ -230,45 +231,42 @@ const setupAnimation = () => {
           {x: -cornerSize * 1.5, y: cornerSize * 0.5},
         ];
 
-        const tl = gsap.timeline();
-        corners.forEach((corner, index) => {
-          tl.to(
-              corner as HTMLElement,
-              {
-                x: positions[index].x,
-                y: positions[index].y,
-                duration: 0.3,
-                ease: "power3.out",
-              },
-              0,
-          );
+        gsap.to(corners, {
+          x: (i) => positions[i].x,
+          y: (i) => positions[i].y,
+          duration: 0.3,
+          ease: "power3.out",
+          stagger: 0,
+        });
+      }
+
+      // 🌟 Reset inner dot back to original small size
+      if (innerDot) {
+        gsap.to(innerDot, {
+          width: 4,   // original width (was w-1 in Tailwind = 0.25rem ≈ 4px)
+          height: 4,  // original height
+          duration: 0.3,
+          ease: "power3.out",
         });
       }
 
       resumeTimeout = setTimeout(() => {
         if (!activeTarget && cursorRef.value && spinTl.value) {
-          const currentRotation = gsap.getProperty(
-              cursorRef.value,
-              "rotation",
-          ) as number;
+          const currentRotation = gsap.getProperty(cursorRef.value, "rotation") as number;
           const normalizedRotation = currentRotation % 360;
 
           spinTl.value.kill();
-          spinTl.value = gsap
-              .timeline({repeat: -1})
-              .to(cursorRef.value, {
-                rotation: "+=360",
-                duration: props.spinDuration,
-                ease: "none",
-              });
+          spinTl.value = gsap.timeline({repeat: -1}).to(cursorRef.value, {
+            rotation: "+=360",
+            duration: props.spinDuration,
+            ease: "none",
+          });
 
           gsap.to(cursorRef.value, {
             rotation: normalizedRotation + 360,
             duration: props.spinDuration * (1 - normalizedRotation / 360),
             ease: "none",
-            onComplete: () => {
-              spinTl.value?.restart();
-            },
+            onComplete: () => spinTl.value?.restart(),
           });
         }
         resumeTimeout = null;
@@ -288,102 +286,47 @@ const setupAnimation = () => {
 
   cleanupAnimation = () => {
     window.removeEventListener("mousemove", moveHandler);
+    window.removeEventListener("click", clickHandler);
     window.removeEventListener("mouseover", enterHandler);
-
-    if (activeTarget) {
-      cleanupTarget(activeTarget);
-    }
-
-    if (resumeTimeout) {
-      clearTimeout(resumeTimeout);
-      resumeTimeout = null;
-    }
-
+    if (activeTarget) cleanupTarget(activeTarget);
+    if (resumeTimeout) clearTimeout(resumeTimeout);
     spinTl.value?.kill();
-    spinTl.value = null;
-
-    if (cursorRef.value) {
-      gsap.killTweensOf(cursorRef.value);
-    }
-    if (cornersRef.value) {
-      gsap.killTweensOf(Array.from(cornersRef.value));
-    }
-
-    if (cursorRef.value) {
-      gsap.set(cursorRef.value, {
-        x: 0,
-        y: 0,
-        rotation: 0,
-        opacity: 0,
-        display: "none",
-      });
-    }
-
+    gsap.killTweensOf([cursorRef.value, cornersRef.value]);
+    gsap.set(cursorRef.value, {opacity: 0, display: "none"});
     document.body.style.cursor = originalCursor;
-    activeTarget = null;
   };
 };
 
-onMounted(() => {
-  setupAnimation();
-});
-
-onBeforeUnmount(() => {
-  cleanupAnimation();
-});
-
-watch(
-    () => [props.targetSelector, props.spinDuration, props.hideDefaultCursor],
-    () => {
-      cleanupAnimation();
-      setupAnimation();
-    },
-);
-
-watch(
-    () => props.spinDuration,
-    () => {
-      if (!cursorRef.value || !spinTl.value) return;
-
-      if (spinTl.value.isActive()) {
-        spinTl.value.kill();
-        spinTl.value = gsap
-            .timeline({repeat: -1})
-            .to(cursorRef.value, {
-              rotation: "+=360",
-              duration: props.spinDuration,
-              ease: "none",
-            });
-      }
-    },
-    {immediate: true},
-);
+onMounted(setupAnimation);
+onBeforeUnmount(cleanupAnimation);
 </script>
 
 <template>
   <div
       ref="cursorRef"
-      class="top-0 left-0 z-[9999] fixed w-0 h-0 -translate-x-1/2 -translate-y-1/2 pointer-events-none mix-blend-difference transform opacity-0"
+      id="target-cursor"
+      class="fixed top-0 left-0 z-[9999] w-0 h-0 pointer-events-none mix-blend-difference transform opacity-0 target-cursor"
       :style="{ willChange: 'transform' }"
   >
     <div
-        class="top-1/2 left-1/2 absolute bg-white rounded-full w-1 h-1 -translate-x-1/2 -translate-y-1/2 transform"
+        ref="innerDotRef"
+        class="absolute top-1/2 left-1/2 bg-white rounded-full w-1 h-1 -translate-x-1/2 -translate-y-1/2 transform"
         :style="{ willChange: 'transform' }"
     />
     <div
-        class="top-1/2 left-1/2 absolute border-[2px] border-white border-r-0 border-b-0 w-3 h-3 -translate-x-[150%] -translate-y-[150%] target-cursor-corner transform"
+        class="absolute top-1/2 left-1/2 border-[2px] border-white border-r-0 border-b-0 w-3 h-3 -translate-x-[150%] -translate-y-[150%] target-cursor-corner transform"
         :style="{ willChange: 'transform' }"
     />
     <div
-        class="top-1/2 left-1/2 absolute border-[2px] border-white border-b-0 border-l-0 w-3 h-3 -translate-y-[150%] translate-x-1/2 target-cursor-corner transform"
+        class="absolute top-1/2 left-1/2 border-[2px] border-white border-b-0 border-l-0 w-3 h-3 -translate-y-[150%] translate-x-1/2 target-cursor-corner transform"
         :style="{ willChange: 'transform' }"
     />
     <div
-        class="top-1/2 left-1/2 absolute border-[2px] border-white border-t-0 border-l-0 w-3 h-3 translate-x-1/2 translate-y-1/2 target-cursor-corner transform"
+        class="absolute top-1/2 left-1/2 border-[2px] border-white border-t-0 border-l-0 w-3 h-3 translate-x-1/2 translate-y-1/2 target-cursor-corner transform"
         :style="{ willChange: 'transform' }"
     />
     <div
-        class="top-1/2 left-1/2 absolute border-[2px] border-white border-t-0 border-r-0 w-3 h-3 -translate-x-[150%] translate-y-1/2 target-cursor-corner transform"
+        class="absolute top-1/2 left-1/2 border-[2px] border-white border-t-0 border-r-0 w-3 h-3 -translate-x-[150%] translate-y-1/2 target-cursor-corner transform"
         :style="{ willChange: 'transform' }"
     />
   </div>

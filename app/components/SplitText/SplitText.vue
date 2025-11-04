@@ -32,7 +32,7 @@ gsap.registerPlugin(ScrollTrigger, GSAPSplitText);
 
 export interface SplitTextProps {
   text: string;
-  className?: string;
+  className?: string | number | array;
   delay?: number;
   duration?: number;
   ease?: string | ((t: number) => number);

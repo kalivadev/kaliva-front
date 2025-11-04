@@ -1,70 +1,126 @@
 <template>
-  <section ref="section" class="container py-20 font-secondary">
-    <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
+  <section ref="section" class="container py-20 font-secondary md:h-screen">
+    <Badge ref="badge" class="rounded-full mx-auto flex">
       <InfoIcon class="w-[18px] h-[18px]"/>
       propos de KΛLIVΛ
     </Badge>
 
     <h1 ref="headline"
-        class="text-[42px] max-w-lg text-center mx-auto leading-[48px] font-bold mt-12 opacity-0 translate-y-10">
-      Un réseau exclusif pour investisseurs qualifiés
+        class="text-3xl md:text-[42px] max-w-lg text-center mx-auto md:leading-[48px] font-bold mt-12 md:opacity-0 md:translate-y-80">
+      <BlurText
+          v-if="width > 768 ? showHeadline : true"
+          text="Un réseau exclusif pour investisseurs qualifiés"
+          :delay="200"
+          class-name="text-center justify-center"
+          animate-by="words"
+          direction="top"
+          :threshold="0.1"
+          root-margin="0px"
+          :step-duration="0.35"
+      />
     </h1>
 
-    <p ref="description" class="max-w-2xl mx-auto text-center mt-6 text-lg opacity-0 translate-y-10">
+
+    <p ref="description" class="max-w-2xl mx-auto text-center mt-6 text-lg md:opacity-0 md:translate-y-10">
       Notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide : chaque
       annonce est validée, chaque investisseur est filtré, chaque transaction est directe.
     </p>
 
-    <div ref="cardsContainer" class="grid grid-cols-3 gap-15 mt-20 opacity-0">
-      <div
-          v-for="(card, index) in cards"
-          :key="index"
-          class="text-center border-8 border-muted-foreground/20 rounded-2xl p-6 opacity-0 translate-y-10"
-          :ref="el => cardsRefs[index] = el"
-      >
-        <div
-            class="bg-gradient-to-b from-black to-[#333] size-10 flex items-center justify-center rounded-[14px] mx-auto">
-          <component :is="card.icon"/>
-        </div>
-        <h1 class="text-xl font-bold mt-4">{{ card.title }}</h1>
-        <p class="mt-3">{{ card.text }}</p>
-        <h1 class="mt-6 font-sm font-bold">{{ card.footer }}</h1>
-      </div>
-    </div>
 
-    <div ref="statsRow"
-         class="grid grid-cols-3 border-y-8 text-center border-muted-foreground/20 mt-10 py-10 opacity-0">
-      <div v-for="(stat, i) in stats" :key="i" class="opacity-0 translate-y-10" :ref="el => statsRefs[i] = el">
-        <h3 class="font-bold text-3xl">{{ stat.value }}</h3>
-        <h3 class="text-sm text-secondary-foreground mt-1">{{ stat.label }}</h3>
-      </div>
-    </div>
+    <div ref="cardsContainer" class="grid md:grid-cols-3 gap-15 mt-20 md:opacity-0">
+      <div :ref="el => cardsRefs[index] = el" v-for="(card, index) in cards"
+           class="md:opacity-0 md:translate-y-10 h-full"
+           :key="index">
+        <TiltedCard
+            :rotate-amplitude="14"
+            :scale-on-hover="1.1"
+            :show-mobile-warning="true"
+            :show-tooltip="true"
+            :display-overlay-content="false"
 
-    <div ref="missionValues" class="grid grid-cols-2 gap-10 mt-20 opacity-0">
-      <div v-for="(block, i) in missionBlocks" :key="i"
-           class="border-8 border-muted-foreground/20 rounded-2xl p-10 opacity-0 translate-y-10"
-           :ref="el => missionRefs[i] = el">
-        <div class="flex items-center gap-10 border-b pb-10 mb-10">
-          <div>
+        >
+          <SpotlightCard class-name="!p-0 border-0 h-full" spotlight-color="rgba(0, 165, 255, 0.50)">
             <div
-                class="bg-gradient-to-b from-black to-[#333] size-[88px] flex items-center justify-center rounded-[14px] mx-auto">
-              <BullsEye/>
+                class="text-center border-8 border-muted-foreground/20 h-full rounded-3xl p-6"
+            >
+              <div
+                  class="bg-gradient-to-b from-black to-[#333] size-10 flex items-center justify-center rounded-[14px] mx-auto">
+                <component :is="card.icon"/>
+              </div>
+              <h1 class="text-xl font-bold mt-4">{{ card.title }}</h1>
+              <p class="mt-3">{{ card.text }}</p>
+              <h1 class="mt-6 font-sm font-bold">{{ card.footer }}</h1>
             </div>
-          </div>
-          <h1 class="text-5xl font-bold" v-html="block.title"></h1>
-        </div>
-        <p class="text-2xl">{{ block.text }}</p>
+          </SpotlightCard>
+        </TiltedCard>
       </div>
     </div>
 
-    <NuxtLink to="/signup">
-      <Button ref="ctaBtn"
-              variant="outline"
-              class="rounded-full h-16 px-10 bg-gradient-to-b from-black to-[#333] mt-15 text-3xl mx-auto flex opacity-0 translate-y-10"
-      >
-        rejoindre KΛLIVΛ
-      </Button>
-    </NuxtLink>
+  </section>
+  <section ref="section3" class="container py-20 font-secondary min-h-screen">
+    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10">
+      <div class="space-y-10 md:space-y-6">
+        <div class=" md:opacity-0 md:translate-y-10" v-for="(block, i) in missionBlocks" :key="i"
+             :ref="el => missionRefs[i] = el">
+          <TiltedCard
+              :rotate-amplitude="14"
+              :scale-on-hover="1.1"
+              :show-mobile-warning="true"
+              :show-tooltip="true"
+              :display-overlay-content="false"
+          >
+            <SpotlightCard class-name="!p-0 border-0" spotlight-color="rgba(0, 165, 255, 0.50)">
+              <div
+                  class="border-8 border-muted-foreground/20 rounded-3xl p-10"
+              >
+                <div class="flex items-center gap-10 border-b pb-10 mb-10">
+                  <div>
+                    <div
+                        class="bg-gradient-to-b from-black to-[#333] size-[88px] flex items-center justify-center rounded-[14px] mx-auto">
+                      <BullsEye/>
+                    </div>
+                  </div>
+                  <h1 class="text-5xl font-bold" v-html="block.title"></h1>
+                </div>
+                <p class="text-2xl">{{ block.text }}</p>
+              </div>
+            </SpotlightCard>
+          </TiltedCard>
+        </div>
+      </div>
+      <div class="md:opacity-0 md:translate-y-10 h-full mt-10 md:mt-0" :ref="el => missionRefs[2] = el">
+        <TiltedCard
+            :rotate-amplitude="14"
+            :scale-on-hover="1.1"
+            :show-mobile-warning="true"
+            :show-tooltip="true"
+            :display-overlay-content="false"
+        >
+          <SpotlightCard class-name="!p-0 border-0 !h-full" spotlight-color="rgba(0, 165, 255, 0.50)">
+            <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 pt-20  "
+            >
+              <div class="flex items-center gap-10 border-b pb-10 mb-10">
+                <div>
+                  <div
+                      class="bg-gradient-to-b from-black to-[#333] size-[88px] flex items-center justify-center rounded-[14px] mx-auto">
+                    <BullsEye/>
+                  </div>
+                </div>
+                <h1 class="text-5xl font-bold">nos <br> valeurs</h1></div>
+              <p class="text-2xl"><span class="font-bold">transparence:</span> <br> Aucune commission superflue, aucun
+                frais
+                imprévu : une transparence totale. </p>
+              <p class="text-2xl mt-15"><span class="font-bold">discrétion:</span> <br> Vos informations et transactions
+                sont
+                soigneusement protégées, </p>
+              <p class="text-2xl mt-15"><span class="font-bold">performance:</span> <br> Un processus soigneusement
+                élaboré
+                pour garantir une rapidité optimale, </p>
+            </section>
+          </SpotlightCard>
+        </TiltedCard>
+      </div>
+    </div>
   </section>
 </template>
 
@@ -78,12 +134,20 @@ import DoubleTick from "~/components/icons/DoubleTick.vue";
 import HandshakeIcon from "~/components/icons/HandshakeIcon.vue";
 import UserSheild from "~/components/icons/UserSheild.vue";
 import BullsEye from "~/components/icons/BullsEye.vue";
+import BlurText from "~/components/BlurText/BlurText.vue";
+import TiltedCard from "~/components/TiltedCard/TiltedCard.vue";
+import SpotlightCard from "~/components/SpotlightCard/SpotlightCard.vue";
+import CountUp from "~/components/CountUp/CountUp.vue";
+import CounterAnimation from "~/components/homepage/CounterAnimation.vue";
+import { useWindowSize } from '@vueuse/core'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const section = ref(null);
+const section2 = ref(null);
+const section3 = ref(null);
 const badge = ref(null);
 const headline = ref(null);
 const description = ref(null);
@@ -93,7 +157,8 @@ const statsRow = ref(null);
 const statsRefs = ref([]);
 const missionValues = ref(null);
 const missionRefs = ref([]);
-const ctaBtn = ref(null);
+const showHeadline = ref(false)
+const {width, height} = useWindowSize()
 
 const cards = [
   {
@@ -116,11 +181,6 @@ const cards = [
   }
 ];
 
-const stats = [
-  {value: "98%", label: "Taux de validation"},
-  {value: "24h", label: "Délai moyen"},
-  {value: "100%", label: "Transactions sécurisées"},
-];
 
 const missionBlocks = [
   {
@@ -134,26 +194,72 @@ const missionBlocks = [
 ];
 
 onMounted(() => {
+
+  const mm = gsap.matchMedia();
+
+  mm.add("(min-width: 768px)", () => {
+
+
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.value,
+        start: "top top",
+        end: "+=1000", // extended scroll range for smoother motion
+        scrub: 1.5, // makes scrub smoother and more elastic,
+        pin: true,
+        pinSpacing: true,
+        pinSpacer: true,
+        pinType: "transform",
+
+      },
+    });
+
+
+    gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: section.value, start: "top bottom", end: "bottom 90%", scrub: 1,
+          },
+        }).to(headline.value, {
+      y: 0,
+      opacity: 1,
+      duration: 1.2,
+      ease: "power2.out",
+      onStart: () => (showHeadline.value = true),
+      onReverseComplete: () => (showHeadline.value = false),
+    }, "-=0.5")
+        .to(description.value, {y: 0, opacity: 1, duration: 1.2, ease: "power2.out"}, "-=0.4")
+        .to(cardsContainer.value, {opacity: 1, duration: 0.5})
+        .to(cardsRefs.value, {y: 0, opacity: 1, stagger: 0.4, duration: 1.5, ease: "power2.out"}, "-=0.3")
+
+
+    animateSection3()
+  })
+});
+
+
+const animateSection3 = () => {
   const tl = gsap.timeline({
     scrollTrigger: {
-      trigger: section.value,
+      trigger: section3.value,
       start: "top top",
-      end: "+=2000",
-      scrub: true,
+      end: "+=100", // extended scroll range for smoother motion
+      scrub: 1.5, // makes scrub smoother and more elastic,
       pin: true,
-      markers: true, // remove in production
+      pinSpacing: true,
+      pinSpacer: true,
+      pinType: "transform",
     },
   });
 
-  tl.to(badge.value?.$el || badge.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"})
-      .to(headline.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"}, "-=0.3")
-      .to(description.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"}, "-=0.2")
-      .to(cardsContainer.value, {opacity: 1, duration: 0.1})
-      .to(cardsRefs.value, {y: 0, opacity: 1, stagger: 0.3, duration: 1, ease: "power2.out"}, "-=0.2")
-      .to(statsRow.value, {opacity: 1, duration: 0.2})
-      .to(statsRefs.value, {y: 0, opacity: 1, stagger: 0.2, duration: 0.8, ease: "power2.out"}, "-=0.1")
-      .to(missionValues.value, {opacity: 1, duration: 0.2})
-      .to(missionRefs.value, {y: 0, opacity: 1, stagger: 0.3, duration: 1, ease: "power2.out"}, "-=0.2")
-      .to(ctaBtn.value, {y: 0, opacity: 1, duration: 0.8, ease: "power2.out"}, "-=0.3");
-});
+
+  gsap
+      .timeline({
+        scrollTrigger: {
+          trigger: section3.value, start: "top bottom", end: "bottom 90%", scrub: 1,
+        },
+      }).to(missionValues.value, {opacity: 1, duration: 1})
+      .to(missionRefs.value, {y: 0, opacity: 1, stagger: 0.4, duration: 1.5, ease: "power2.out"},)
+
+}
 </script>

@@ -39,15 +39,4 @@ import GridDistortion from "~/components/GridDistortion/GridDistortion.vue";
     box-shadow: inset 0 0 20px 20px #00000000;
   }
 }
-
-body {
-  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b239d7aeb290a31ac5_cursor-default%402x.svg") 2 0,
-  auto;
-}
-
-a,
-button, .cursor-custom {
-  cursor: url("https://cdn.prod.website-files.com/6708f85ff3d3cba6aff436fb/671251b212e6b71494aa67ff_cursor-pointer%402x.svg") 12 0,
-  pointer;
-}
 </style>

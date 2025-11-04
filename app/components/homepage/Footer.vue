@@ -1,7 +1,7 @@
 <template>
-  <section class="mt-40 pt-20 font-secondary text-white border-t border-white/15">
-    <div class="container py-[112px]">
-      <div class="grid grid-cols-3">
+  <section class="md:mt-40 mt-10 pt-10 md:pt-20 font-secondary text-white border-t border-white/15">
+    <div class="md:container px-4 md:px-0 md:py-[112px]">
+      <div class="md:grid grid-cols-3 space-y-10 md:space-y-0">
         <h1 class="text-lg max-w-lg">Kaliva a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
           et transparent. Nous
           connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
@@ -45,7 +45,7 @@
         </div>
       </div>
     </div>
-    <FooterText class="w-full h-auto px-6"/>
+    <FooterText class="w-full h-auto px-6 mt-10 md:mt-0"/>
   </section>
 </template>
 

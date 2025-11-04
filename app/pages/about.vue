@@ -1,161 +1,180 @@
 <template>
-  <div>
-
-    <section ref="section" class="container mt-20 py-20 font-secondary">
-      <Badge ref="badge" class="rounded-full mx-auto flex opacity-0 translate-y-10">
-        <SheildIcon/>
-        À propos de KΛLIVΛ
-      </Badge>
-
-      <h1
-          ref="headline"
-          class="text-[80px] text-center mx-auto leading-[80px] mt-12 opacity-0 translate-y-10"
-      >
-        chez KΛLIVΛ, nous pensons <br/>
-        que l’immobilier <span class="font-bold">mérite mieux.</span>
-      </h1>
-
-      <div ref="cardsContainer" class="flex justify-between mt-20 opacity-0">
-        <div
-            v-for="(card, index) in cards"
-            :key="index"
-            class="text-[40px] opacity-0 translate-y-10"
-            :ref="el => cardsRefs[index] = el"
-        >
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-            0{{ index + 1 }}
-          </h1>
-          <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-            <span class="font-bold">mieux</span> {{ card }}
-          </h1>
+  <section ref="section" class="mt-40 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
+    <div class="container">
+      <div ref="faqRow" class="flex gap-8 opacity-0">
+        <h1 ref="faqTitle" class="text-6xl leading-[70px] max-w-lg opacity-0 translate-x-[-50px]">
+          foire aux questions <br> (faq)
+        </h1>
+        <div ref="faqCard"
+             class="flex-1 bg-white rounded-2xl text-black p-6 max-w-xl ml-auto opacity-0 translate-x-[50px]">
+          <Tabs default-value="account" class="w-full ">
+            <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2">
+              <TabsTrigger value="account" class="rounded-4xl h-11 font-semibold text-lg">
+                Pour les Propriétaires
+              </TabsTrigger>
+              <TabsTrigger value="password" class="rounded-4xl h-11 font-semibold text-lg">
+                Propriétaire
+              </TabsTrigger>
+            </TabsList>
+          </Tabs>
+          <div class="mt-6">
+            <FAQs/>
+          </div>
         </div>
       </div>
 
-    </section>
-    <section ref="bgSection" class="min-h-screen container flex items-center justify-center -mt-[260px]">
-      <div
-          class="mt-[140px] rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-[618px] flex items-center justify-center scale-95"
-      >
-        <h1
-            ref="aboutTextRef"
-            class="text-muted-foreground text-5xl max-w-6xl text-center leading-[60px]"
-        >
-          <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
-          directement les propriétaires et les investisseurs sérieux, sans
-          intermédiaire, sans pourcentage, et sans perte de valeur.
-        </h1>
-      </div>
-    </section>
+      <div ref="contactRow" class="flex gap-8 mt-40 opacity-0">
+        <div class="flex-1">
+          <div ref="contactForm"
+               class="max-w-2xl bg-white rounded-2xl text-black p-6 opacity-0 translate-y-10 scale-95">
+            <CForm class="space-y-7 [&_label]:mb-4 font-medium text-muted-foreground" :initialValues="form"
+                   :schema="schema">
+              <CField label="Nom complet" name="email">
+                <CInput class="border-0 bg-[#F6F7F6] rounded-full " v-model="form.email" placeholder="Votre nom"
+                        type="text"/>
+              </CField>
+              <CField label="Email Address" name="email">
+                <CInput class="border-0 bg-[#F6F7F6] rounded-full" v-model="form.email" placeholder="Votre@email.com"
+                        type="text"/>
+              </CField>
+              <CField label="Message" name="email">
+                <Textarea class="border-0 bg-[#F6F7F6] rounded-2xl h-40" placeholder="Écrivez votre message" rows="10"/>
+              </CField>
 
-  </div>
+              <GsapButton
+                  variant="outlined"
+                  class="!rounded-full h-12 px-10 mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black ">
+                Envoyer le message
+                <ArrowRight class="ms-auto"/>
+              </GsapButton>
+
+            </CForm>
+          </div>
+        </div>
+
+        <div ref="contactContent" class="max-w-2xl flex flex-col justify-between opacity-0">
+          <h1 ref="contactTitle" class="text-6xl leading-[70px] ml-auto opacity-0 translate-x-[50px]">
+            Prêt à changer les règles de l'immobilier ?
+          </h1>
+          <div ref="contactText" class="space-y-12 opacity-0 translate-y-10">
+            <p>Que vous souhaitiez vendre votre bien en toute discrétion ou accéder à des opportunités d'investissement
+              exclusives, notre équipe est à votre écoute.</p>
+            <p>Remplissez le formulaire ci-dessous ou écrivez-nous directement à kaliva@kaliva.ch. Nous nous engageons à
+              vous répondre sous 48 heures.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <Footer/>
+  </section>
 </template>
 
-<script setup>
-import { ref, onMounted } from "vue";
+<script setup lang="ts">
+import {ref, onMounted} from "vue";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SheildIcon from "~/components/icons/SheildIcon.vue";
+import {ScrollTrigger} from "gsap/ScrollTrigger";
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/components/ui/tabs"
+import FAQs from "~/components/homepage/FAQs.vue";
+import CForm from "~/components/common/form/CForm.vue";
+import PasswordInput from "~/components/common/form/PasswordInput.vue";
+import CField from "~/components/common/form/CField.vue";
+import CInput from "~/components/common/form/CInput.vue";
+import {email, helpers, required} from "@vuelidate/validators";
+import {ArrowRight} from 'lucide-vue-next'
+import {Textarea} from '@/components/ui/textarea'
+import Footer from "~/components/homepage/Footer.vue";
+import GsapButton from '@/components/common/GsapButton.vue'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const section = ref(null);
-const badge = ref(null);
-const headline = ref(null);
-const cardsContainer = ref(null);
-const cardsRefs = ref([]);
-const bgSection = ref(null);
-const aboutTextRef = ref(null);
+const faqRow = ref(null);
+const faqTitle = ref(null);
+const faqCard = ref(null);
+const contactRow = ref(null);
+const contactForm = ref(null);
+const contactContent = ref(null);
+const contactTitle = ref(null);
+const contactText = ref(null);
 
-const cards = ref([
-  "qu’un système opaque, long, et coûteux.",
-  "qu’une commission calculée sur votre succès.",
-  "qu’une simple vitrine digitale sans sélection.",
-]);
+const loading = ref(false)
+const form = ref({
+  email: '',
+  password: ''
+})
+
+const schema = {
+  email: {
+    email: helpers.withMessage('Type a valid email', email),
+    required: helpers.withMessage('Email is required', required)
+  },
+  password: {required: helpers.withMessage('Password is required', required)}
+}
 
 onMounted(() => {
-  // Main section animation
   const tl = gsap.timeline({
     scrollTrigger: {
       trigger: section.value,
       start: "top top",
-      end: "+=1600",
+      end: "+=2500",
       scrub: true,
-      markers: true,
       pin: true,
     },
   });
 
-  tl.to(badge.value?.$el || badge.value, {
-    y: 0,
+  // FAQ section animations
+  tl.to(faqRow.value, {
     opacity: 1,
-    duration: 0.6,
-    ease: "power2.out",
+    duration: 0.2
   })
-      .to(
-          headline.value,
-          {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},
-          "-=0.3"
-      )
-      .to(cardsContainer.value, {opacity: 1, duration: 0.1})
-      .to(
-          cardsRefs.value,
-          {
-            y: 0,
-            opacity: 1,
-            stagger: 0.4,
-            duration: 1.2,
-            ease: "power2.out",
-          },
-          "-=0.2"
-      )
+      .to(faqTitle.value, {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.1")
+      .to(faqCard.value, {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.6")
 
-
-  // === Text split + letter animation for aboutTextRef ===
-  const aboutText = aboutTextRef.value;
-  if (aboutText) {
-    const text = aboutText.textContent?.trim() || "";
-    const hasProcessed = aboutText.querySelector(".letter");
-
-    if (!hasProcessed) {
-      // Replace content with wrapped spans
-      aboutText.innerHTML =
-          text
-              .split(" ")
-              .map(
-                  (word) =>
-                      `<span class="word" style="will-change: opacity; display: inline-block;">${word
-                          .split("")
-                          .map(
-                              (letter) =>
-                                  `<span class="letter text-white" style="will-change: opacity; display: inline-block;">${letter}</span>`
-                          )
-                          .join("")}</span>`
-              )
-              .join(" ") + " ";
-
-      const letters = aboutText.querySelectorAll(".letter");
-      gsap.set(letters, {opacity: 0.2});
-
-      gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: bgSection.value,
-              start: "top -10%",
-              end: "+=1600",
-              scrub: 1,
-              pin: true,
-              markers: {startColor: 'pink', endColor: 'pink',}, // remove in production
-            },
-          })
-          .to(letters, {
-            opacity: 1,
-            duration: 1,
-            stagger: 0.02,
-            ease: "power2.out",
-          });
-    }
-  }
+      // Contact section animations
+      .to(contactRow.value, {
+        opacity: 1,
+        duration: 0.2
+      })
+      .to(contactForm.value, {
+        y: 0,
+        opacity: 1,
+        scale: 1,
+        duration: 1,
+        ease: "power2.out"
+      }, "-=0.1")
+      .to(contactContent.value, {
+        opacity: 1,
+        duration: 0.2
+      })
+      .to(contactTitle.value, {
+        x: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.4")
+      .to(contactText.value, {
+        y: 0,
+        opacity: 1,
+        duration: 0.8,
+        ease: "power2.out"
+      }, "-=0.3");
 });
 </script>

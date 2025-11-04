@@ -11,13 +11,13 @@
       </AnimatedContent>
       <div class="mt-8">
         <AnimatedContent :delay="0.2">
-          <Button variant="outline" class="w-full btn-outline rounded-full" type="submit">
+          <GsapButton variant="filled" class="w-full" flair-class="bg-black">
             <GoogleIcon class="!w-6 !h-6"/>
             Sign in with Google
-          </Button>
+          </GsapButton>
+
         </AnimatedContent>
         <AnimatedContent :delay="0.3">
-
           <div class="relative my-6">
             <Separator></Separator>
             <span class="absolute left-1/2 top-1/2 -translate-1/2 bg-background px-4 text-sm">Or Sign in with</span>
@@ -51,9 +51,9 @@
             </div>
           </AnimatedContent>
           <AnimatedContent :delay="0.7">
-            <Button variant="secondary" :loading="loading" class="w-full rounded-full" type="submit">
+            <GsapButton variant="outlined" class="w-full" type="submit">
               Sign in
-            </Button>
+            </GsapButton>
           </AnimatedContent>
           <AnimatedContent :delay="0.8">
             <p class="text-center">
@@ -78,6 +78,7 @@ import PasswordInput from '~/components/common/form/PasswordInput.vue'
 import GoogleIcon from '~/components/icons/GoogleIcon.vue'
 import transitionConfig from '~/helpers/transitionConfig'
 import AnimatedContent from '~/components/AnimatedContent/AnimatedContent.vue'
+import GsapButton from "~/components/common/GsapButton.vue";
 
 definePageMeta({
   layout: 'auth',
