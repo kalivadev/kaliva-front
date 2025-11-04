@@ -1,0 +1,323 @@
+<template>
+  <div class="bg-foreground text-background min-h-screen" :class="{ 'overflow-hidden !h-screen' : isPageLoading}">
+    <!-- page loader-->
+    <div
+        v-if="isPageLoading"
+        class="fixed inset-0 z-[9999] flex items-center justify-center bg-foreground"
+    >
+      <Logo v-show="showLogo" ref="animatedLogo" class="cursor-target"/>
+    </div>
+    <!--page loader ends-->
+    <!--HeroSection -->
+    <section class="flex min-h-screen relative">
+      <aside class="px-4 py-5 w-[190px] flex flex-col justify-between ">
+        <Logo class="cursor-target cursor-pointer" ref="headerLogo"/>
+        <div>
+
+          <template v-if="!isPageLoading">
+            <BlurText
+                text="accedez a un réseau exclusif !"
+                :delay="0"
+                class-name="text-3xl"
+                animate-by="words"
+                direction="top"
+                :threshold="0.1"
+                root-margin="0px"
+                :step-duration="0.35"
+            />
+            <AnimatedContent :delay="0.5">
+              <NuxtLink to="/signup">
+                <Button variant="outline"
+                        class="rounded bg-gradient-to-b from-black to-[#333] w-full hover:text-foreground mt-6">
+                  rejoindre KALIVA
+                </Button>
+              </NuxtLink>
+            </AnimatedContent>
+            <AnimatedContent :delay="0.6">
+              <NuxtLink to="/login">
+                <Button class="rounded lowercase w-full mt-2.5" variant="secondary">SE COnNecTER
+                </Button>
+              </NuxtLink>
+            </AnimatedContent>
+            <AnimatedContent :delay="0.7">
+              <nav>
+                <ul
+                    class="list-disc pl-5 mt-[120px] lowercase text-muted-foreground space-y-2"
+                    @mouseleave="resetAll"
+                >
+                  <li
+                      v-for="(city, index) in cities"
+                      :key="city"
+                      ref="itemRefs"
+                      class=" cursor-pointer hover:text-black cursor-target w-fit text-nowrap leading-tight"
+                      @mouseenter="handleHover(index)"
+                  >
+                    {{ city }}
+                  </li>
+                </ul>
+              </nav>
+            </AnimatedContent>
+          </template>
+        </div>
+        <AnimatedContent :distance="-100" v-if="!isPageLoading">
+          <p class="border-t pt-1.5 text-sm leading-[14px]">KALIVA -
+            {{ new Date().getFullYear() }} <br>
+            tous droits reserves</p>
+        </AnimatedContent>
+      </aside>
+      <!-- hero content -->
+      <div
+          class="bg-[url('/hero/heroBackground.png')] bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between py-8 select-none cursor-nonee"
+          ref="heroSection">
+        <div @click.stop="toggleMenu($event)">
+          <div ref="menuIconRef"
+               class="absolute right-16 cursor-pointer group p-6 z-40 cursor-target active:scale-75 "
+               :class="[showMenu ? '' : 'hover:bg-white']">
+
+            <!-- top bar -->
+            <div
+                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full "
+                :class="[showMenu ? 'bg-white rotate-45 translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
+            ></div>
+
+            <!-- bottom bar -->
+            <div
+                class="h-0.5 w-20 transition-all ease-in-out origin-center rounded-full mt-7"
+                :class="[showMenu ? 'bg-white -rotate-45 -translate-y-3.5 group-hover:bg-white' : 'bg-black rotate-0 translate-y-0 group-hover:[#555]']"
+            ></div>
+          </div>
+        </div>
+        <div @click.stop ref="menuOverlay"
+             class="flex items-center justify-center absolute top-0 left-0 w-full h-full z-30 cursor-auto opacity-0 pointer-events-none">
+          <div class="h-screen w-full absolute top-0 left-0 -z-10">
+            <DarkVeil
+                :hue-shift="200"
+                :noise-intensity="0"
+                :scanline-intensity="3"
+                :speed="2"
+                :scanline-frequency="10"
+                :warp-amount="5"
+                :resolution-scale="1"
+            />
+          </div>
+          <HeroMenu v-if="showMenu"/>
+        </div>
+        <div class="text-center" v-if="!isPageLoading">
+          <AnimatedContent :delay="0.8">
+            <RotatingText text="5"/>
+          </AnimatedContent>
+          <AnimatedContent :delay="0.9">
+            <h1 class="text-6xl font-secondary mt-10">opportunités</h1>
+          </AnimatedContent>
+          <AnimatedContent :delay="1">
+            <h1 class="text-6xl font-secondary font-bold">off market</h1>
+          </AnimatedContent>
+          <AnimatedContent :delay="1.1">
+            <EyeLock class="mx-auto mt-6"/>
+          </AnimatedContent>
+        </div>
+        <FadeContent v-if="!isPageLoading" :delay="1.2">
+          <HeroDescription/>
+        </FadeContent>
+      </div>
+    </section>
+
+    <ComponentsWrapper v-if="!isPageLoading"/>
+  </div>
+
+</template>
+
+<script setup>
+import Logo from '~/components/icons/Logo.vue'
+import gsap from 'gsap'
+import HeroDescription from '~/components/icons/HeroDescription.vue'
+import EyeLock from '~/components/icons/EyeLock.vue'
+import HeroMenu from '~/components/HeroMenu.vue'
+import BlurText from '~/components/BlurText/BlurText.vue'
+import AnimatedContent from "~/components/AnimatedContent/AnimatedContent.vue";
+import FadeContent from "~/components/FadeContent/FadeContent.vue";
+import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
+import RotatingText from "~/components/RotatingText.vue";
+import DarkVeil from "~/components/DarkVeil/DarkVeil.vue";
+
+
+const router = useRouter()
+const isPageLoading = useState('isPageLoading', () => true)
+const animatedLogo = ref(null)
+const headerLogo = ref(null)
+const showLogo = ref(false)
+const heroSection = ref(null);
+const menuIconRef = ref(null)
+const showMenu = ref(false)
+const menuOverlay = ref(null)
+
+// Page Load Animation
+onMounted(() => {
+  if (isPageLoading.value) {
+    startLoadingAnimation()
+  }
+})
+
+const startLoadingAnimation = async () => {
+  showLogo.value = true
+  await nextTick()
+  if (isPageLoading.value && animatedLogo.value && headerLogo.value) {
+    const animatedEl = animatedLogo.value.$el || animatedLogo.value
+    const headerEl = headerLogo.value.$el || headerLogo.value
+    // Bounce In
+    gsap.fromTo(
+        animatedEl,
+        {
+          opacity: 0,
+          scale: 0,
+          translateY: -100,
+          transformOrigin: 'center center',
+        },
+        {
+          opacity: 1,
+          scale: 1,
+          translateY: 0,
+          duration: 1,
+          ease: 'power2.inOut',
+          onComplete: () => {
+            gsap.to(animatedEl, {
+              rotationY: 360,
+              duration: 1,
+              ease: 'power2.inOut',
+              onComplete: () => {
+                const fromRect = animatedEl.getBoundingClientRect()
+                const toRect = headerEl.getBoundingClientRect()
+
+                const deltaX = toRect.left - fromRect.left
+                const deltaY = toRect.top - fromRect.top
+                const scale = toRect.width / fromRect.width
+
+                gsap.to(animatedEl, {
+                  x: deltaX,
+                  y: deltaY,
+                  scale,
+                  duration: 1,
+                  ease: 'power2.inOut',
+                  onComplete: () => {
+                    isPageLoading.value = false
+
+                  },
+                })
+              },
+            })
+          },
+        }
+    )
+  }
+}
+
+
+const cities = [
+  'LAUSANNE',
+  'Payerne',
+  'Villars-le-Terroir',
+  'Anzere',
+  'Poliez-Pittet'
+]
+
+const itemRefs = ref([])
+
+let timeline = null
+
+const handleHover = (hoveredIndex) => {
+  if (timeline) timeline.kill()
+
+  timeline = gsap.timeline()
+
+  itemRefs.value.forEach((item, index) => {
+    const distance = Math.abs(index - hoveredIndex)
+    let scale = 1
+
+    if (distance === 0) {
+      scale = 1.1 // Hovered item
+    }
+
+    timeline.to(item, {
+      scale,
+      duration: 0.3,
+      ease: "back.out(1.7)",
+    }, 0)
+  })
+}
+
+const resetAll = () => {
+  if (timeline) timeline.kill()
+
+  timeline = gsap.timeline()
+
+  itemRefs.value.forEach((item) => {
+    timeline.to(item, {
+      scale: 1,
+      duration: 0.3,
+      ease: "power2.out",
+    }, 0)
+  })
+}
+
+
+const createCircularAnimation = (centerX, centerY, isOpening = true) => {
+  const {top, left, width, height} = document.documentElement.getBoundingClientRect();
+
+  const right = window.innerWidth - left;
+  const bottom = window.innerHeight - top;
+  const maxRadius = Math.hypot(
+      Math.max(left, right),
+      Math.max(top, bottom),
+  );
+
+  const clipPath = isOpening
+      ? [
+        `circle(0px at ${centerX}px ${centerY}px)`,
+        `circle(${maxRadius}px at ${centerX}px ${centerY}px)`,
+      ]
+      : [
+        `circle(${maxRadius}px at ${centerX}px ${centerY}px)`,
+        `circle(0px at ${centerX}px ${centerY}px)`,
+      ];
+
+  return menuOverlay.value.animate(
+      {clipPath},
+      {
+        duration: 600,
+        easing: 'ease-in-out',
+        fill: 'forwards'
+      }
+  );
+};
+
+const toggleMenu = () => {
+  // Get the center point of the menu icon
+  const iconRect = menuIconRef.value.getBoundingClientRect();
+  console.log(iconRect)
+  const centerX = (iconRect.left - 150) + iconRect.width / 2;
+  const centerY = iconRect.top + iconRect.height / 2;
+
+  if (!showMenu.value) {
+    // Show menu with circular reveal animation from menu icon center
+    showMenu.value = true;
+    menuOverlay.value.style.pointerEvents = "auto";
+    menuOverlay.value.style.opacity = "1";
+
+    createCircularAnimation(centerX, centerY, true);
+
+  } else {
+    // Hide menu with circular collapse animation to menu icon center
+    const animation = createCircularAnimation(centerX, centerY, false);
+
+    animation.addEventListener('finish', () => {
+      menuOverlay.value.style.pointerEvents = "none";
+      menuOverlay.value.style.opacity = "0";
+      showMenu.value = false;
+    });
+  }
+};
+
+
+</script>
+
+

@@ -1,0 +1,48 @@
+.btn {
+  &:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -40px;
+    width: 0;
+    height: 100%;
+    transition: 0.2s all ease-in-out;
+    border-radius: 16px;
+  }
+
+  span {
+    z-index: 2;
+  }
+
+  &:hover:before {
+    width: calc(100% + 80px);
+  }
+}
+
+.btn-outline {
+  &:before {
+    background: #fff;
+  }
+}
+
+
+.btn-secondary {
+  &:before {
+    background: #000;
+  }
+}
+
+
+//scrollbar
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}

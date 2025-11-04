@@ -1,0 +1,114 @@
+<template>
+  <section ref="section" class="container mt-40 py-20 bg-white text-black font-secondary">
+    <h1 ref="sectionTitle" class="text-[62px] font-bold text-center mx-auto opacity-0 translate-y-10">
+      comment fonctionne KΛLIVΛ ?
+    </h1>
+    <div ref="cardsWrapper" class="grid grid-cols-4 mt-20 max-w-7xl mx-auto opacity-0">
+      <div
+          v-for="(card, i) in cards"
+          :key="i"
+          :ref="el => cardRefs[i] = el"
+          class="p-8 bg-[#DDDDDD] rounded-4xl opacity-0 scale-95"
+          :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
+      >
+        <div class="flex gap-6 items-center">
+          <h1 :ref="el => countRefs[i] = el" class="count text-[#B4B4B4] text-6xl font-bold font-tertiary opacity-0 translate-y-5">{{ card.count }}</h1>
+          <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold opacity-0 translate-y-5">{{ card.title }}</h1>
+        </div>
+        <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 opacity-0 translate-y-5">
+          {{ card.desc }}
+        </p>
+      </div>
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { onMounted, ref } from "vue";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+if (process.client) {
+  gsap.registerPlugin(ScrollTrigger);
+}
+
+const section = ref(null);
+const sectionTitle = ref(null);
+const cardsWrapper = ref(null);
+const cardRefs = ref([]);
+const countRefs = ref([]);
+const titleRefs = ref([]);
+const descRefs = ref([]);
+
+const cards = [
+  {
+    count: "01",
+    title: "rejoindre la plateforme",
+    desc: "créer votre profil KALIVA et accédez à son réseau exclusif.",
+  },
+  {
+    count: "02",
+    title: "recevez des opportunités",
+    desc: "chaque bien est disponible durant 30 jours dès sa parution.",
+  },
+  {
+    count: "03",
+    title: "faites votre offre en toute discrétion.",
+    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KALIVA.",
+  },
+  {
+    count: "04",
+    title: "investissez simplement",
+    desc: "Sans négociation interminable, le propriétaire vendra si son prix de réserve est atteint.",
+  },
+];
+
+onMounted(() => {
+  const tl = gsap.timeline({
+    scrollTrigger: {
+      trigger: section.value,
+      start: "top top",
+      end: "+=2000",
+      scrub: true,
+      pin: true,
+      markers: true, // remove in production
+    },
+  });
+
+  // Section title slides up
+  tl.to(sectionTitle.value, {
+    y: 0,
+    opacity: 1,
+    duration: 0.8,
+    ease: "power2.out"
+  })
+
+      // Cards wrapper fades in
+      .to(cardsWrapper.value, {
+        opacity: 1,
+        duration: 0.2
+      })
+
+      // Cards animate in with stagger
+      .to(cardRefs.value, {
+        opacity: 1,
+        scale: 1,
+        stagger: 0.2,
+        duration: 1,
+        ease: "power2.out"
+      }, "-=0.1");
+
+  // Animate card contents with stagger for each card
+  cardRefs.value.forEach((card, i) => {
+    if (!card) return;
+
+    tl.to([countRefs.value[i], titleRefs.value[i], descRefs.value[i]], {
+      y: 0,
+      opacity: 1,
+      stagger: 0.1,
+      duration: 0.6,
+      ease: "power2.out"
+    }, `-=${1.5 - (i * 0.2)}`);
+  });
+});
+</script>
