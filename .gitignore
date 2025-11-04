@@ -1,14 +1,10 @@
 # Nuxt dev/build outputs
 .output
 .data
-<<<<<<< HEAD
 # .nuxt
-=======
-.nuxt
->>>>>>> animations
 .nitro
 .cache
-dist
+# dist
 
 # Node dependencies
 node_modules
