@@ -36,3 +36,4 @@ export { useTransitionComposable } from '../app/composables/transition-composabl
 export { useImage } from '../node_modules/@nuxt/image/dist/runtime/composables';
 export { autocompleteUtil as tw } from '../node_modules/@nuxtjs/tailwindcss/dist/runtime/utils';
 export { useGSAP } from '../node_modules/v-gsap-nuxt/dist/runtime/plugin';
+export { useNuxtDevTools } from '../node_modules/@nuxt/devtools/dist/runtime/use-nuxt-devtools';
