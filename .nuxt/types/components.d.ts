@@ -20,10 +20,27 @@ interface _GlobalComponents {
     'AccordionTrigger': typeof import("../../app/components/ui/accordion/index")['AccordionTrigger']
     'Badge': typeof import("../../app/components/ui/badge/index")['Badge']
     'Button': typeof import("../../app/components/ui/button/index")['Button']
+    'Carousel': typeof import("../../app/components/ui/carousel/index")['Carousel']
+    'CarouselContent': typeof import("../../app/components/ui/carousel/index")['CarouselContent']
+    'CarouselItem': typeof import("../../app/components/ui/carousel/index")['CarouselItem']
+    'CarouselNext': typeof import("../../app/components/ui/carousel/index")['CarouselNext']
+    'CarouselPrevious': typeof import("../../app/components/ui/carousel/index")['CarouselPrevious']
+    'CarouselInterface': typeof import("../../app/components/ui/carousel/interface")['default']
+    'CarouselUseCarousel': typeof import("../../app/components/ui/carousel/useCarousel")['default']
     'Checkbox': typeof import("../../app/components/ui/checkbox/index")['Checkbox']
     'Collapsible': typeof import("../../app/components/ui/collapsible/index")['Collapsible']
     'CollapsibleContent': typeof import("../../app/components/ui/collapsible/index")['CollapsibleContent']
     'CollapsibleTrigger': typeof import("../../app/components/ui/collapsible/index")['CollapsibleTrigger']
+    'Dialog': typeof import("../../app/components/ui/dialog/index")['Dialog']
+    'DialogClose': typeof import("../../app/components/ui/dialog/index")['DialogClose']
+    'DialogContent': typeof import("../../app/components/ui/dialog/index")['DialogContent']
+    'DialogDescription': typeof import("../../app/components/ui/dialog/index")['DialogDescription']
+    'DialogFooter': typeof import("../../app/components/ui/dialog/index")['DialogFooter']
+    'DialogHeader': typeof import("../../app/components/ui/dialog/index")['DialogHeader']
+    'DialogOverlay': typeof import("../../app/components/ui/dialog/index")['DialogOverlay']
+    'DialogScrollContent': typeof import("../../app/components/ui/dialog/index")['DialogScrollContent']
+    'DialogTitle': typeof import("../../app/components/ui/dialog/index")['DialogTitle']
+    'DialogTrigger': typeof import("../../app/components/ui/dialog/index")['DialogTrigger']
     'Input': typeof import("../../app/components/ui/input/index")['Input']
     'Label': typeof import("../../app/components/ui/label/index")['Label']
     'Pagination': typeof import("../../app/components/ui/pagination/index")['Pagination']
@@ -35,30 +52,72 @@ interface _GlobalComponents {
     'PaginationNext': typeof import("../../app/components/ui/pagination/index")['PaginationNext']
     'PaginationPrevious': typeof import("../../app/components/ui/pagination/index")['PaginationPrevious']
     'Separator': typeof import("../../app/components/ui/separator/index")['Separator']
+    'Sheet': typeof import("../../app/components/ui/sheet/index")['Sheet']
+    'SheetClose': typeof import("../../app/components/ui/sheet/index")['SheetClose']
+    'SheetContent': typeof import("../../app/components/ui/sheet/index")['SheetContent']
+    'SheetDescription': typeof import("../../app/components/ui/sheet/index")['SheetDescription']
+    'SheetFooter': typeof import("../../app/components/ui/sheet/index")['SheetFooter']
+    'SheetHeader': typeof import("../../app/components/ui/sheet/index")['SheetHeader']
+    'SheetOverlay': typeof import("../../app/components/ui/sheet/SheetOverlay.vue")['default']
+    'SheetTitle': typeof import("../../app/components/ui/sheet/index")['SheetTitle']
+    'SheetTrigger': typeof import("../../app/components/ui/sheet/index")['SheetTrigger']
     'Sonner': typeof import("../../app/components/ui/sonner/Sonner.vue")['default']
     'Tabs': typeof import("../../app/components/ui/tabs/index")['Tabs']
     'TabsContent': typeof import("../../app/components/ui/tabs/index")['TabsContent']
     'TabsList': typeof import("../../app/components/ui/tabs/index")['TabsList']
     'TabsTrigger': typeof import("../../app/components/ui/tabs/index")['TabsTrigger']
     'Textarea': typeof import("../../app/components/ui/textarea/index")['Textarea']
+    'ComponentsWrapper': typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']
+    'CounterAnimation': typeof import("../../app/components/homepage/CounterAnimation.vue")['default']
+    'FAQs': typeof import("../../app/components/homepage/FAQs.vue")['default']
+    'FAQs2': typeof import("../../app/components/homepage/FAQs2.vue")['default']
+    'Footer': typeof import("../../app/components/homepage/Footer.vue")['default']
+    'RotatingFive': typeof import("../../app/components/homepage/RotatingFive.vue")['default']
+    'Section1 copy': typeof import("../../app/components/homepage/Section1 copy.vue")['default']
+    'Section1': typeof import("../../app/components/homepage/Section1.vue")['default']
+    'Section10': typeof import("../../app/components/homepage/Section10.vue")['default']
+    'Section11': typeof import("../../app/components/homepage/Section11.vue")['default']
+    'Section12': typeof import("../../app/components/homepage/Section12.vue")['default']
+    'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
+    'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
+    'Section4': typeof import("../../app/components/homepage/Section4.vue")['default']
+    'Section5': typeof import("../../app/components/homepage/Section5.vue")['default']
+    'Section6': typeof import("../../app/components/homepage/Section6.vue")['default']
+    'Section7': typeof import("../../app/components/homepage/Section7.vue")['default']
+    'Section8': typeof import("../../app/components/homepage/Section8.vue")['default']
+    'Section9': typeof import("../../app/components/homepage/Section9.vue")['default']
     'AnimatedContent': typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']
     'BlobCursor': typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']
     'BlurText': typeof import("../../app/components/BlurText/BlurText.vue")['default']
+    'CircularText': typeof import("../../app/components/CircularText/CircularText.vue")['default']
+    'CountUp': typeof import("../../app/components/CountUp/CountUp.vue")['default']
     'DarkVeil': typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']
+    'DecryptedText': typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']
     'FadeContent': typeof import("../../app/components/FadeContent/FadeContent.vue")['default']
+    'GlassSurface': typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']
     'GlitchText': typeof import("../../app/components/GlitchText/GlitchText.vue")['default']
     'GridDistortion': typeof import("../../app/components/GridDistortion/GridDistortion.vue")['default']
     'HeroMenu': typeof import("../../app/components/HeroMenu.vue")['default']
     'LightRays': typeof import("../../app/components/LightRays/LightRays.vue")['default']
     'LiquidEther': typeof import("../../app/components/LiquidEther/LiquidEther.vue")['default']
+    'MagicBento': typeof import("../../app/components/MagicBento/MagicBento.vue")['default']
     'PixelTransition': typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']
+    'PropertyCarousel': typeof import("../../app/components/PropertyCarousel.vue")['default']
+    'PropertyDetailsDialog': typeof import("../../app/components/PropertyDetailsDialog.vue")['default']
     'RotatingText': typeof import("../../app/components/RotatingText.vue")['default']
+    'ScrollReveal': typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']
+    'ScrollVelocity': typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']
+    'ShinyText': typeof import("../../app/components/ShinyText/ShinyText.vue")['default']
     'SplashCursor': typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']
     'SplitText': typeof import("../../app/components/SplitText/SplitText.vue")['default']
+    'SpotlightCard': typeof import("../../app/components/SpotlightCard/SpotlightCard.vue")['default']
     'TargetCursor': typeof import("../../app/components/TargetCursor/TargetCursor.vue")['default']
     'TextTrail': typeof import("../../app/components/TextTrail/TextTrail.vue")['default']
     'TextType': typeof import("../../app/components/TextType/TextType.vue")['default']
+    'ThePreloader': typeof import("../../app/components/ThePreloader.vue")['default']
+    'TiltedCard': typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']
     'CommonCursor': typeof import("../../app/components/common/Cursor.vue")['default']
+    'CommonGsapButton': typeof import("../../app/components/common/GsapButton.vue")['default']
     'CommonSpinner': typeof import("../../app/components/common/Spinner.vue")['default']
     'CommonFormCDatePicker': typeof import("../../app/components/common/form/CDatePicker.vue")['default']
     'CommonFormCField': typeof import("../../app/components/common/form/CField.vue")['default']
@@ -72,24 +131,10 @@ interface _GlobalComponents {
     'CommonFormCFieldContext': typeof import("../../app/components/common/form/cFieldContext")['default']
     'CommonFormCFormContext': typeof import("../../app/components/common/form/cFormContext")['default']
     'CommonFormUseCheckbox': typeof import("../../app/components/common/form/useCheckbox")['default']
-    'HomepageComponentsWrapper': typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']
-    'HomepageFAQs': typeof import("../../app/components/homepage/FAQs.vue")['default']
-    'HomepageFooter': typeof import("../../app/components/homepage/Footer.vue")['default']
-    'HomepageRotatingFive': typeof import("../../app/components/homepage/RotatingFive.vue")['default']
-    'HomepageSection10': typeof import("../../app/components/homepage/Section10.vue")['default']
-    'HomepageSection11': typeof import("../../app/components/homepage/Section11.vue")['default']
-    'HomepageSection12': typeof import("../../app/components/homepage/Section12.vue")['default']
-    'HomepageSection2': typeof import("../../app/components/homepage/Section2.vue")['default']
-    'HomepageSection3': typeof import("../../app/components/homepage/Section3.vue")['default']
-    'HomepageSection4': typeof import("../../app/components/homepage/Section4.vue")['default']
-    'HomepageSection5': typeof import("../../app/components/homepage/Section5.vue")['default']
-    'HomepageSection6': typeof import("../../app/components/homepage/Section6.vue")['default']
-    'HomepageSection7': typeof import("../../app/components/homepage/Section7.vue")['default']
-    'HomepageSection8': typeof import("../../app/components/homepage/Section8.vue")['default']
-    'HomepageSection9': typeof import("../../app/components/homepage/Section9.vue")['default']
     'IconsBankIcon': typeof import("../../app/components/icons/BankIcon.vue")['default']
     'IconsBullsEye': typeof import("../../app/components/icons/BullsEye.vue")['default']
     'IconsDoubleTick': typeof import("../../app/components/icons/DoubleTick.vue")['default']
+    'IconsEmailTickIcon': typeof import("../../app/components/icons/EmailTickIcon.vue")['default']
     'IconsEyeLock': typeof import("../../app/components/icons/EyeLock.vue")['default']
     'IconsFive': typeof import("../../app/components/icons/Five.vue")['default']
     'IconsFooterText': typeof import("../../app/components/icons/FooterText.vue")['default']
@@ -100,6 +145,7 @@ interface _GlobalComponents {
     'IconsInfoIcon': typeof import("../../app/components/icons/InfoIcon.vue")['default']
     'IconsInstagramIcon': typeof import("../../app/components/icons/InstagramIcon.vue")['default']
     'IconsLogo': typeof import("../../app/components/icons/Logo.vue")['default']
+    'IconsSemiCircle': typeof import("../../app/components/icons/SemiCircle.vue")['default']
     'IconsShape1': typeof import("../../app/components/icons/Shape1.vue")['default']
     'IconsShape2': typeof import("../../app/components/icons/Shape2.vue")['default']
     'IconsShape3': typeof import("../../app/components/icons/Shape3.vue")['default']
@@ -121,6 +167,7 @@ interface _GlobalComponents {
     'NuxtImg': typeof import("../../node_modules/@nuxt/image/dist/runtime/components/NuxtImg.vue")['default']
     'NuxtPicture': typeof import("../../node_modules/@nuxt/image/dist/runtime/components/NuxtPicture.vue")['default']
     'NuxtIcon': typeof import("../../node_modules/nuxt-svgo/dist/runtime/components/nuxt-icon.vue")['default']
+    'CarouselApi': typeof import("../../app/components/ui/carousel/index")['CarouselApi']
     'Toaster': typeof import("../../app/components/ui/sonner/index")['Toaster']
     'GSAPTransition': typeof import("../../node_modules/v-gsap-nuxt/dist/runtime/components/GSAPTransition.vue")['default']
     'NuxtPage': typeof import("../../node_modules/nuxt/dist/pages/runtime/page")['default']
@@ -141,10 +188,27 @@ interface _GlobalComponents {
     'LazyAccordionTrigger': LazyComponent<typeof import("../../app/components/ui/accordion/index")['AccordionTrigger']>
     'LazyBadge': LazyComponent<typeof import("../../app/components/ui/badge/index")['Badge']>
     'LazyButton': LazyComponent<typeof import("../../app/components/ui/button/index")['Button']>
+    'LazyCarousel': LazyComponent<typeof import("../../app/components/ui/carousel/index")['Carousel']>
+    'LazyCarouselContent': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselContent']>
+    'LazyCarouselItem': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselItem']>
+    'LazyCarouselNext': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselNext']>
+    'LazyCarouselPrevious': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselPrevious']>
+    'LazyCarouselInterface': LazyComponent<typeof import("../../app/components/ui/carousel/interface")['default']>
+    'LazyCarouselUseCarousel': LazyComponent<typeof import("../../app/components/ui/carousel/useCarousel")['default']>
     'LazyCheckbox': LazyComponent<typeof import("../../app/components/ui/checkbox/index")['Checkbox']>
     'LazyCollapsible': LazyComponent<typeof import("../../app/components/ui/collapsible/index")['Collapsible']>
     'LazyCollapsibleContent': LazyComponent<typeof import("../../app/components/ui/collapsible/index")['CollapsibleContent']>
     'LazyCollapsibleTrigger': LazyComponent<typeof import("../../app/components/ui/collapsible/index")['CollapsibleTrigger']>
+    'LazyDialog': LazyComponent<typeof import("../../app/components/ui/dialog/index")['Dialog']>
+    'LazyDialogClose': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogClose']>
+    'LazyDialogContent': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogContent']>
+    'LazyDialogDescription': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogDescription']>
+    'LazyDialogFooter': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogFooter']>
+    'LazyDialogHeader': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogHeader']>
+    'LazyDialogOverlay': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogOverlay']>
+    'LazyDialogScrollContent': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogScrollContent']>
+    'LazyDialogTitle': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogTitle']>
+    'LazyDialogTrigger': LazyComponent<typeof import("../../app/components/ui/dialog/index")['DialogTrigger']>
     'LazyInput': LazyComponent<typeof import("../../app/components/ui/input/index")['Input']>
     'LazyLabel': LazyComponent<typeof import("../../app/components/ui/label/index")['Label']>
     'LazyPagination': LazyComponent<typeof import("../../app/components/ui/pagination/index")['Pagination']>
@@ -156,30 +220,72 @@ interface _GlobalComponents {
     'LazyPaginationNext': LazyComponent<typeof import("../../app/components/ui/pagination/index")['PaginationNext']>
     'LazyPaginationPrevious': LazyComponent<typeof import("../../app/components/ui/pagination/index")['PaginationPrevious']>
     'LazySeparator': LazyComponent<typeof import("../../app/components/ui/separator/index")['Separator']>
+    'LazySheet': LazyComponent<typeof import("../../app/components/ui/sheet/index")['Sheet']>
+    'LazySheetClose': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetClose']>
+    'LazySheetContent': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetContent']>
+    'LazySheetDescription': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetDescription']>
+    'LazySheetFooter': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetFooter']>
+    'LazySheetHeader': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetHeader']>
+    'LazySheetOverlay': LazyComponent<typeof import("../../app/components/ui/sheet/SheetOverlay.vue")['default']>
+    'LazySheetTitle': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetTitle']>
+    'LazySheetTrigger': LazyComponent<typeof import("../../app/components/ui/sheet/index")['SheetTrigger']>
     'LazySonner': LazyComponent<typeof import("../../app/components/ui/sonner/Sonner.vue")['default']>
     'LazyTabs': LazyComponent<typeof import("../../app/components/ui/tabs/index")['Tabs']>
     'LazyTabsContent': LazyComponent<typeof import("../../app/components/ui/tabs/index")['TabsContent']>
     'LazyTabsList': LazyComponent<typeof import("../../app/components/ui/tabs/index")['TabsList']>
     'LazyTabsTrigger': LazyComponent<typeof import("../../app/components/ui/tabs/index")['TabsTrigger']>
     'LazyTextarea': LazyComponent<typeof import("../../app/components/ui/textarea/index")['Textarea']>
+    'LazyComponentsWrapper': LazyComponent<typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']>
+    'LazyCounterAnimation': LazyComponent<typeof import("../../app/components/homepage/CounterAnimation.vue")['default']>
+    'LazyFAQs': LazyComponent<typeof import("../../app/components/homepage/FAQs.vue")['default']>
+    'LazyFAQs2': LazyComponent<typeof import("../../app/components/homepage/FAQs2.vue")['default']>
+    'LazyFooter': LazyComponent<typeof import("../../app/components/homepage/Footer.vue")['default']>
+    'LazyRotatingFive': LazyComponent<typeof import("../../app/components/homepage/RotatingFive.vue")['default']>
+    'LazySection1 copy': LazyComponent<typeof import("../../app/components/homepage/Section1 copy.vue")['default']>
+    'LazySection1': LazyComponent<typeof import("../../app/components/homepage/Section1.vue")['default']>
+    'LazySection10': LazyComponent<typeof import("../../app/components/homepage/Section10.vue")['default']>
+    'LazySection11': LazyComponent<typeof import("../../app/components/homepage/Section11.vue")['default']>
+    'LazySection12': LazyComponent<typeof import("../../app/components/homepage/Section12.vue")['default']>
+    'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
+    'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
+    'LazySection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
+    'LazySection5': LazyComponent<typeof import("../../app/components/homepage/Section5.vue")['default']>
+    'LazySection6': LazyComponent<typeof import("../../app/components/homepage/Section6.vue")['default']>
+    'LazySection7': LazyComponent<typeof import("../../app/components/homepage/Section7.vue")['default']>
+    'LazySection8': LazyComponent<typeof import("../../app/components/homepage/Section8.vue")['default']>
+    'LazySection9': LazyComponent<typeof import("../../app/components/homepage/Section9.vue")['default']>
     'LazyAnimatedContent': LazyComponent<typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']>
     'LazyBlobCursor': LazyComponent<typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']>
     'LazyBlurText': LazyComponent<typeof import("../../app/components/BlurText/BlurText.vue")['default']>
+    'LazyCircularText': LazyComponent<typeof import("../../app/components/CircularText/CircularText.vue")['default']>
+    'LazyCountUp': LazyComponent<typeof import("../../app/components/CountUp/CountUp.vue")['default']>
     'LazyDarkVeil': LazyComponent<typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']>
+    'LazyDecryptedText': LazyComponent<typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']>
     'LazyFadeContent': LazyComponent<typeof import("../../app/components/FadeContent/FadeContent.vue")['default']>
+    'LazyGlassSurface': LazyComponent<typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']>
     'LazyGlitchText': LazyComponent<typeof import("../../app/components/GlitchText/GlitchText.vue")['default']>
     'LazyGridDistortion': LazyComponent<typeof import("../../app/components/GridDistortion/GridDistortion.vue")['default']>
     'LazyHeroMenu': LazyComponent<typeof import("../../app/components/HeroMenu.vue")['default']>
     'LazyLightRays': LazyComponent<typeof import("../../app/components/LightRays/LightRays.vue")['default']>
     'LazyLiquidEther': LazyComponent<typeof import("../../app/components/LiquidEther/LiquidEther.vue")['default']>
+    'LazyMagicBento': LazyComponent<typeof import("../../app/components/MagicBento/MagicBento.vue")['default']>
     'LazyPixelTransition': LazyComponent<typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']>
+    'LazyPropertyCarousel': LazyComponent<typeof import("../../app/components/PropertyCarousel.vue")['default']>
+    'LazyPropertyDetailsDialog': LazyComponent<typeof import("../../app/components/PropertyDetailsDialog.vue")['default']>
     'LazyRotatingText': LazyComponent<typeof import("../../app/components/RotatingText.vue")['default']>
+    'LazyScrollReveal': LazyComponent<typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']>
+    'LazyScrollVelocity': LazyComponent<typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']>
+    'LazyShinyText': LazyComponent<typeof import("../../app/components/ShinyText/ShinyText.vue")['default']>
     'LazySplashCursor': LazyComponent<typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']>
     'LazySplitText': LazyComponent<typeof import("../../app/components/SplitText/SplitText.vue")['default']>
+    'LazySpotlightCard': LazyComponent<typeof import("../../app/components/SpotlightCard/SpotlightCard.vue")['default']>
     'LazyTargetCursor': LazyComponent<typeof import("../../app/components/TargetCursor/TargetCursor.vue")['default']>
     'LazyTextTrail': LazyComponent<typeof import("../../app/components/TextTrail/TextTrail.vue")['default']>
     'LazyTextType': LazyComponent<typeof import("../../app/components/TextType/TextType.vue")['default']>
+    'LazyThePreloader': LazyComponent<typeof import("../../app/components/ThePreloader.vue")['default']>
+    'LazyTiltedCard': LazyComponent<typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']>
     'LazyCommonCursor': LazyComponent<typeof import("../../app/components/common/Cursor.vue")['default']>
+    'LazyCommonGsapButton': LazyComponent<typeof import("../../app/components/common/GsapButton.vue")['default']>
     'LazyCommonSpinner': LazyComponent<typeof import("../../app/components/common/Spinner.vue")['default']>
     'LazyCommonFormCDatePicker': LazyComponent<typeof import("../../app/components/common/form/CDatePicker.vue")['default']>
     'LazyCommonFormCField': LazyComponent<typeof import("../../app/components/common/form/CField.vue")['default']>
@@ -193,24 +299,10 @@ interface _GlobalComponents {
     'LazyCommonFormCFieldContext': LazyComponent<typeof import("../../app/components/common/form/cFieldContext")['default']>
     'LazyCommonFormCFormContext': LazyComponent<typeof import("../../app/components/common/form/cFormContext")['default']>
     'LazyCommonFormUseCheckbox': LazyComponent<typeof import("../../app/components/common/form/useCheckbox")['default']>
-    'LazyHomepageComponentsWrapper': LazyComponent<typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']>
-    'LazyHomepageFAQs': LazyComponent<typeof import("../../app/components/homepage/FAQs.vue")['default']>
-    'LazyHomepageFooter': LazyComponent<typeof import("../../app/components/homepage/Footer.vue")['default']>
-    'LazyHomepageRotatingFive': LazyComponent<typeof import("../../app/components/homepage/RotatingFive.vue")['default']>
-    'LazyHomepageSection10': LazyComponent<typeof import("../../app/components/homepage/Section10.vue")['default']>
-    'LazyHomepageSection11': LazyComponent<typeof import("../../app/components/homepage/Section11.vue")['default']>
-    'LazyHomepageSection12': LazyComponent<typeof import("../../app/components/homepage/Section12.vue")['default']>
-    'LazyHomepageSection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
-    'LazyHomepageSection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
-    'LazyHomepageSection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
-    'LazyHomepageSection5': LazyComponent<typeof import("../../app/components/homepage/Section5.vue")['default']>
-    'LazyHomepageSection6': LazyComponent<typeof import("../../app/components/homepage/Section6.vue")['default']>
-    'LazyHomepageSection7': LazyComponent<typeof import("../../app/components/homepage/Section7.vue")['default']>
-    'LazyHomepageSection8': LazyComponent<typeof import("../../app/components/homepage/Section8.vue")['default']>
-    'LazyHomepageSection9': LazyComponent<typeof import("../../app/components/homepage/Section9.vue")['default']>
     'LazyIconsBankIcon': LazyComponent<typeof import("../../app/components/icons/BankIcon.vue")['default']>
     'LazyIconsBullsEye': LazyComponent<typeof import("../../app/components/icons/BullsEye.vue")['default']>
     'LazyIconsDoubleTick': LazyComponent<typeof import("../../app/components/icons/DoubleTick.vue")['default']>
+    'LazyIconsEmailTickIcon': LazyComponent<typeof import("../../app/components/icons/EmailTickIcon.vue")['default']>
     'LazyIconsEyeLock': LazyComponent<typeof import("../../app/components/icons/EyeLock.vue")['default']>
     'LazyIconsFive': LazyComponent<typeof import("../../app/components/icons/Five.vue")['default']>
     'LazyIconsFooterText': LazyComponent<typeof import("../../app/components/icons/FooterText.vue")['default']>
@@ -221,6 +313,7 @@ interface _GlobalComponents {
     'LazyIconsInfoIcon': LazyComponent<typeof import("../../app/components/icons/InfoIcon.vue")['default']>
     'LazyIconsInstagramIcon': LazyComponent<typeof import("../../app/components/icons/InstagramIcon.vue")['default']>
     'LazyIconsLogo': LazyComponent<typeof import("../../app/components/icons/Logo.vue")['default']>
+    'LazyIconsSemiCircle': LazyComponent<typeof import("../../app/components/icons/SemiCircle.vue")['default']>
     'LazyIconsShape1': LazyComponent<typeof import("../../app/components/icons/Shape1.vue")['default']>
     'LazyIconsShape2': LazyComponent<typeof import("../../app/components/icons/Shape2.vue")['default']>
     'LazyIconsShape3': LazyComponent<typeof import("../../app/components/icons/Shape3.vue")['default']>
@@ -242,6 +335,7 @@ interface _GlobalComponents {
     'LazyNuxtImg': LazyComponent<typeof import("../../node_modules/@nuxt/image/dist/runtime/components/NuxtImg.vue")['default']>
     'LazyNuxtPicture': LazyComponent<typeof import("../../node_modules/@nuxt/image/dist/runtime/components/NuxtPicture.vue")['default']>
     'LazyNuxtIcon': LazyComponent<typeof import("../../node_modules/nuxt-svgo/dist/runtime/components/nuxt-icon.vue")['default']>
+    'LazyCarouselApi': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselApi']>
     'LazyToaster': LazyComponent<typeof import("../../app/components/ui/sonner/index")['Toaster']>
     'LazyGSAPTransition': LazyComponent<typeof import("../../node_modules/v-gsap-nuxt/dist/runtime/components/GSAPTransition.vue")['default']>
     'LazyNuxtPage': LazyComponent<typeof import("../../node_modules/nuxt/dist/pages/runtime/page")['default']>
