@@ -15,6 +15,8 @@ import { RuntimeConfig as UserRuntimeConfig, PublicRuntimeConfig as UserPublicRu
    },
   }
   interface SharedPublicRuntimeConfig {
+   apiBase: string,
+
    vgsap: {
       presets: Array<any>,
 

@@ -115,131 +115,133 @@
     </div>
   </ClientOnly>
 </template>
-<script setup>
+<script setup lang="ts">
+import { ref, onMounted, nextTick } from 'vue'
 import Logo from '@/components/icons/Logo.vue'
-import Footer from "~/components/homepage/Footer.vue";
-import GsapButton from "~/components/common/GsapButton.vue";
+import Footer from '~/components/homepage/Footer.vue'
+import GsapButton from '~/components/common/GsapButton.vue'
 import GlassSurface from '~/components/GlassSurface/GlassSurface.vue'
-import BlurText from "~/components/BlurText/BlurText.vue";
+import BlurText from '~/components/BlurText/BlurText.vue'
 import gsap from 'gsap'
 import { useWindowSize } from '@vueuse/core'
 
+// -------------------------------------------------------------------------------------------------
+// API base selon environnement (local vs prod)
+const getApiBase = () => {
+  if (typeof window !== 'undefined') {
+    const host = window.location.hostname
+    // toute variante *.kalaiva.ch => prod API sur app.kaliva.ch
+    if (host.endsWith('kalaiva.ch')) return 'https://app.kaliva.ch/api/v1'
+  }
+  // fallback local
+  return 'http://kaliva.test/api/v1'
+}
+const API_BASE = getApiBase()
+const api = (path: string) => `${API_BASE}${path}`
 
+// -------------------------------------------------------------------------------------------------
 
-const elements = ref([])
-const heroRef = ref(null)
-const allSections = ref([])
+const elements = ref<HTMLElement[]>([])
+const heroRef = ref<HTMLElement | null>(null)
+const allSections = ref<HTMLElement[]>([])
 const showDetails = ref(false)
-const activeProperty = ref({})
+const activeProperty = ref<Record<string, any>>({})
 const activePropertyIndex = ref(0)
-const propertyDetailsDialogRef = ref(null)
+const propertyDetailsDialogRef = ref<any>(null)
 const { width, height } = useWindowSize()
 
+// structure attendue par ton template (mêmes clés : title, description, image, images)
+type UiProperty = {
+  id?: string | number
+  title: string
+  description: string | null
+  image: string
+  images: string[]
+}
 
-const properties = ref([
-  {
-    title: 'Appartement Moderne à Lausanne',
-    description: 'Un appartement spacieux avec vue sur le lac Léman.',
-    image: '/properties/1.jpg',
-    images: [
-      '/properties/1.jpg',
-      '/properties/2.jpg',
-      '/properties/3.jpg',
-      '/properties/4.jpg',
-      '/properties/5.jpg',
-    ]
-  },
-  {
-    title: 'Maison Familiale à Genève',
-    description: 'Une maison confortable dans un quartier calme.',
-    image: '/properties/2.jpg',
-    images: [
-      '/properties/1.jpg',
-      '/properties/2.jpg',
-      '/properties/3.jpg',
-      '/properties/4.jpg',
-      '/properties/5.jpg',
-    ]
-  },
-  {
-    title: 'Bureau Professionnel à Zurich',
-    description: 'Un espace de travail moderne au cœur de la ville.',
-    image: '/properties/3.jpg',
-    images: [
-      '/properties/1.jpg',
-      '/properties/2.jpg',
-      '/properties/3.jpg',
-      '/properties/4.jpg',
-      '/properties/5.jpg',
-    ]
-  },
-  {
-    title: 'Bureau Professionnel à Zurich',
-    description: 'Un espace de travail moderne au cœur de la ville.',
-    image: '/properties/4.jpg',
-    images: [
-      '/properties/1.jpg',
-      '/properties/2.jpg',
-      '/properties/3.jpg',
-      '/properties/4.jpg',
-      '/properties/5.jpg',
-    ]
-  },
-  {
-    title: 'Bureau Professionnel à Zurich',
-    description: 'Un espace de travail moderne au cœur de la ville.',
-    image: '/properties/5.jpg',
-    images: [
-      '/properties/1.jpg',
-      '/properties/2.jpg',
-      '/properties/3.jpg',
-      '/properties/4.jpg',
-      '/properties/5.jpg',
-    ]
-  },
-])
+const properties = ref<UiProperty[]>([])
 
+// Récupère les propriétés publiées et mappe vers la forme utilisée par le front
+async function loadProperties() {
+  try {
+    const res = await fetch(api('/properties?per_page=10'), {
+      headers: { Accept: 'application/json' },
+      credentials: 'omit',
+      mode: 'cors',
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+
+    const json = await res.json()
+    const list = Array.isArray(json?.data) ? json.data : []
+
+    properties.value = list.map((p: any) => {
+      const imgs: string[] = Array.isArray(p.images)
+        ? p.images.map((m: any) => m.url || m.cover_url || m.thumb_url).filter(Boolean)
+        : []
+      const cover = p.cover_url || imgs[0] || ''
+      return {
+        id: p.uuid ?? p.id,
+        title: p.title,
+        description: p.description ?? null,
+        image: cover,
+        images: imgs.length ? imgs : (cover ? [cover] : []),
+      } as UiProperty
+    })
+  } catch (err) {
+    console.error('Failed to load properties:', err)
+    // Fallback optionnel si l’API n’est pas accessible
+    properties.value = []
+  }
+}
 
 onMounted(async () => {
-  const mm = gsap.matchMedia();
+  // 1) Charger les données avant d'initialiser les animations (pour que le DOM soit complet)
+  await loadProperties()
+  const mm = gsap.matchMedia()
   await nextTick()
-  mm.add("(min-width: 768px)", () => {
+
+  mm.add('(min-width: 768px)', () => {
     gsap.to(heroRef.value, {
       yPercent: -80,
-      ease: "none",
+      ease: 'none',
       scrollTrigger: {
         trigger: heroRef.value,
-        start: "top bottom",
-        end: "bottom top",
+        start: 'top bottom',
+        end: 'bottom top',
         scrub: true,
-      }
+      },
     })
+
     // Pinning effect for sections
-    const sections = gsap.utils.toArray(allSections.value)
+    const sections = gsap.utils.toArray(allSections.value) as HTMLElement[]
 
     sections.forEach((section, index) => {
       const isLast = index === sections.length - 1
-      let properImg = Array.from(section.querySelectorAll('.property-image'))
-      let innerElements = Array.from(section.querySelectorAll('.anim-item'))
+      const properImg = Array.from(section.querySelectorAll('.property-image'))
+      const innerElements = Array.from(section.querySelectorAll('.anim-item'))
 
-      gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=4000px',
-          scrub: 1,
-          pin: true
-        }
-      }).fromTo(
-        properImg, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 3, }
-      ).fromTo(innerElements, { opacity: 0, scale: 0.98 },
-        {
-          opacity: 1,
-          scale: 1,
-          stagger: 0.25,
-          duration: 3,
-          ease: "power2.out"
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: section,
+            start: 'top top',
+            end: '+=4000px',
+            scrub: 1,
+            pin: true,
+          },
         })
+        .fromTo(properImg, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 3 })
+        .fromTo(
+          innerElements,
+          { opacity: 0, scale: 0.98 },
+          {
+            opacity: 1,
+            scale: 1,
+            stagger: 0.25,
+            duration: 3,
+            ease: 'power2.out',
+          },
+        )
         .to(section, { duration: 3 })
         .to(section, {
           ease: 'none',
@@ -247,12 +249,10 @@ onMounted(async () => {
           filter: isLast ? 'none' : 'brightness(50%) blur(10px)',
           scale: 0.7,
           borderRadius: 40,
-          duration: 3
+          duration: 3,
         })
     })
-
   })
-
 })
 
 const startAnimation = () => {
@@ -261,13 +261,11 @@ const startAnimation = () => {
     opacity: 1,
     duration: 1,
     stagger: 0.3,
-    ease: "power2.out"
+    ease: 'power2.out',
   })
-
 }
 
-
-const navLinksRef = ref(null)
+const navLinksRef = ref<HTMLElement[] | null>(null)
 const headerLinks = ref([
   { label: 'à propos', url: '#à propos' },
   { label: 'investisseurs', url: '#investisseurs' },
@@ -275,11 +273,11 @@ const headerLinks = ref([
   { label: 'contact', url: '#contact' },
 ])
 
-let navTimeline = null
-const handleHover = (itemIndex) => {
+let navTimeline: gsap.core.Timeline | null = null
+const handleHover = (itemIndex: number) => {
   if (navTimeline) navTimeline.kill()
   navTimeline = gsap.timeline()
-  navLinksRef.value.forEach((item, index) => {
+  navLinksRef.value?.forEach((item, index) => {
     const distance = Math.abs(index - itemIndex)
     let scale = 1
     let filter = 'blur(1.5px)'
@@ -289,35 +287,41 @@ const handleHover = (itemIndex) => {
       filter = 'blur(0px)'
     }
 
-    navTimeline.to(item, {
-      scale,
-      filter,
-      duration: 0.3,
-      // color: '#737373',
-      ease: "back.out(1.7)",
-    }, 0)
+    navTimeline!.to(
+      item,
+      {
+        scale,
+        filter,
+        duration: 0.3,
+        // color: '#737373',
+        ease: 'back.out(1.7)',
+      },
+      0,
+    )
   })
 }
 
 const resetAll = () => {
   if (navTimeline) navTimeline.kill()
   navTimeline = gsap.timeline()
-  navLinksRef.value.forEach((item) => {
-    navTimeline.to(item, {
-      scale: 1,
-      duration: 0.1,
-      color: 'black',
-      filter: 'blur(0)',
-      ease: "power2.out",
-    }, 0)
+  navLinksRef.value?.forEach((item) => {
+    navTimeline!.to(
+      item,
+      {
+        scale: 1,
+        duration: 0.1,
+        color: 'black',
+        filter: 'blur(0)',
+        ease: 'power2.out',
+      },
+      0,
+    )
   })
 }
 
-const showPropertyDetails = (index) => {
-  propertyDetailsDialogRef.value.show(index)
+const showPropertyDetails = (index: number) => {
+  propertyDetailsDialogRef.value?.show(index)
 }
-
-
 </script>
 <style>
 .cornor-btn::before {

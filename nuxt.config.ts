@@ -11,6 +11,17 @@ export default defineNuxtConfig({
             '~/components/homepage',
         ]
     },
+    nitro: {
+    devProxy: {
+      '/kaliva-api/': { target: 'http://kaliva.test/', changeOrigin: true },
+    },
+  },
+  runtimeConfig: {
+    public: {
+      apiBase: process.env.NUXT_PUBLIC_API_BASE
+        ?? (process.dev ? '/kaliva-api/api/v1' : 'https://app.kaliva.ch/api/v1'),
+    },
+  },
     vite: {
         plugins: [tailwindcss(),],
     },
