@@ -39,7 +39,7 @@
               accedez a un réseau exclusif !
             </h1>
             <div class="anime-elements">
-              <NuxtLink to="/signup">
+              <NuxtLink href="https://app.kaliva.ch/register">
                 <GsapButton variant="outlined"
                             class="!rounded !border border-black bg-gradient-to-b from-black to-[#333] w-full mt-6 hover:text-black"
                             type="submit">
@@ -49,9 +49,9 @@
             </div>
 
             <div class="anime-elements">
-              <NuxtLink to="/login">
+              <NuxtLink href="https://app.kaliva.ch/login">
                 <GsapButton variant="filled" class="!rounded w-full mt-2" flair-class="bg-black" type="submit">
-                  SE COnNecTER
+                  Se Connecter
                 </GsapButton>
               </NuxtLink>
             </div>

@@ -3,18 +3,30 @@
     <ThePreloader @loaded="startAnimation" />
 
     <div class="bg-white text-black">
+      <!-- Header -->
       <header class="flex items-center justify-between container py-8 border-b border-black">
-        <div :ref="el => elements[0] = el" class="scale-0 opacity-0 cursor-target px-2 py-1 -ml-2">
+        <div
+          :ref="el => (elements[0] = el as HTMLElement | null)"
+          class="scale-0 opacity-0 cursor-target px-2 py-1 -ml-2"
+        >
           <NuxtLink to="/">
             <Logo />
           </NuxtLink>
         </div>
 
-        <nav :ref="el => elements[1] = el" class="text-2xl font-bold space-x-2 scale-0 opacity-0 hidden md:block"
-          @mouseleave="resetAll">
+        <nav
+          :ref="el => (elements[1] = el as HTMLElement | null)"
+          class="text-2xl font-bold space-x-2 scale-0 opacity-0 hidden md:block"
+          @mouseleave="resetAll"
+        >
           <ul class="flex gap-2">
-            <li ref="navLinksRef" @mouseenter="handleHover(index)" v-for="(link, index) in headerLinks" :key="index"
-              class="cursor-target">
+            <li
+              ref="navLinksRef"
+              v-for="(link, index) in headerLinks"
+              :key="index"
+              class="cursor-target"
+              @mouseenter="handleHover(index)"
+            >
               <NuxtLink class="px-4 hover:text-black" :to="link.url">
                 {{ link.label }}
               </NuxtLink>
@@ -23,35 +35,49 @@
         </nav>
       </header>
 
-      <section :ref="el => elements[3] = el" class=" container px-0 md:mt-16 scale-0 opacity-0">
+      <!-- Hero -->
+      <section
+        :ref="el => (elements[3] = el as HTMLElement | null)"
+        class="container px-0 md:mt-16 scale-0 opacity-0"
+      >
         <div
-          class="bg-[url('/property-img.png')] h-[calc(100vh-240px)] min-h-[700px] bg-cover bg-center md:rounded-[30px] flex flex-col items-center justify-between relative">
-
+          class="bg-[url('/property-img.png')] h-[calc(100vh-240px)] min-h-[700px] bg-cover bg-center md:rounded-[30px] flex flex-col items-center justify-between relative"
+        >
           <div>
             <div class="h-60"></div>
           </div>
 
           <div ref="heroRef">
-
             <GlassSurface :width="width > 768 ? 700 : width - 40" :height="260" :border-radius="24">
               <h1
-                class="relative text-3xl md:text-6xl text-white font-bold text-center drop-shadow-xl drop-shadow-black">
-                trouvez l’espace <br> qui vous ressemble
+                class="relative text-3xl md:text-6xl text-white font-bold text-center drop-shadow-xl drop-shadow-black"
+              >
+                trouvez l’espace <br />
+                qui vous ressemble
               </h1>
             </GlassSurface>
           </div>
+
           <div class="relative w-full">
             <div class="md:flex justify-between items-end">
               <div class="basis-2/12"></div>
+
               <p
-                class="text-center text-white text-xl font-semibold max-w-md relative flex-1 pb-10 drop-shadow-sm drop-shadow-black">
+                class="text-center text-white text-xl font-semibold max-w-md relative flex-1 pb-10 drop-shadow-sm drop-shadow-black"
+              >
                 appartements modernes, maisons familiales ou bureaux professionnels. nous KΛLIVΛ vous aidons à trouver
-                le lieu idéal pour vivre ou investir</p>
+                le lieu idéal pour vivre ou investir
+              </p>
+
               <div class="basis-2/12 relative cornor-btn">
-                <div class="bg-white p-4 pr-2 pb-1.5  rounded-[20px] rounded-tr-none rounded-br-none rounded-bl-none">
-                  <GsapButton variant="outlined"
+                <div
+                  class="bg-white p-4 pr-2 pb-1.5 rounded-[20px] rounded-tr-none rounded-br-none rounded-bl-none"
+                >
+                  <GsapButton
+                    variant="outlined"
                     class="ring-2 ring-offset-4 ring-gray-300 z-50 relative !rounded-[10px] text-xl font-bold h-14 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
-                    type="submit">
+                    type="submit"
+                  >
                     explorer nos biens
                   </GsapButton>
                 </div>
@@ -61,41 +87,77 @@
         </div>
       </section>
 
+      <!-- Intro text -->
       <section class="my-20">
-        <p class="text-5xl max-w-4xl leading-[64px] text-center mx-auto ">
+        <p class="text-5xl max-w-4xl leading-[64px] text-center mx-auto">
           <BlurText
             text="découvrez une large sélection de biens immobiliers en location, adaptés à vos besoins et à votre style de vie."
-            :delay="200" animate-by="words" direction="top" :threshold="0.1" root-margin="0px" :step-duration="0.35"
-            class-name="justify-center" />
+            :delay="200"
+            animate-by="words"
+            direction="top"
+            :threshold="0.1"
+            root-margin="0px"
+            :step-duration="0.35"
+            class-name="justify-center"
+          />
         </p>
       </section>
 
-      <!-- stack group-->
+      <!-- Stack group (propriétés depuis l'API) -->
       <div>
-        <section :ref="el => allSections[index] = el" v-for="(property, index) in properties" :key="index"
-          class="h-screen relative overflow-hidden flex flex-col items-center justify-between">
-          <div class="h-screen  bg-no-repeat bg-cover bg-center absolute top-0 left-0 w-full blur"
-            :style="{ backgroundImage: `url(${property.image})` }"></div>
+        <section
+          v-for="(property, index) in properties"
+          :key="property.id ?? index"
+          :ref="el => (allSections[index] = el as HTMLElement | null)"
+          class="h-screen relative overflow-hidden flex flex-col items-center justify-between"
+        >
+          <!-- Background blur -->
           <div
-            class="max-h-[calc(100vh-80px)] h-full rounded-[20px] border-8 border-white bg-white relative mt-[40px] flex flex-col overflow-hidden w-full px-0 container property-image">
+            class="h-screen bg-no-repeat bg-cover bg-center absolute top-0 left-0 w-full blur"
+            :style="{
+              backgroundImage: property.cover_url ? `url(${property.cover_url})` : undefined,
+            }"
+          ></div>
+
+          <!-- Card -->
+          <div
+            class="max-h-[calc(100vh-80px)] h-full rounded-[20px] border-8 border-white bg-white relative mt-[40px] flex flex-col overflow-hidden w-full px-0 container property-image"
+          >
             <div class="bg-white p-6 text-3xl anim-item">
-              <h1><span class="mr-3 font-tertiary">0{{ index + 1 }}</span> {{ property.title }}</h1>
+              <h1>
+                <span class="mr-3 font-tertiary">0{{ index + 1 }}</span>
+                {{ property.title }}
+              </h1>
             </div>
+
             <div
-              class="h-full  bg-no-repeat bg-cover rounded-[20px] flex flex-col justify-end p-2 md:p-10 relative overflow-hidden"
-              :style="{ backgroundImage: `url(${property.image})` }">
-              <div class="overflow-hidden ">
-                <GlassSurface class-name="anim-item" :width="width > 768 ? 520 : width - 40" :height="120"
-                  :border-radius="24">
-                  <h1 class="relative text-2xl text-white font-bold px-5 drop-shadow-xl drop-shadow-black ">
+              class="h-full bg-no-repeat bg-cover rounded-[20px] flex flex-col justify-end p-2 md:p-10 relative overflow-hidden"
+              :style="{
+                backgroundImage: property.cover_url ? `url(${property.cover_url})` : undefined,
+              }"
+            >
+              <div class="overflow-hidden">
+                <GlassSurface
+                  class-name="anim-item"
+                  :width="width > 768 ? 520 : width - 40"
+                  :height="120"
+                  :border-radius="24"
+                >
+                  <h1
+                    class="relative text-2xl text-white font-bold px-5 drop-shadow-xl drop-shadow-black"
+                  >
                     {{ property.description }}
                   </h1>
                 </GlassSurface>
 
                 <div class="flex justify-end anim-item">
-                  <GsapButton @click="showPropertyDetails(index)" variant="filled"
+                  <GsapButton
+                    @click="showPropertyDetails(index)"
+                    variant="filled"
                     class="!rounded-[10px] w-full md:w-auto h-20 md:px-20 mt-4 md:mt-0 font-bold !text-3xl !ml-auto border-0"
-                    flair-class="bg-black" type="submit">
+                    flair-class="bg-black"
+                    type="submit"
+                  >
                     détails de la suite
                   </GsapButton>
                 </div>
@@ -103,18 +165,26 @@
             </div>
           </div>
         </section>
+
+        <!-- Si aucune propriété -->
+        <section v-if="!properties.length" class="container py-20">
+          <p class="text-center text-lg text-neutral-600">
+            Aucun bien disponible pour le moment. Revenez bientôt.
+          </p>
+        </section>
       </div>
 
+      <!-- Footer -->
       <div class="relative">
         <Footer ref="footerRef" class="h-screen bg-gradient-to-r from-black to-[#333] !mt-0" />
       </div>
 
-
+      <!-- Dialog détails propriété (reçoit l’index) -->
       <PropertyDetailsDialog ref="propertyDetailsDialogRef" />
-
     </div>
   </ClientOnly>
 </template>
+
 <script setup lang="ts">
 import { ref, onMounted, nextTick } from 'vue'
 import Logo from '@/components/icons/Logo.vue'
@@ -130,12 +200,15 @@ import { useWindowSize } from '@vueuse/core'
 const getApiBase = () => {
   if (typeof window !== 'undefined') {
     const host = window.location.hostname
-    // toute variante *.kalaiva.ch => prod API sur app.kaliva.ch
-    if (host.endsWith('kalaiva.ch')) return 'https://app.kaliva.ch/api/v1'
+    // toute variante *.kaliva.ch => prod API sur app.kaliva.ch
+    if (host.endsWith('kaliva.ch')) {
+      return 'https://app.kaliva.ch/api/v1'
+    }
   }
   // fallback local
   return 'http://kaliva.test/api/v1'
 }
+
 const API_BASE = getApiBase()
 const api = (path: string) => `${API_BASE}${path}`
 
@@ -144,75 +217,105 @@ const api = (path: string) => `${API_BASE}${path}`
 const elements = ref<HTMLElement[]>([])
 const heroRef = ref<HTMLElement | null>(null)
 const allSections = ref<HTMLElement[]>([])
-const showDetails = ref(false)
-const activeProperty = ref<Record<string, any>>({})
-const activePropertyIndex = ref(0)
 const propertyDetailsDialogRef = ref<any>(null)
-const { width, height } = useWindowSize()
+const { width } = useWindowSize()
 
-// structure attendue par ton template (mêmes clés : title, description, image, images)
 type UiProperty = {
-  id?: string | number
+  id: string | number | null
   title: string
-  description: string | null
-  image: string
+  description: string
+  cover_url: string
   images: string[]
 }
 
 const properties = ref<UiProperty[]>([])
 
+// Petite fonction pour générer une description si l'API envoie une chaîne vide
+const buildDescription = (p: any): string => {
+  if (typeof p.description === 'string' && p.description.trim().length) {
+    return p.description.trim()
+  }
+
+  const pieces: string[] = []
+
+  if (p.rooms && Number(p.rooms) > 0) {
+    pieces.push(`${p.rooms} pièce${p.rooms > 1 ? 's' : ''}`)
+  }
+
+  if (p.surface_sqm && Number(p.surface_sqm) > 0) {
+    pieces.push(`${p.surface_sqm} m²`)
+  }
+
+  if (p.city) {
+    pieces.push(p.city)
+  }
+
+  return pieces.length ? pieces.join(' • ') : 'Propriété à découvrir'
+}
+
 // Récupère les propriétés publiées et mappe vers la forme utilisée par le front
-async function loadProperties() {
+const loadProperties = async () => {
   try {
     const res = await fetch(api('/properties?per_page=10'), {
-      headers: { Accept: 'application/json' },
+      headers: {
+        Accept: 'application/json',
+      },
+      // API publique -> pas besoin de cookies
       credentials: 'omit',
       mode: 'cors',
     })
-    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+
+    if (!res.ok) {
+      throw new Error(`HTTP ${res.status}`)
+    }
 
     const json = await res.json()
-    const list = Array.isArray(json?.data) ? json.data : []
+    const list: any[] = Array.isArray(json?.data) ? json.data : []
 
-    properties.value = list.map((p: any) => {
+    properties.value = list.map((p) => {
       const imgs: string[] = Array.isArray(p.images)
-        ? p.images.map((m: any) => m.url || m.cover_url || m.thumb_url).filter(Boolean)
+        ? p.images
+            .map((m: any) => m.cover_url || m.url || m.thumb_url)
+            .filter((url: unknown): url is string => typeof url === 'string' && url.length > 0)
         : []
-      const cover = p.cover_url || imgs[0] || ''
+
+      const cover = typeof p.cover_url === 'string' && p.cover_url.length ? p.cover_url : imgs[0] || ''
+
       return {
-        id: p.uuid ?? p.id,
-        title: p.title,
-        description: p.description ?? null,
-        image: cover,
-        images: imgs.length ? imgs : (cover ? [cover] : []),
+        id: p.uuid ?? p.id ?? null,
+        title: p.title ?? 'Bien immobilier',
+        description: buildDescription(p),
+        cover_url: cover,
+        images: imgs.length ? imgs : cover ? [cover] : [],
       } as UiProperty
     })
   } catch (err) {
     console.error('Failed to load properties:', err)
-    // Fallback optionnel si l’API n’est pas accessible
     properties.value = []
   }
 }
 
 onMounted(async () => {
-  // 1) Charger les données avant d'initialiser les animations (pour que le DOM soit complet)
+  // 1) Charger les données avant d'initialiser les animations
   await loadProperties()
-  const mm = gsap.matchMedia()
   await nextTick()
 
-  mm.add('(min-width: 768px)', () => {
-    gsap.to(heroRef.value, {
-      yPercent: -80,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: heroRef.value,
-        start: 'top bottom',
-        end: 'bottom top',
-        scrub: true,
-      },
-    })
+  const mm = gsap.matchMedia()
 
-    // Pinning effect for sections
+  mm.add('(min-width: 768px)', () => {
+    if (heroRef.value) {
+      gsap.to(heroRef.value, {
+        yPercent: -80,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: heroRef.value,
+          start: 'top bottom',
+          end: 'bottom top',
+          scrub: true,
+        },
+      })
+    }
+
     const sections = gsap.utils.toArray(allSections.value) as HTMLElement[]
 
     sections.forEach((section, index) => {
@@ -230,7 +333,11 @@ onMounted(async () => {
             pin: true,
           },
         })
-        .fromTo(properImg, { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 3 })
+        .fromTo(
+          properImg,
+          { opacity: 0, scale: 0.5 },
+          { opacity: 1, scale: 1, duration: 3 },
+        )
         .fromTo(
           innerElements,
           { opacity: 0, scale: 0.98 },
@@ -266,17 +373,21 @@ const startAnimation = () => {
 }
 
 const navLinksRef = ref<HTMLElement[] | null>(null)
+
 const headerLinks = ref([
-  { label: 'à propos', url: '#à propos' },
+  { label: 'à propos', url: '#à-propos' },
   { label: 'investisseurs', url: '#investisseurs' },
-  { label: 'proprietaire', url: '#proprietaire' },
+  { label: 'propriétaire', url: '#proprietaire' },
   { label: 'contact', url: '#contact' },
 ])
 
 let navTimeline: gsap.core.Timeline | null = null
+
 const handleHover = (itemIndex: number) => {
   if (navTimeline) navTimeline.kill()
+
   navTimeline = gsap.timeline()
+
   navLinksRef.value?.forEach((item, index) => {
     const distance = Math.abs(index - itemIndex)
     let scale = 1
@@ -293,7 +404,6 @@ const handleHover = (itemIndex: number) => {
         scale,
         filter,
         duration: 0.3,
-        // color: '#737373',
         ease: 'back.out(1.7)',
       },
       0,
@@ -303,7 +413,9 @@ const handleHover = (itemIndex: number) => {
 
 const resetAll = () => {
   if (navTimeline) navTimeline.kill()
+
   navTimeline = gsap.timeline()
+
   navLinksRef.value?.forEach((item) => {
     navTimeline!.to(
       item,
@@ -323,10 +435,11 @@ const showPropertyDetails = (index: number) => {
   propertyDetailsDialogRef.value?.show(index)
 }
 </script>
+
 <style>
 .cornor-btn::before {
   position: absolute;
-  content: "";
+  content: '';
   top: -52px;
   right: 0px;
   background: transparent;
@@ -338,7 +451,7 @@ const showPropertyDetails = (index: number) => {
 
 .cornor-btn::after {
   position: absolute;
-  content: "";
+  content: '';
   bottom: 0;
   left: -50px;
   background: transparent;
