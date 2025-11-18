@@ -9,7 +9,7 @@
         class="md:text-[80px] font-semibold text-3xl mx-auto md:leading-[80px] text-center max-w-7xl mt-20 md:opacity-0 md:translate-y-10">
       <BlurText
           v-if="width > 768 ? showHeading: true"
-          text="Vendre un bien immobilier ne devrait pas être complexe, long ou coûteux."
+          text="vendre un bien immobilier ne devrait pas être complexe, long ou coûteux."
           :delay="200"
           animate-by="words"
           direction="top"
@@ -30,8 +30,7 @@
         <div class="border text-center rounded-[24px] px-6 py-4 md:opacity-0 md:translate-y-10 left-card">
           <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
           <h1 class="text-2xl font-bold">zéro commission</h1>
-          <p class="mt-5">vous payez un forfait fixe chaque mois. Ce que vous vendez reste à vous, sans aucune
-            restriction.</p>
+          <p class="mt-5">vous payez un forfait fixe chaque mois. ce que vous vendez reste à vous, sans aucune restriction.</p>
         </div>
         <div class="border text-center rounded-[24px] px-6 py-4 md:opacity-0 md:translate-y-10 left-card">
           <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>

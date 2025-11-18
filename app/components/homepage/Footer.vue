@@ -3,7 +3,7 @@
     <div class="md:container px-4 md:px-0 md:py-[112px]">
       <div class="md:grid grid-cols-3 space-y-10 md:space-y-0">
         <h1 class="text-lg max-w-lg">KΛLIVΛ a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
-          et transparent. Nous
+          et transparent. nous
           connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
           commissions inutiles.</h1>
         <div class="mx-auto">
@@ -11,31 +11,31 @@
           <div class="mt-8 ">
             <ul class="mt-4 space-y-2">
               <li>
-                <NuxtLink to="/" class="hover:underline">Accueil</NuxtLink>
+                <NuxtLink to="/" class="hover:underline">accueil</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/about" class="hover:underline">À propos</NuxtLink>
+                <NuxtLink to="/about" class="hover:underline">à propos</NuxtLink>
               </li>
               <li>
                 <NuxtLink to="/#" class="hover:underline">investisseurs</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/#" class="hover:underline">Propriétaires</NuxtLink>
+                <NuxtLink to="/property" class="hover:underline">propriétaires</NuxtLink>
               </li>
               <li>
-                <NuxtLink to="/#" class="hover:underline">Contact</NuxtLink>
+                <NuxtLink to="/#" class="hover:underline">contact</NuxtLink>
               </li>
             </ul>
           </div>
         </div>
         <div class="mx-auto">
-          <h1 class="font-bold text-lg">Contact</h1>
+          <h1 class="font-bold text-lg">contact</h1>
           <div class="mt-8">
             <h5>+xx xxxx xxxxx</h5>
             <h5>hello@kaliva.com</h5>
           </div>
           <div class="mt-8">
-            <h5 class="text-lg">Suivez nous</h5>
+            <h5 class="text-lg">suivez nous</h5>
             <div class="flex items-center gap-4 mt-2">
               <InstagramIcon/>
               <XIcon/>

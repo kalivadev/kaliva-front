@@ -22,8 +22,8 @@
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Contactez-nous</h1>
-            <p class="max-w-xs  mx-auto">Nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+            <h1 class="text-2xl font-bold">contactez-nous</h1>
+            <p class="max-w-xs  mx-auto">nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -37,8 +37,8 @@
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Nous validons ensemble votre annonce</h1>
-            <p class="max-w-xs  mx-auto">Photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
+            <h1 class="text-2xl font-bold">nous validons ensemble votre annonce</h1>
+            <p class="max-w-xs  mx-auto">photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -53,8 +53,8 @@
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Votre bien est diffusé aux investisseurs KΛLIVΛ</h1>
-            <p class="max-w-xs  mx-auto">Photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
+            <h1 class="text-2xl font-bold">votre bien est diffusé aux investisseurs KΛLIVΛ</h1>
+            <p class="max-w-xs  mx-auto">photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -69,8 +69,8 @@
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
             <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">Réception des offres et analyses</h1>
-            <p class="max-w-xs  mx-auto">Vous choisissez la meilleure, sans aucune pression si le prix de réserve n’est
+            <h1 class="text-2xl font-bold">réception des offres et analyses</h1>
+            <p class="max-w-xs  mx-auto">vous choisissez la meilleure, sans aucune pression si le prix de réserve n’est
               pas atteint.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
@@ -110,7 +110,7 @@
 
 
       <div class="opacity-0 translate-y-10 text-center md:text-start mx-auto" ref="ctaButton">
-        <NuxtLink to="/signup">
+        <NuxtLink to="https://app.kaliva.ch/signup">
           <GsapButton variant="outlined"
                       class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
                       type="submit">

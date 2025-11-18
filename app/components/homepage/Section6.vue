@@ -27,7 +27,7 @@
 
             <DecryptedText
                 v-if="width >  768  ? showHeading : true"
-                text="Chez KΛLIVΛ, nous supprimons les barrières inutiles entre vous et les opportunités réelles."
+                text="chez KΛLIVΛ, nous supprimons les barrières inutiles entre vous et les opportunités réelles."
                 :speed="100"
                 :max-iterations="10"
                 :sequential="false"
@@ -58,7 +58,7 @@
     >
       <h5 ref="featuresTitle" class="text-center text-white text-3xl md:text-[60px] font-bold">
         <BlurText
-            text="Pourquoi rejoindre KΛLIVΛ ?"
+            text="pourquoi rejoindre KΛLIVΛ ?"
             :delay="200"
             animate-by="words"
             direction="top"
@@ -130,17 +130,17 @@ const featureCards = [
   {
     icon: Shape1,
     title: "des biens hors marché",
-    text: "Découvrez des biens qui ne sont pas publiés sur les plateformes usuelles."
+    text: "découvrez des biens qui ne sont pas publiés sur les plateformes usuelles."
   },
   {
     icon: Shape2,
     title: "aucun intermédiaire",
-    text: "Vous traitez directement avec le propriétaire. Sans frais d’agence ni pourcentage prélevé sur votre acquisition. Votre inscription forfaitaire de CHF 2’500 TTC par année vous donne un libre accès à tous les biens de la plateforme KΛLIVΛ."
+    text: "vous traitez directement avec le propriétaire. sans frais d’agence ni pourcentage prélevé sur votre acquisition. votre inscription forfaitaire de CHF 2’500 TTC par année vous donne un libre accès à tous les biens de la plateforme KΛLIVΛ."
   },
   {
     icon: Shape3,
     title: "gain de temps et efficacité",
-    text: "Chaque annonce est vérifiée. Minutieusement préparée, vous ne perdrez plus de temps sur des biens non adaptés ou déjà vendus.\n"
+    text: "chaque annonce est vérifiée. minutieusement préparée, vous ne perdrez plus de temps sur des biens non adaptés ou déjà vendus.\n"
   }
 ];
 

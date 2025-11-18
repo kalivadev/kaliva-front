@@ -19,7 +19,7 @@ import gsap from 'gsap'
 import AnimatedContent from '~/components/AnimatedContent/AnimatedContent.vue'
 
 const links = [
-  {label: 'à propos de KALIVA', href: '#about'},
+  {label: 'à propos de KΛLIVΛ', href: '#about'},
   {label: 'investisseurs', href: '#investors'},
   {label: 'propriétées', href: '/property'},
   {label: 'contact', href: '#contact'}

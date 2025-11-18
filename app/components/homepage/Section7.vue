@@ -58,13 +58,13 @@ const cards = [
   },
   {
     count: "03",
-    title: "faites votre offre en toute discrétion.",
+    title: "faites votre offre en toute discrétion",
     desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KΛLIVΛ.",
   },
   {
     count: "04",
     title: "investissez simplement",
-    desc: "Sans négociation interminable, le propriétaire vendra si son prix de réserve est atteint.",
+    desc: "sans négociation interminable, le propriétaire vendra si son prix de réserve est atteint.",
   },
 ];
 

@@ -35,10 +35,10 @@
             </h1> -->
             <!-- <span class="exclusif-text anime-elements">accédez à un réseau exclusif !
             </span> -->
-            <h1 class="anime-elements text-left font-semibold leading-tight text-2xl sm:text-2xl md:text-3xl">
+            <h1 class="anime-elements text-left leading-tight text-2xl sm:text-2xl md:text-3xl">
               accédez à<br>
               un réseau<br>
-              exclusif&nbsp;!
+              <span class="font-semibold">exclusif&nbsp;!</span>
             </h1>
             <div class="anime-elements">
               <NuxtLink href="https://app.kaliva.ch/register">

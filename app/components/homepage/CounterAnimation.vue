@@ -1,7 +1,7 @@
 <template>
   <section ref="section2" class="container py-20 font-secondary h-screen flex justify-around flex-col">
     <ScrollVelocity
-        :texts="['rejoindre KALIVA']"
+        :texts="['KΛLIVΛ']"
         :velocity="50"
         :damping="50"
         :stiffness="400"
@@ -67,9 +67,9 @@
         </template>
       </div>
     </div>
-    <ScrollVelocity
+    <ScrollVelocity2
         class-name="mt-10"
-        :texts="['rejoindre KALIVA']"
+        :texts="['rejoignez nous']"
         :velocity="50"
         :damping="50"
         :stiffness="400"
@@ -83,6 +83,7 @@
 import CountUp from "~/components/CountUp/CountUp.vue";
 import SplitText from "~/components/SplitText/SplitText.vue";
 import ScrollVelocity from "~/components/ScrollVelocity/ScrollVelocity.vue";
+import ScrollVelocity2 from "~/components/ScrollVelocity/ScrollVelocity2.vue";
 import gsap from "gsap";
 
 

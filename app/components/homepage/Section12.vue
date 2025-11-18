@@ -11,23 +11,23 @@
           <Tabs v-model="activeTab" class="w-full ">
             <TabsList class="grid w-full grid-cols-2 bg-[#E5E7EB] rounded-4xl h-14 px-2 ">
               <TabsTrigger value="tab1" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
-                Pour les Propriétaires
+                propriétaires
               </TabsTrigger>
               <TabsTrigger value="tab2" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
-                Propriétaire
+                propriétaire
               </TabsTrigger>
             </TabsList>
           </Tabs>
           <div class="mt-6">
             <FAQs v-if="activeTab == 'tab1'"/>
             <FAQs2 v-else/>
-            <div class="mt-6 text-center">
+            <!-- <div class="mt-6 text-center">
               <GsapButton variant="outlined"
                           class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333]  hover:text-black"
               >
                 nous contactez
               </GsapButton>
-            </div>
+            </div> -->
           </div>
         </div>
       </div>
@@ -38,22 +38,22 @@
                class="md:max-w-2xl bg-white rounded-2xl text-black p-6 md:opacity-0 md:translate-y-10 md:scale-95">
             <CForm class="space-y-7 [&_label]:mb-4 font-medium text-muted-foreground" :initialValues="form"
                    :schema="schema">
-              <CField label="Nom complet" name="email">
-                <CInput class="border-0 bg-[#F6F7F6] rounded-full " v-model="form.email" placeholder="Votre nom"
+              <CField label="nom complet" name="name">
+                <CInput class="border-0 bg-[#F6F7F6] rounded-full " v-model="form.email" placeholder="votre nom"
                         type="text"/>
               </CField>
-              <CField label="Email Address" name="email">
-                <CInput class="border-0 bg-[#F6F7F6] rounded-full" v-model="form.email" placeholder="Votre@email.com"
+              <CField label="adresse email" name="email">
+                <CInput class="border-0 bg-[#F6F7F6] rounded-full" v-model="form.email" placeholder="votre@email.com"
                         type="text"/>
               </CField>
-              <CField label="Message" name="email">
-                <Textarea class="border-0 bg-[#F6F7F6] rounded-2xl h-40" placeholder="Écrivez votre message" rows="10"/>
+              <CField label="message" name="email">
+                <Textarea class="border-0 bg-[#F6F7F6] rounded-2xl h-40" placeholder="écrivez votre message" rows="10"/>
               </CField>
 
               <GsapButton
                   variant="outlined"
                   class="!rounded-full h-12 px-10 mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black ">
-                Envoyer le message
+                envoyer le message
                 <ArrowRight class="ms-auto"/>
               </GsapButton>
 
@@ -64,12 +64,12 @@
         <div ref="contactContent" class="max-w-2xl flex flex-col justify-between md:opacity-0">
           <h1 ref="contactTitle"
               class="text-3xl md:text-6xl md:leading-[70px] font-semibold ml-auto md:opacity-0 md:translate-x-[50px]">
-            Prêt à changer les règles de l'immobilier ?
+            prêt à changer les règles de l'immobilier ?
           </h1>
           <div ref="contactText" class="space-y-6 md:space-y-12 md:opacity-0 md:translate-y-10 mt-10 md:mt-0">
-            <p>Que vous souhaitiez vendre votre bien en toute discrétion ou accéder à des opportunités d'investissement
+            <p>que vous souhaitiez vendre votre bien en toute discrétion ou accéder à des opportunités d'investissement
               exclusives, notre équipe est à votre écoute.</p>
-            <p>Remplissez le formulaire ci-dessous ou écrivez-nous directement à kaliva@kaliva.ch. Nous nous engageons à
+            <p>remplissez le formulaire ci-dessous ou écrivez-nous directement à kaliva@kaliva.ch. Nous nous engageons à
               vous répondre sous 48 heures.</p>
           </div>
         </div>
@@ -125,10 +125,10 @@ const form = ref({
 
 const schema = {
   email: {
-    email: helpers.withMessage('Type a valid email', email),
-    required: helpers.withMessage('Email is required', required)
+    email: helpers.withMessage('entrer un email valide', email),
+    required: helpers.withMessage('Email est requis', required)
   },
-  password: {required: helpers.withMessage('Password is required', required)}
+  password: {required: helpers.withMessage('Mot de passe est requis', required)}
 }
 
 onMounted(() => {

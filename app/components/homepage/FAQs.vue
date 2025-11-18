@@ -8,12 +8,22 @@
         {{ question.content }}
       </AccordionContent>
     </AccordionItem>
-  </Accordion>
 
+    <div class="mt-6 text-center">
+      <Button variant="outlined" class="!rounded-full h-16 px-10 !text-3xl !border border-black
+         bg-gradient-to-b from-black to-[#333]
+         hover:from-white hover:to-white hover:text-black">
+        nous contactez
+      </Button>
+    </div>
+    
+  </Accordion>
 </template>
 
 <script>
+import gsap from "gsap";
 import { Search } from 'lucide-vue-next'
+import GsapButton from '@/components/common/GsapButton.vue'
 import {
   Accordion,
   AccordionContent,
@@ -22,34 +32,34 @@ import {
 } from '@/components/ui/accordion'
 
 export default {
-  components: {Search, Accordion, AccordionContent, AccordionItem, AccordionTrigger},
+  components: { Search, Accordion, AccordionContent, AccordionItem, AccordionTrigger },
   data() {
     return {
       questions: [
         {
-          title: 'Zéro commission : combien ça coûte ?',
+          title: 'zéro commission : combien ça coûte ?',
           content:
-              'Aucun pourcentage sur le prix de vente. Un forfait fixe et transparent couvre la préparation du dossier, la vérification et la diffusion auprès de notre réseau d’investisseurs qualifiés.'
+            'aucun pourcentage sur le prix de vente. Un forfait fixe et transparent couvre la préparation du dossier, la vérification et la diffusion auprès de notre réseau d’investisseurs qualifiés.'
         },
         {
-          title: 'Qui voit mon bien ?',
+          title: 'qui voit mon bien ?',
           content:
-              'Diffusion off-market uniquement à nos membres vérifiés. Aucune publication sur les portails publics. Les offres vous sont transmises directement.'
+            'diffusion off-market uniquement à nos membres vérifiés. Aucune publication sur les portails publics. Les offres vous sont transmises directement.'
         },
         {
-          title: 'Comment être sûr du sérieux des acheteurs ?',
+          title: 'comment être sûr du sérieux des acheteurs ?',
           content:
-              'Accès payant à la plateforme + filtrage KYC/solvabilité. Nous ne laissons entrer que des investisseurs capables de se positionner.'
+            'accès payant à la plateforme + filtrage KYC/solvabilité. Nous ne laissons entrer que des investisseurs capables de se positionner.'
         },
         {
-          title: 'Prix de réserve : suis-je obligé de vendre ?',
+          title: 'prix de réserve : suis-je obligé de vendre ?',
           content:
-              'Non. Le prix de réserve est votre filet de sécurité. S’il n’est pas atteint, vous gardez la main : accepter, négocier ou retirer.'
+            'non. Le prix de réserve est votre filet de sécurité. S’il n’est pas atteint, vous gardez la main : accepter, négocier ou retirer.'
         },
         {
-          title: 'Délais',
+          title: 'délais',
           content:
-              'Mise en avant 30 jours dans notre réseau pour capter des offres fermes rapidement, sans visites à rallonge ni négociations interminables.'
+            'mise en avant 30 jours dans notre réseau pour capter des offres fermes rapidement, sans visites à rallonge ni négociations interminables.'
         },
 
       ]

@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="container py-20 font-secondary md:h-screen">
+  <section ref="section" class="container py-40 font-secondary md:h-screen">
     <Badge ref="badge" class="rounded-full mx-auto flex">
       <InfoIcon class="w-[18px] h-[18px]"/>
       propos de KΛLIVΛ
@@ -9,7 +9,7 @@
         class="text-3xl md:text-[42px] max-w-lg text-center mx-auto md:leading-[48px] font-bold mt-12 md:opacity-0 md:translate-y-80">
       <BlurText
           v-if="width > 768 ? showHeadline : true"
-          text="Un réseau exclusif pour investisseurs qualifiés"
+          text="un réseau exclusif pour investisseurs qualifiés"
           :delay="200"
           class-name="text-center justify-center"
           animate-by="words"
@@ -22,7 +22,7 @@
 
 
     <p ref="description" class="max-w-2xl mx-auto text-center mt-6 text-lg md:opacity-0 md:translate-y-10">
-      Notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide : chaque
+      notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide : chaque
       annonce est validée, chaque investisseur est filtré, chaque transaction est directe.
     </p>
 
@@ -39,7 +39,7 @@
             :display-overlay-content="false"
 
         >
-          <SpotlightCard class-name="!p-0 border-0 h-full" spotlight-color="rgba(0, 165, 255, 0.50)">
+          <SpotlightCard class-name="!p-0 border-0 h-full" spotlight-color="rgba(51, 51, 51, 0.45)">
             <div
                 class="text-center border-8 border-muted-foreground/20 h-full rounded-3xl p-6"
             >
@@ -49,7 +49,7 @@
               </div>
               <h1 class="text-xl font-bold mt-4">{{ card.title }}</h1>
               <p class="mt-3">{{ card.text }}</p>
-              <h1 class="mt-6 font-sm font-bold">{{ card.footer }}</h1>
+              <!-- <h1 class="mt-6 font-sm font-bold">{{ card.footer }}</h1> -->
             </div>
           </SpotlightCard>
         </TiltedCard>
@@ -69,7 +69,7 @@
               :show-tooltip="true"
               :display-overlay-content="false"
           >
-            <SpotlightCard class-name="!p-0 border-0" spotlight-color="rgba(0, 165, 255, 0.50)">
+            <SpotlightCard class-name="!p-0 border-0" spotlight-color="rgba(51, 51, 51, 0.45)">
               <div
                   class="border-8 border-muted-foreground/20 rounded-3xl p-10"
               >
@@ -96,7 +96,7 @@
             :show-tooltip="true"
             :display-overlay-content="false"
         >
-          <SpotlightCard class-name="!p-0 border-0 !h-full" spotlight-color="rgba(0, 165, 255, 0.50)">
+          <SpotlightCard class-name="!p-0 border-0 !h-full" spotlight-color="rgba(51, 51, 51, 0.45)">
             <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 pt-20  "
             >
               <div class="flex items-center gap-10 border-b pb-10 mb-10">
@@ -107,15 +107,15 @@
                   </div>
                 </div>
                 <h1 class="text-5xl font-bold">nos <br> valeurs</h1></div>
-              <p class="text-2xl"><span class="font-bold">transparence:</span> <br> Aucune commission superflue, aucun
+              <p class="text-2xl"><span class="font-bold">transparence</span> <br> aucune commission superflue, aucun
                 frais
                 imprévu : une transparence totale. </p>
-              <p class="text-2xl mt-15"><span class="font-bold">discrétion:</span> <br> Vos informations et transactions
+              <p class="text-2xl mt-15"><span class="font-bold">discrétion</span> <br> vos informations et transactions
                 sont
-                soigneusement protégées, </p>
-              <p class="text-2xl mt-15"><span class="font-bold">performance:</span> <br> Un processus soigneusement
+                soigneusement protégées. </p>
+              <p class="text-2xl mt-15"><span class="font-bold">performance</span> <br> un processus soigneusement
                 élaboré
-                pour garantir une rapidité optimale, </p>
+                pour garantir une rapidité optimale </p>
             </section>
           </SpotlightCard>
         </TiltedCard>
@@ -163,21 +163,21 @@ const {width, height} = useWindowSize()
 const cards = [
   {
     icon: DoubleTick,
-    title: "Annonces Validées",
-    text: "Chaque opportunité d'investissement est rigoureusement vérifiée par notre équipe d'experts avant publication.",
-    footer: "100% Vérifiées"
+    title: "annonces validées",
+    text: "chaque opportunité d'investissement est rigoureusement vérifiée par notre équipe d'experts avant publication.",
+    footer: "100% vérifiées"
   },
   {
     icon: UserSheild,
-    title: "Investisseurs Filtrés",
-    text: "Accès exclusif aux investisseurs qualifiés et vérifiés, garantissant des interactions de haute qualité.",
-    footer: "Réseau Qualifié"
+    title: "investisseurs filtrés",
+    text: "accès exclusif aux investisseurs qualifiés et vérifiés, garantissant des interactions de haute qualité.",
+    footer: "réseau qualifié"
   },
   {
     icon: HandshakeIcon,
-    title: "Transactions Directes",
-    text: "Processus simplifié et transparent pour des transactions rapides et sécurisées entre parties.",
-    footer: "Contact Direct"
+    title: "transactions directes",
+    text: "processus simplifié et transparent pour des transactions rapides et sécurisées entre parties.",
+    footer: "contact direct"
   }
 ];
 
@@ -185,11 +185,11 @@ const cards = [
 const missionBlocks = [
   {
     title: "notre <br> mission",
-    text: "Redonner aux propriétaires le contrôle total de leur vente, et offrir aux investisseurs un accès confidentiel à des biens sélectionnés, hors marché."
+    text: "redonner aux propriétaires le contrôle total de leur vente, et offrir aux investisseurs un accès confidentiel à des biens sélectionnés, hors marché."
   },
   {
-    title: "nos <br> valeurs",
-    text: "Redonner aux propriétaires le contrôle total de leur vente, et offrir aux investisseurs un accès confidentiel à des biens sélectionnés, hors marché."
+    title: "notre <br> vision",
+    text: "créer un nouveau standard immobilier où la technologie sert la simplicité, et où la valeur reste entre les mains de ceux qui la créent."
   },
 ];
 

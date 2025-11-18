@@ -7,11 +7,11 @@
           class="border-8 md:border-r-0 border-[#e3e3e3] rounded-4xl md:rounded-tr-none md:rounded-br-none p-10 h-[560px] flex flex-col justify-between bg-white"
       >
         <h1 class="text-4xl">
-          Investir, <br/>
-          ce n'est pas <br/>
-          <span class="font-bold">négocier. C'est décider.</span>
+          investir, <br/>
+          ce n'est pas négocier !<br/>
+          <span class="font-bold">c'est décider.</span>
         </h1>
-        <h5>Avec KΛLIVΛ, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
+        <h5>avec KΛLIVΛ, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
       </div>
 
       <!-- RIGHT (Scroll content) -->

@@ -8,6 +8,15 @@
         {{ question.content }}
       </AccordionContent>
     </AccordionItem>
+
+    <div class="mt-6 text-center">
+      <Button variant="outlined" class="!rounded-full h-16 px-10 !text-3xl !border border-black
+         bg-gradient-to-b from-black to-[#333]
+         hover:from-white hover:to-white hover:text-black">
+        rejoindre KΛLIVΛ
+      </Button>
+    </div>
+
   </Accordion>
 
 </template>
@@ -27,29 +36,29 @@ export default {
     return {
       questions: [
         {
-          title: 'Pourquoi l’abonnement (CHF 2’500/an) ?',
+          title: 'pourquoi l’abonnement (CHF 2’500/an) ?',
           content:
-              'Accès à des biens hors marché, dossiers vérifiés, zéro frais d’agence. Le gain de temps et l’absence de commission rentabilisent souvent l’abonnement dès la première acquisition.'
+              'accès à des biens hors marché, dossiers vérifiés, zéro frais d’agence. Le gain de temps et l’absence de commission rentabilisent souvent l’abonnement dès la première acquisition.'
         },
         {
-          title: 'Qualité & exclusivité des biens',
+          title: 'qualité & exclusivité des biens',
           content:
-              'Chaque bien est visité et validé avant publication. Dossier complet pour décider vite. Off-market : ces opportunités ne sont pas sur les portails publics.'
+              'chaque bien est visité et validé avant publication. Dossier complet pour décider vite. Off-market : ces opportunités ne sont pas sur les portails publics.'
         },
         {
-          title: 'Processus d’offre : enchères ?',
+          title: 'processus d’offre : enchères ?',
           content:
-              'Non. Offre confidentielle via la plateforme, transmise au vendeur et non visible des autres investisseurs — pas de surenchère artificielle.'
+              'non. Offre confidentielle via la plateforme, transmise au vendeur et non visible des autres investisseurs — pas de surenchère artificielle.'
         },
         {
-          title: 'Et si mon offre est sous le prix de réserve ?',
+          title: 'et si mon offre est sous le prix de réserve ?',
           content:
-              'Le vendeur n’est pas tenu d’accepter. Il peut négocier ou vous contacter ; nous facilitons la mise en relation.'
+              'le vendeur n’est pas tenu d’accepter. Il peut négocier ou vous contacter ; nous facilitons la mise en relation.'
         },
         {
-          title: 'Y a-t-il d’autres frais ?',
+          title: 'y a-t-il d’autres frais ?',
           content:
-              'Pas de commission d’agence. Restent les frais classiques d’acquisition (notaire, droits, financement).'
+              'pas de commission d’agence. restent les frais classiques d’acquisition (notaire, droits, financement).'
         },
 
       ]

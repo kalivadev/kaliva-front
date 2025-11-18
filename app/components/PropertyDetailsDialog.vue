@@ -883,7 +883,7 @@ const submitOffer = async () => {
 
   try {
     // 1) Récupérer / rafraîchir le cookie CSRF de Sanctum
-    await fetch('http://kaliva.test/sanctum/csrf-cookie', {
+    await fetch('https://app.kaliva.ch/sanctum/csrf-cookie', {
       method: 'GET',
       credentials: 'include',
       mode: 'cors',

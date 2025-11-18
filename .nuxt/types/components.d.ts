@@ -107,6 +107,7 @@ interface _GlobalComponents {
     'RotatingText': typeof import("../../app/components/RotatingText.vue")['default']
     'ScrollReveal': typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']
     'ScrollVelocity': typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']
+    'ScrollVelocityScrollVelocity2': typeof import("../../app/components/ScrollVelocity/ScrollVelocity2.vue")['default']
     'ShinyText': typeof import("../../app/components/ShinyText/ShinyText.vue")['default']
     'SplashCursor': typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']
     'SplitText': typeof import("../../app/components/SplitText/SplitText.vue")['default']
@@ -275,6 +276,7 @@ interface _GlobalComponents {
     'LazyRotatingText': LazyComponent<typeof import("../../app/components/RotatingText.vue")['default']>
     'LazyScrollReveal': LazyComponent<typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']>
     'LazyScrollVelocity': LazyComponent<typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']>
+    'LazyScrollVelocityScrollVelocity2': LazyComponent<typeof import("../../app/components/ScrollVelocity/ScrollVelocity2.vue")['default']>
     'LazyShinyText': LazyComponent<typeof import("../../app/components/ShinyText/ShinyText.vue")['default']>
     'LazySplashCursor': LazyComponent<typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']>
     'LazySplitText': LazyComponent<typeof import("../../app/components/SplitText/SplitText.vue")['default']>
