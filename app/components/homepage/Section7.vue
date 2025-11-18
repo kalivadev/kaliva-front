@@ -49,7 +49,7 @@ const cards = [
   {
     count: "01",
     title: "rejoindre la plateforme",
-    desc: "créer votre profil KALIVA et accédez à son réseau exclusif.",
+    desc: "créer votre profil KΛLIVΛ et accédez à son réseau exclusif.",
   },
   {
     count: "02",
@@ -59,7 +59,7 @@ const cards = [
   {
     count: "03",
     title: "faites votre offre en toute discrétion.",
-    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KALIVA.",
+    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KΛLIVΛ.",
   },
   {
     count: "04",

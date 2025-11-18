@@ -68,6 +68,6 @@ onMounted(async () => {
 
 <style>
 body {
-  font-family: Manrope, sans-serif;
+  font-family: Quicksand, sans-serif;
 }
 </style>

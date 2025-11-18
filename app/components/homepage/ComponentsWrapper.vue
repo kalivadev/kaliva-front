@@ -4,7 +4,7 @@
   <Section3/>
   <Section4/>
   <CounterAnimation/>
-  <Section5/>
+  <!-- <Section5/> -->
   <Section6/>
   <Section7/>
   <Section8/>

@@ -19,9 +19,9 @@ import gsap from 'gsap'
 import AnimatedContent from '~/components/AnimatedContent/AnimatedContent.vue'
 
 const links = [
-  {label: 'a propos de kaliva', href: '#about'},
-  {label: 'Investisseurs', href: '#investors'},
-  {label: 'proprietaire', href: '/property'},
+  {label: 'à propos de KALIVA', href: '#about'},
+  {label: 'investisseurs', href: '#investors'},
+  {label: 'propriétées', href: '/property'},
   {label: 'contact', href: '#contact'}
 ]
 const itemRefs = ref([])

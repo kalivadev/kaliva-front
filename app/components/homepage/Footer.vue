@@ -2,7 +2,7 @@
   <section class="md:mt-40 mt-10 pt-10 md:pt-20 font-secondary text-white border-t border-white/15">
     <div class="md:container px-4 md:px-0 md:py-[112px]">
       <div class="md:grid grid-cols-3 space-y-10 md:space-y-0">
-        <h1 class="text-lg max-w-lg">Kaliva a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
+        <h1 class="text-lg max-w-lg">KΛLIVΛ a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
           et transparent. Nous
           connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
           commissions inutiles.</h1>

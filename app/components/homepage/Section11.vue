@@ -101,7 +101,7 @@
 
       <div ref="heroContent" class="grid md:grid-cols-2 text-4xl opacity-0 gap-10 md:gap-0 mt-10 md:mt-0">
         <h1 ref="leftText" class="md:max-w-md opacity-0 translate-x-[-50px]">
-          chez KALIVA, vous vendez librement, rapidement et sans perte de valeur en commission.
+          chez KΛLIVΛ, vous vendez librement, rapidement et sans perte de valeur en commission.
         </h1>
         <h1 ref="rightText" class="md:max-w-md font-bold text-right ml-auto opacity-0 translate-x-[50px]">
           parce que vous êtes celui qui a investi, vous êtes celui qui décide.

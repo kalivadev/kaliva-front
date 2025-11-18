@@ -11,7 +11,7 @@
           ce n'est pas <br/>
           <span class="font-bold">négocier. C'est décider.</span>
         </h1>
-        <h5>Avec Kaliva, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
+        <h5>Avec KΛLIVΛ, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
       </div>
 
       <!-- RIGHT (Scroll content) -->

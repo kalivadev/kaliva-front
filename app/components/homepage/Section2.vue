@@ -12,10 +12,10 @@
       <div ref="textWrapper" class="absolute left-1/2 top-1/2 -translate-y-1/2 -translate-x-1/2  opacity-0  z-20">
         <CircularText
             v-if="showKalivaText"
-            text="KALIVA * KALIVA * KALIVA * "
+            text="KΛLIVΛ * KΛLIVΛ * KΛLIVΛ * "
             :spin-duration="20"
             on-hover="speedUp"
-            className="!text-6xl !font-bold !text-black w-[400px] h-[400px] font-tertiary"
+            className="!text-5xl !font-bold !text-black w-[400px] h-[400px] font-tertiary text-circ-fonts"
         />
       </div>
 
@@ -81,3 +81,9 @@ const startAnimation = () => {
 
 };
 </script>
+<style scoped>
+.text-circ-fonts {
+  font-family: 'Quicksand', sans-serif;
+  font-weight: 700;
+}
+</style>
