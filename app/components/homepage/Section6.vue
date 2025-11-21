@@ -1,8 +1,8 @@
 <template>
   <section ref="section" class="container md:mt-40 py-20 font-secondary md:h-screen">
 
-    <Badge ref="badge" class="rounded-full mx-auto flex">
-      <BankIcon class="!w-4 !h-4"/>
+    <Badge ref="badge" class="rounded-full mx-auto flex text-2xl">
+      <!-- <BankIcon class="!w-4 !h-4"/> -->
       vous êtes investisseur ?
     </Badge>
 
@@ -99,6 +99,7 @@ import BankIcon from "~/components/icons/BankIcon.vue";
 import Shape1 from "~/components/icons/Shape1.vue";
 import Shape2 from "~/components/icons/Shape2.vue";
 import Shape3 from "~/components/icons/Shape3.vue";
+import Shape4 from "~/components/icons/Shape4.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
 import DecryptedText from "~/components/DecryptedText/DecryptedText.vue";
 import GsapButton from "~/components/common/GsapButton.vue";
@@ -128,17 +129,17 @@ const {width, height} = useWindowSize()
 // feature data
 const featureCards = [
   {
-    icon: Shape1,
+    icon: Shape4,
     title: "des biens hors marché",
     text: "découvrez des biens qui ne sont pas publiés sur les plateformes usuelles."
   },
   {
-    icon: Shape2,
+    icon: Shape4,
     title: "aucun intermédiaire",
     text: "vous traitez directement avec le propriétaire. sans frais d’agence ni pourcentage prélevé sur votre acquisition. votre inscription forfaitaire de CHF 2’500 TTC par année vous donne un libre accès à tous les biens de la plateforme KΛLIVΛ."
   },
   {
-    icon: Shape3,
+    icon: Shape4,
     title: "gain de temps et efficacité",
     text: "chaque annonce est vérifiée. minutieusement préparée, vous ne perdrez plus de temps sur des biens non adaptés ou déjà vendus.\n"
   }

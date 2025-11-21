@@ -90,10 +90,12 @@ interface _GlobalComponents {
     'BlobCursor': typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']
     'BlurText': typeof import("../../app/components/BlurText/BlurText.vue")['default']
     'CircularText': typeof import("../../app/components/CircularText/CircularText.vue")['default']
+    'ClickSpark': typeof import("../../app/components/ClickSpark/ClickSpark.vue")['default']
     'CountUp': typeof import("../../app/components/CountUp/CountUp.vue")['default']
     'DarkVeil': typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']
     'DecryptedText': typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']
     'FadeContent': typeof import("../../app/components/FadeContent/FadeContent.vue")['default']
+    'GlareHover': typeof import("../../app/components/GlareHover/GlareHover.vue")['default']
     'GlassSurface': typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']
     'GlitchText': typeof import("../../app/components/GlitchText/GlitchText.vue")['default']
     'GridDistortion': typeof import("../../app/components/GridDistortion/GridDistortion.vue")['default']
@@ -106,6 +108,7 @@ interface _GlobalComponents {
     'PropertyDetailsDialog': typeof import("../../app/components/PropertyDetailsDialog.vue")['default']
     'RotatingText': typeof import("../../app/components/RotatingText.vue")['default']
     'ScrollReveal': typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']
+    'ScrollStack': typeof import("../../app/components/ScrollStack/ScrollStack.vue")['default']
     'ScrollVelocity': typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']
     'ScrollVelocityScrollVelocity2': typeof import("../../app/components/ScrollVelocity/ScrollVelocity2.vue")['default']
     'ShinyText': typeof import("../../app/components/ShinyText/ShinyText.vue")['default']
@@ -150,6 +153,7 @@ interface _GlobalComponents {
     'IconsShape1': typeof import("../../app/components/icons/Shape1.vue")['default']
     'IconsShape2': typeof import("../../app/components/icons/Shape2.vue")['default']
     'IconsShape3': typeof import("../../app/components/icons/Shape3.vue")['default']
+    'IconsShape4': typeof import("../../app/components/icons/Shape4.vue")['default']
     'IconsSheildIcon': typeof import("../../app/components/icons/SheildIcon.vue")['default']
     'IconsUserSheild': typeof import("../../app/components/icons/UserSheild.vue")['default']
     'IconsXIcon': typeof import("../../app/components/icons/XIcon.vue")['default']
@@ -259,10 +263,12 @@ interface _GlobalComponents {
     'LazyBlobCursor': LazyComponent<typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']>
     'LazyBlurText': LazyComponent<typeof import("../../app/components/BlurText/BlurText.vue")['default']>
     'LazyCircularText': LazyComponent<typeof import("../../app/components/CircularText/CircularText.vue")['default']>
+    'LazyClickSpark': LazyComponent<typeof import("../../app/components/ClickSpark/ClickSpark.vue")['default']>
     'LazyCountUp': LazyComponent<typeof import("../../app/components/CountUp/CountUp.vue")['default']>
     'LazyDarkVeil': LazyComponent<typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']>
     'LazyDecryptedText': LazyComponent<typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']>
     'LazyFadeContent': LazyComponent<typeof import("../../app/components/FadeContent/FadeContent.vue")['default']>
+    'LazyGlareHover': LazyComponent<typeof import("../../app/components/GlareHover/GlareHover.vue")['default']>
     'LazyGlassSurface': LazyComponent<typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']>
     'LazyGlitchText': LazyComponent<typeof import("../../app/components/GlitchText/GlitchText.vue")['default']>
     'LazyGridDistortion': LazyComponent<typeof import("../../app/components/GridDistortion/GridDistortion.vue")['default']>
@@ -275,6 +281,7 @@ interface _GlobalComponents {
     'LazyPropertyDetailsDialog': LazyComponent<typeof import("../../app/components/PropertyDetailsDialog.vue")['default']>
     'LazyRotatingText': LazyComponent<typeof import("../../app/components/RotatingText.vue")['default']>
     'LazyScrollReveal': LazyComponent<typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']>
+    'LazyScrollStack': LazyComponent<typeof import("../../app/components/ScrollStack/ScrollStack.vue")['default']>
     'LazyScrollVelocity': LazyComponent<typeof import("../../app/components/ScrollVelocity/ScrollVelocity.vue")['default']>
     'LazyScrollVelocityScrollVelocity2': LazyComponent<typeof import("../../app/components/ScrollVelocity/ScrollVelocity2.vue")['default']>
     'LazyShinyText': LazyComponent<typeof import("../../app/components/ShinyText/ShinyText.vue")['default']>
@@ -319,6 +326,7 @@ interface _GlobalComponents {
     'LazyIconsShape1': LazyComponent<typeof import("../../app/components/icons/Shape1.vue")['default']>
     'LazyIconsShape2': LazyComponent<typeof import("../../app/components/icons/Shape2.vue")['default']>
     'LazyIconsShape3': LazyComponent<typeof import("../../app/components/icons/Shape3.vue")['default']>
+    'LazyIconsShape4': LazyComponent<typeof import("../../app/components/icons/Shape4.vue")['default']>
     'LazyIconsSheildIcon': LazyComponent<typeof import("../../app/components/icons/SheildIcon.vue")['default']>
     'LazyIconsUserSheild': LazyComponent<typeof import("../../app/components/icons/UserSheild.vue")['default']>
     'LazyIconsXIcon': LazyComponent<typeof import("../../app/components/icons/XIcon.vue")['default']>

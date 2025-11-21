@@ -1,8 +1,8 @@
 <template>
   <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
-    <Badge ref="badge" class="rounded-full mx-auto flex md:translate-y-10 mt-10 md:mt-0">
-      <SheildIcon />
-      À propos de KΛLIVΛ
+    <Badge ref="badge" class="rounded-full mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
+      <!-- <SheildIcon /> -->
+      à propos de KΛLIVΛ
     </Badge>
 
     <h1 ref="headline"
@@ -12,65 +12,21 @@
         :step-duration="0.35" />
     </h1>
 
-    <!-- <div ref="cardsContainer"
-         class="flex flex-col md:flex-row justify-between md:mt-20 md:opacity-0 w-full gap-10 md:gap-0">
-      <div
-          v-for="(card, index) in cards"
-          :key="index"
-          class="text-[40px] md:opacity-0 md:translate-y-40"
-          :ref="el => cardsRefs[index] = el"
-          :class="{ '-mr-5' : index ===2 }"
-      >
-        <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-          0{{ index + 1 }}
-        </h1>
-        <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-          <SplitText
-              :text="`mieux ${card}`"
-              :delay="0.3"
-              :duration="0.3"
-              ease="power3.out"
-              split-type="chars"
-              :from="{ opacity: 0, y: 40 }"
-              :to="{ opacity: 1, y: 0 }"
-              :threshold="0.1"
-              root-margin="-100px"
-              text-align="left"
-          />
-        </h1>
-      </div>
-    </div> -->
+    
 
+    <div class="w-full flex-1 relative min-h-[600px] md:min-h-0">
+      <ScrollStack :item-distance="80" :item-scale="0.05" :item-stack-distance="20">
+        <ScrollStackItem v-for="(card, index) in cards" :key="index"
+          item-class-name="bg-[#111] border border-white/10 flex flex-col justify-center items-start !h-[400px]">
+          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
+            0{{ index + 1 }}
+          </h1>
 
-    <!-- <div ref="cardsContainer"
-      class="flex flex-col md:flex-col lg:flex-row justify-between md:mt-20 md:opacity-0 w-full gap-10 lg:gap-0">
-      <div v-for="(card, index) in cards" :key="index" class="text-[40px] md:opacity-0 md:translate-y-40"
-        :ref="el => cardsRefs[index] = el" :class="{ 'lg:-mr-5': index === 2 }">
-        <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-          0{{ index + 1 }}
-        </h1>
-        <h1 class="mt-15 leading-[50px] w-fit max-w-[390px]">
-          <SplitText :text="`mieux ${card}`" :delay="0.3" :duration="0.3" ease="power3.out" split-type="chars"
-            :from="{ opacity: 0, y: 40 }" :to="{ opacity: 1, y: 0 }" :threshold="0.1" root-margin="-100px"
-            text-align="left" />
-        </h1>
-      </div>
-    </div> -->
-
-    <div ref="cardsContainer"
-      class="flex flex-col md:flex-col lg:flex-row justify-between md:mt-20 md:opacity-0 w-full gap-10 lg:gap-0">
-      <div v-for="(card, index) in cards" :key="index" class="text-[40px] md:opacity-0 md:translate-y-40"
-        :ref="el => cardsRefs[index] = el" :class="{ 'lg:-mr-5': index === 2 }">
-        <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-          0{{ index + 1 }}
-        </h1>
-
-        <h1 class="mt-15 leading-[50px] w-fit max-w-[390px] break-normal">
-          <SplitText :text="`mieux ${card}`" :delay="0.3" :duration="0.3" ease="power3.out" split-type="words"
-            :from="{ opacity: 0, y: 40 }" :to="{ opacity: 1, y: 0 }" :threshold="0.1" root-margin="-100px"
-            text-align="left" />
-        </h1>
-      </div>
+          <h1 class="mt-10 leading-[50px] w-fit max-w-[500px] break-normal text-3xl md:text-4xl text-white">
+            mieux {{ card }}
+          </h1>
+        </ScrollStackItem>
+      </ScrollStack>
     </div>
 
   </section>
@@ -93,7 +49,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SheildIcon from "~/components/icons/SheildIcon.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
-import SplitText from "~/components/SplitText/SplitText.vue";
+import ScrollStack, { ScrollStackItem } from "~/components/ScrollStack/ScrollStack.vue";
 import { useWindowSize } from '@vueuse/core'
 
 if (process.client) {
@@ -103,8 +59,6 @@ if (process.client) {
 const section = ref(null);
 const badge = ref(null);
 const headline = ref(null);
-const cardsContainer = ref(null);
-const cardsRefs = ref([]);
 const bgSection = ref(null);
 const aboutTextRef = ref(null);
 const showHeadline = ref(false)
@@ -135,30 +89,29 @@ onMounted(() => {
       },
     });
 
-    tl.to(badge.value?.$el, {
+    // Separate animation for Badge and Headline (No Scrub)
+    const introTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: section.value,
+        start: "top 60%", // Starts when section is partially visible
+        toggleActions: "play none none reverse",
+      }
+    });
+
+    introTl.to(badge.value?.$el, {
       y: 0,
       opacity: 1,
       duration: 0.6,
       ease: "power2.out",
     })
-      .to(
-        headline.value,
-        {
-          y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => (showHeadline.value = true),
-          onReverseComplete: () => (showHeadline.value = false),
-        },
-      )
-      .to(cardsContainer.value, { opacity: 1, duration: 0.1 })
-      .to(
-        cardsRefs.value,
-        {
-          y: 0,
-          opacity: 1,
-          stagger: 0.6,
-          duration: 1.2,
-          ease: "power2.out",
-        },
-      ).to(cardsRefs.value, { duration: 4, },)
+    .to(
+      headline.value,
+      {
+        y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => (showHeadline.value = true),
+        onReverseComplete: () => (showHeadline.value = false),
+      },
+      "-=0.4"
+    );
 
 
     // === Text split + letter animation for aboutTextRef ===

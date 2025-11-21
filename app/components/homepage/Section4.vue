@@ -1,17 +1,28 @@
 <template>
   <section ref="section" class="container py-40 font-secondary md:h-screen">
-    <Badge ref="badge" class="rounded-full mx-auto flex">
+    <!-- <Badge ref="badge" class="rounded-full mx-auto flex">
       <InfoIcon class="w-[18px] h-[18px]"/>
       propos de KΛLIVΛ
-    </Badge>
+    </Badge> -->
 
     <h1 ref="headline"
-        class="text-3xl md:text-[42px] max-w-lg text-center mx-auto md:leading-[48px] font-bold mt-12 md:opacity-0 md:translate-y-80">
+        class="text-3xl md:text-[42px] text-center mx-auto md:leading-[88px] font-bold md:opacity-0 md:translate-y-80">
       <BlurText
           v-if="width > 768 ? showHeadline : true"
-          text="un réseau exclusif pour investisseurs qualifiés"
+          text="un réseau exclusif pour"
           :delay="200"
-          class-name="text-center justify-center"
+          class-name="text-center justify-center text-[70px]"
+          animate-by="words"
+          direction="top"
+          :threshold="0.1"
+          root-margin="0px"
+          :step-duration="0.35"
+      />
+      <BlurText
+          v-if="width > 768 ? showHeadline : true"
+          text="investisseurs qualifiés"
+          :delay="200"
+          class-name="text-center justify-center text-[70px]"
           animate-by="words"
           direction="top"
           :threshold="0.1"

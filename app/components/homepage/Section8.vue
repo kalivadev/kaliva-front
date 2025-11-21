@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="md:container md:mt-40 py-20 font-secondary">
+  <section ref="section" class="md:container md:mt-20 py-20 font-secondary">
     <div class="grid md:grid-cols-2 max-w-7xl mx-auto">
       <!-- LEFT (Pinned) -->
       <div

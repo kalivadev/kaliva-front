@@ -1,38 +1,20 @@
-<!--
-	Installed from https://vue-bits.dev/ui/
--->
-
 <template>
-  <div
-    ref="containerRef"
-    :class="[
-      'w-full h-full relative pointer-events-none z-[3] overflow-hidden',
-      className,
-    ]"
-  />
+  <div ref="containerRef" :class="['w-full h-full relative pointer-events-none z-[3] overflow-hidden', className]" />
 </template>
 
 <script setup lang="ts">
-import {
-  ref,
-  onMounted,
-  onUnmounted,
-  watch,
-  useTemplateRef,
-  computed,
-  nextTick,
-} from "vue";
-import { Renderer, Program, Triangle, Mesh } from "ogl";
+import { ref, onMounted, onUnmounted, watch, useTemplateRef, computed, nextTick } from 'vue';
+import { Renderer, Program, Triangle, Mesh } from 'ogl';
 
 export type RaysOrigin =
-  | "top-center"
-  | "top-left"
-  | "top-right"
-  | "right"
-  | "left"
-  | "bottom-center"
-  | "bottom-right"
-  | "bottom-left";
+  | 'top-center'
+  | 'top-left'
+  | 'top-right'
+  | 'right'
+  | 'left'
+  | 'bottom-center'
+  | 'bottom-right'
+  | 'bottom-left';
 
 interface LightRaysProps {
   raysOrigin?: RaysOrigin;
@@ -79,8 +61,8 @@ interface WebGLUniforms {
 }
 
 const props = withDefaults(defineProps<LightRaysProps>(), {
-  raysOrigin: "top-center",
-  raysColor: "#ffffff",
+  raysOrigin: 'top-center',
+  raysColor: '#ffffff',
   raysSpeed: 1,
   lightSpread: 1,
   rayLength: 2,
@@ -91,10 +73,10 @@ const props = withDefaults(defineProps<LightRaysProps>(), {
   mouseInfluence: 0.1,
   noiseAmount: 0.0,
   distortion: 0.0,
-  className: "",
+  className: ''
 });
 
-const containerRef = useTemplateRef<HTMLDivElement>("containerRef");
+const containerRef = useTemplateRef<HTMLDivElement>('containerRef');
 
 const uniformsRef = ref<WebGLUniforms | null>(null);
 const rendererRef = ref<Renderer | null>(null);
@@ -107,45 +89,31 @@ const isVisible = ref<boolean>(false);
 const observerRef = ref<IntersectionObserver | null>(null);
 const resizeTimeoutRef = ref<number | null>(null);
 
-const rgbColor = computed<[number, number, number]>(() =>
-  hexToRgb(props.raysColor),
-);
+const rgbColor = computed<[number, number, number]>(() => hexToRgb(props.raysColor));
 const pulsatingValue = computed<number>(() => (props.pulsating ? 1.0 : 0.0));
-const devicePixelRatio = computed<number>(() =>
-  Math.min(window.devicePixelRatio || 1, 2),
-);
+const devicePixelRatio = computed<number>(() => Math.min(window.devicePixelRatio || 1, 2));
 
 const hexToRgb = (hex: string): [number, number, number] => {
   const m = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
-  return m
-    ? [
-        parseInt(m[1], 16) / 255,
-        parseInt(m[2], 16) / 255,
-        parseInt(m[3], 16) / 255,
-      ]
-    : [1, 1, 1];
+  return m ? [parseInt(m[1], 16) / 255, parseInt(m[2], 16) / 255, parseInt(m[3], 16) / 255] : [1, 1, 1];
 };
 
-const getAnchorAndDir = (
-  origin: RaysOrigin,
-  w: number,
-  h: number,
-): AnchorAndDirection => {
+const getAnchorAndDir = (origin: RaysOrigin, w: number, h: number): AnchorAndDirection => {
   const outside = 0.2;
   switch (origin) {
-    case "top-left":
+    case 'top-left':
       return { anchor: [0, -outside * h], dir: [0, 1] };
-    case "top-right":
+    case 'top-right':
       return { anchor: [w, -outside * h], dir: [0, 1] };
-    case "left":
+    case 'left':
       return { anchor: [-outside * w, 0.5 * h], dir: [1, 0] };
-    case "right":
+    case 'right':
       return { anchor: [(1 + outside) * w, 0.5 * h], dir: [-1, 0] };
-    case "bottom-left":
+    case 'bottom-left':
       return { anchor: [0, (1 + outside) * h], dir: [0, -1] };
-    case "bottom-center":
+    case 'bottom-center':
       return { anchor: [0.5 * w, (1 + outside) * h], dir: [0, -1] };
-    case "bottom-right":
+    case 'bottom-right':
       return { anchor: [w, (1 + outside) * h], dir: [0, -1] };
     default:
       return { anchor: [0.5 * w, -outside * h], dir: [0, 1] };
@@ -280,13 +248,13 @@ const initializeWebGL = async (): Promise<void> => {
       dpr: devicePixelRatio.value,
       alpha: true,
       antialias: false,
-      powerPreference: "high-performance",
+      powerPreference: 'high-performance'
     });
     rendererRef.value = renderer;
 
     const gl = renderer.gl;
-    gl.canvas.style.width = "100%";
-    gl.canvas.style.height = "100%";
+    gl.canvas.style.width = '100%';
+    gl.canvas.style.height = '100%';
 
     while (containerRef.value.firstChild) {
       containerRef.value.removeChild(containerRef.value.firstChild);
@@ -308,7 +276,7 @@ const initializeWebGL = async (): Promise<void> => {
       mousePos: { value: [0.5, 0.5] },
       mouseInfluence: { value: props.mouseInfluence },
       noiseAmount: { value: props.noiseAmount },
-      distortion: { value: props.distortion },
+      distortion: { value: props.distortion }
     };
     uniformsRef.value = uniforms;
 
@@ -316,7 +284,7 @@ const initializeWebGL = async (): Promise<void> => {
     const program = new Program(gl, {
       vertex: vertexShader,
       fragment: fragmentShader,
-      uniforms,
+      uniforms
     });
     const mesh = new Mesh(gl, { geometry, program });
     meshRef.value = mesh;
@@ -341,12 +309,7 @@ const initializeWebGL = async (): Promise<void> => {
     };
 
     const loop = (t: number): void => {
-      if (
-        !rendererRef.value ||
-        !uniformsRef.value ||
-        !meshRef.value ||
-        !isVisible.value
-      ) {
+      if (!rendererRef.value || !uniformsRef.value || !meshRef.value || !isVisible.value) {
         return;
       }
 
@@ -355,24 +318,17 @@ const initializeWebGL = async (): Promise<void> => {
       if (props.followMouse && props.mouseInfluence > 0.0) {
         const smoothing = 0.92;
 
-        smoothMouseRef.value.x =
-          smoothMouseRef.value.x * smoothing +
-          mouseRef.value.x * (1 - smoothing);
-        smoothMouseRef.value.y =
-          smoothMouseRef.value.y * smoothing +
-          mouseRef.value.y * (1 - smoothing);
+        smoothMouseRef.value.x = smoothMouseRef.value.x * smoothing + mouseRef.value.x * (1 - smoothing);
+        smoothMouseRef.value.y = smoothMouseRef.value.y * smoothing + mouseRef.value.y * (1 - smoothing);
 
-        uniforms.mousePos.value = [
-          smoothMouseRef.value.x,
-          smoothMouseRef.value.y,
-        ];
+        uniforms.mousePos.value = [smoothMouseRef.value.x, smoothMouseRef.value.y];
       }
 
       try {
         renderer.render({ scene: mesh });
         animationIdRef.value = requestAnimationFrame(loop);
       } catch (error) {
-        console.warn("WebGL rendering error:", error);
+        console.warn('WebGL rendering error:', error);
         return;
       }
     };
@@ -381,7 +337,7 @@ const initializeWebGL = async (): Promise<void> => {
       debouncedUpdatePlacement(updatePlacement);
     };
 
-    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener('resize', handleResize, { passive: true });
     updatePlacement();
     animationIdRef.value = requestAnimationFrame(loop);
 
@@ -391,7 +347,7 @@ const initializeWebGL = async (): Promise<void> => {
         animationIdRef.value = null;
       }
 
-      window.removeEventListener("resize", handleResize);
+      window.removeEventListener('resize', handleResize);
 
       if (resizeTimeoutRef.value) {
         clearTimeout(resizeTimeoutRef.value);
@@ -401,7 +357,7 @@ const initializeWebGL = async (): Promise<void> => {
       if (renderer) {
         try {
           const canvas = renderer.gl.canvas;
-          const loseContextExt = renderer.gl.getExtension("WEBGL_lose_context");
+          const loseContextExt = renderer.gl.getExtension('WEBGL_lose_context');
           if (loseContextExt) {
             loseContextExt.loseContext();
           }
@@ -410,7 +366,7 @@ const initializeWebGL = async (): Promise<void> => {
             canvas.parentNode.removeChild(canvas);
           }
         } catch (error) {
-          console.warn("Error during WebGL cleanup:", error);
+          console.warn('Error during WebGL cleanup:', error);
         }
       }
 
@@ -419,7 +375,7 @@ const initializeWebGL = async (): Promise<void> => {
       meshRef.value = null;
     };
   } catch (error) {
-    console.error("Failed to initialize WebGL:", error);
+    console.error('Failed to initialize WebGL:', error);
   }
 };
 
@@ -450,8 +406,8 @@ onMounted((): void => {
     },
     {
       threshold: 0.1,
-      rootMargin: "50px",
-    },
+      rootMargin: '50px'
+    }
   );
 
   observerRef.value.observe(containerRef.value);
@@ -484,7 +440,7 @@ watch(
     () => props.saturation,
     () => props.mouseInfluence,
     () => props.noiseAmount,
-    () => props.distortion,
+    () => props.distortion
   ],
   (): void => {
     if (!uniformsRef.value || !containerRef.value || !rendererRef.value) return;
@@ -505,31 +461,27 @@ watch(
 
     const { clientWidth: wCSS, clientHeight: hCSS } = containerRef.value;
     const dpr = renderer.dpr;
-    const { anchor, dir } = getAnchorAndDir(
-      props.raysOrigin,
-      wCSS * dpr,
-      hCSS * dpr,
-    );
+    const { anchor, dir } = getAnchorAndDir(props.raysOrigin, wCSS * dpr, hCSS * dpr);
     u.rayPos.value = anchor;
     u.rayDir.value = dir;
   },
-  { flush: "post" },
+  { flush: 'post' }
 );
 
 watch(
   () => props.followMouse,
   (newFollowMouse: boolean): void => {
     if (newFollowMouse) {
-      window.addEventListener("mousemove", handleMouseMove, { passive: true });
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
     } else {
-      window.removeEventListener("mousemove", handleMouseMove);
+      window.removeEventListener('mousemove', handleMouseMove);
       if (mouseThrottleId) {
         cancelAnimationFrame(mouseThrottleId);
         mouseThrottleId = null;
       }
     }
   },
-  { immediate: true },
+  { immediate: true }
 );
 
 onUnmounted((): void => {
@@ -548,6 +500,6 @@ onUnmounted((): void => {
     mouseThrottleId = null;
   }
 
-  window.removeEventListener("mousemove", handleMouseMove);
+  window.removeEventListener('mousemove', handleMouseMove);
 });
 </script>

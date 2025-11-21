@@ -1,28 +1,30 @@
 <template>
-  <section ref="section" class="container md:mt-40 py-20 bg-white text-black font-secondary">
-    <h1 ref="sectionTitle" class="text-4xl md:text-[62px] font-bold text-center mx-auto md:opacity-0 md:translate-y-10">
-      comment fonctionne KΛLIVΛ ?
-    </h1>
-    <div ref="cardsWrapper" class="grid md:grid-cols-4 md:mt-20 max-w-7xl mx-auto md:opacity-0">
-      <div
-          v-for="(card, i) in cards"
-          :key="i"
-          :ref="el => cardRefs[i] = el"
-          class="p-8 bg-[#DDDDDD] rounded-4xl md:opacity-0 scale-95 mt-20"
-          :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
-      >
-        <div class="flex gap-6 items-center">
-          <h1 :ref="el => countRefs[i] = el"
-              class="count text-[#B4B4B4] text-6xl font-bold font-tertiary md:opacity-0 md:translate-y-5">{{
-              card.count
-            }}</h1>
-          <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold md:opacity-0 md:translate-y-5">{{
-              card.title
-            }}</h1>
+  <section ref="section" class="md:mt-20 py-20 bg-[#DDDDDD] text-black font-secondary ">
+    <div class="container mx-auto">
+      <h1 ref="sectionTitle" class="mt-20 text-4xl md:text-[62px] font-bold text-center mx-auto md:opacity-0 md:translate-y-10">
+        comment fonctionne KΛLIVΛ ?
+      </h1>
+      <div ref="cardsWrapper" class="grid md:grid-cols-4 md:mt-20 max-w-7xl mx-auto md:opacity-0 pt-20">
+        <div
+            v-for="(card, i) in cards"
+            :key="i"
+            :ref="el => cardRefs[i] = el"
+            class="p-8 bg-white rounded-4xl md:opacity-0 scale-95 mt-20"
+            :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
+        >
+          <div class="flex gap-6 items-center">
+            <h1 :ref="el => countRefs[i] = el"
+                class="count text-[#B4B4B4] text-6xl font-bold font-tertiary md:opacity-0 md:translate-y-5">{{
+                card.count
+              }}</h1>
+            <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold md:opacity-0 md:translate-y-5">{{
+                card.title
+              }}</h1>
+          </div>
+          <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 md:opacity-0 md:translate-y-5">
+            {{ card.desc }}
+          </p>
         </div>
-        <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 md:opacity-0 md:translate-y-5">
-          {{ card.desc }}
-        </p>
       </div>
     </div>
   </section>

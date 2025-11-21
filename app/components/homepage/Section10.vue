@@ -1,7 +1,7 @@
 <template>
   <section ref="section" class="container md:mt-40 py-20 font-secondary">
-    <Badge ref="badge" class="rounded-full mx-auto flex">
-      <HandGive class="!w-4 !h-4"/>
+    <Badge ref="badge" class="rounded-full mx-auto flex text-2xl">
+      <!-- <HandGive class="!w-4 !h-4"/> -->
       vous êtes propriétaire ?
     </Badge>
 

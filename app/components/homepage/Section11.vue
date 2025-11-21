@@ -11,7 +11,7 @@
           :threshold="0.1"
           root-margin="0px"
           :step-duration="0.35"
-          class-name="justify-center"
+          class-name="justify-center font-bold md:text-7xl"
       />
     </h1>
     <div ref="circlesWrapper" class="h-[530px] relative overflow-hidden">
@@ -123,9 +123,9 @@
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted} from "vue";
+import { ref, onMounted } from "vue";
 import gsap from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SemiCircle from "~/components/icons/SemiCircle.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
 import EmailTickIcon from "~/components/icons/EmailTickIcon.vue";
@@ -206,51 +206,51 @@ const animateSection2 = () => {
 
 
   tl
-      .to(heroCard.value, {
-        opacity: 1,
-        scale: 1,
-        duration: 1,
-        ease: "power2.out"
-      }, "-=0.2")
+    .to(heroCard.value, {
+      opacity: 1,
+      scale: 1,
+      duration: 1,
+      ease: "power2.out"
+    }, "-=0.2")
 
-      // Hero title slides up
-      .to(heroTitle.value, {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out",
-        onStart: () => {
-          showTitle2.value = true
-        },
-        onReverseComplete: () => {
-          showTitle2.value = false
-        },
-      }, "-=0.4")
+    // Hero title slides up
+    .to(heroTitle.value, {
+      y: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power2.out",
+      onStart: () => {
+        showTitle2.value = true
+      },
+      onReverseComplete: () => {
+        showTitle2.value = false
+      },
+    }, "-=0.4")
 
-      .to(heroContent.value, {
-        opacity: 1,
-        duration: 0.2
-      })
+    .to(heroContent.value, {
+      opacity: 1,
+      duration: 0.2
+    })
 
-      .to(leftText.value, {
-        x: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.1")
-      .to(rightText.value, {
-        x: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.6")
+    .to(leftText.value, {
+      x: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power2.out"
+    }, "-=0.1")
+    .to(rightText.value, {
+      x: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power2.out"
+    }, "-=0.6")
 
-      .to(ctaButton.value, {
-        y: 0,
-        opacity: 1,
-        duration: 0.8,
-        ease: "power2.out"
-      }, "-=0.3");
+    .to(ctaButton.value, {
+      y: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power2.out"
+    }, "-=0.3");
 
 }
 </script>

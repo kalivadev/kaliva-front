@@ -1,30 +1,59 @@
 <template>
   <section data-overlap-previous="" class="md:mt-[40svh]"></section>
-  <section data-overlap-previous=""
-           class="section is-branding font-secondary md:mt-[-40svh] z-0 md:bg-black flex flex-col items-center justify-center relative overflow-clip">
+
+  <section
+    data-overlap-previous=""
+    class="section is-branding font-secondary md:mt-[-40svh] z-0 flex flex-col items-center justify-center relative overflow-clip"
+  >
+    <!-- LightRays en Background -->
+    <div class="absolute inset-0 -z-10 pointer-events-none bg-black">
+      <LightRays
+        rays-origin="top-center"
+        rays-color="#00ffff"
+        :rays-speed="1.6"
+        :light-spread="2"
+        :ray-length="2"
+        :follow-mouse="true"
+        :mouse-influence="0"
+        :noise-amount="0"
+        :distortion="0"
+        class-name="custom-rays w-full h-full"
+      />
+    </div>
+
     <div class="branding-block flex flex-col relative h-[160px] md:h-[200svh]">
-      <div class="branding-bg-wrap flex flex-col justify-center items-center w-screen  md:h-[550px] md:sticky top-0">
+      <div class="branding-bg-wrap flex flex-col justify-center items-center w-screen md:h-[550px] md:sticky top-0">
+
         <div
-            class="branding-head mx-auto flex flex-col items-center absolute top-0 bg-white w-full py-10 md:py-0 md:h-screen z-10"
-            style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
-          <div class="flex flex-col items-center gap-6">
-            <div class="branding-head-wrap text-3xl md:text-9xl font-bold mt-6 md:mt-40 text-center ">
+          class="branding-head mx-auto flex flex-col items-center absolute top-0 bg-white w-full py-10 md:py-0 md:h-screen z-10 border border-gray-200 rounded-3xl"
+          style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"
+        >
+          <div class="flex flex-col items-center gap-6 mt-20 mb-20">
+            <div class="branding-head-wrap text-3xl md:text-9xl font-bold md:mt-40 text-center">
               <div class="heading-wrap">les meilleures opportunités</div>
               <div class="heading-wrap">sont invisibles.</div>
             </div>
-            <p class="text-center md:text-[32px]">KΛLIVΛ est le cercle privé qui vous donne accès au
-              <br> marché immobilier caché.</p>
+
+            <p class="text-center md:text-[32px]">
+              KΛLIVΛ est le cercle privé qui vous donne accès au <br />
+              marché immobilier caché.
+            </p>
+
             <NuxtLink to="/signup">
-              <GsapButton variant="outlined"
-                          class="!rounded-full md:h-16 px-10 md:!text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
-                          type="submit">
+              <GsapButton
+                variant="outlined"
+                class="!rounded-full md:h-16 px-10 md:!text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
+                type="submit"
+              >
                 rejoindre KΛLIVΛ
               </GsapButton>
             </NuxtLink>
           </div>
         </div>
+
       </div>
     </div>
+
     <div class="content text-black opacity-1">
       <div class="text-4xl text-center">
         KΛLIVΛ est le cercle privé qui vous donne accès au
@@ -33,6 +62,7 @@
         marché immobilier caché.
       </div>
     </div>
+
     <div class="g_section-overlay" style="opacity: 0.3687;"></div>
   </section>
 </template>
@@ -40,6 +70,7 @@
 <script setup lang="ts">
 import {onMounted, ref} from "vue";
 import {gsap} from "gsap";
+import LightRays from "../LightRays/LightRays.vue";
 import {ScrollTrigger} from "gsap/ScrollTrigger";
 import GsapButton from "~/components/common/GsapButton.vue";
 
