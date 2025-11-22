@@ -1,5 +1,5 @@
 <template>
-  <div class="mt-20 md:mt-60 w-full bg-[#F5F5F5]">
+  <div class="mt-20 md:mt-20 w-full bg-[#F5F5F5]">
   <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
 
     <h1 ref="headline"
