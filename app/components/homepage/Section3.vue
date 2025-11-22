@@ -21,13 +21,13 @@
                <h1 class="font-tertiary text-4xl md:text-[80px] leading-none" :class="index % 2 !== 0 ? 'text-white/50' : 'text-black/20'">
                  0{{ index + 1 }}
                </h1>
-               <h1 class="mt-4 md:mt-10 leading-tight text-2xl md:text-4xl max-w-md" :class="index % 2 !== 0 ? 'text-white' : 'text-black'">
+               <h1 class="mt-4 md:mt-10 leading-tight text-2xl md:text-4xl max-w-[400px]" :class="index % 2 !== 0 ? 'text-white' : 'text-black'">
                  <span class="font-bold">mieux</span> {{ card }}
                </h1>
             </div>
 
             <!-- Icon Side -->
-            <div class="hidden md:flex w-[180px] h-[180px] items-center justify-center flex-shrink-0">
+            <div class="hidden md:flex w-[300px] h-[300px] items-center justify-center flex-shrink-0">
                 <!-- Icon Noir (for White bg / index even) -->
                 <svg v-if="index % 2 === 0" viewBox="0 0 325 325" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
                     <g :clip-path="`url(#clip_${index})`">
