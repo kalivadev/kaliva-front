@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Lenis from 'lenis';
 import { defineComponent, h, nextTick, onBeforeUnmount, onMounted, ref, useTemplateRef, watch } from 'vue';
 
 interface CardTransform {
@@ -20,7 +19,9 @@ interface ScrollStackProps {
   scaleDuration?: number;
   rotationAmount?: number;
   blurAmount?: number;
+
   onStackComplete?: () => void;
+  controlled?: boolean;
 }
 
 const props = withDefaults(defineProps<ScrollStackProps>(), {
@@ -39,10 +40,10 @@ const props = withDefaults(defineProps<ScrollStackProps>(), {
 const scrollerRef = useTemplateRef('scrollerRef');
 const stackCompletedRef = ref(false);
 const animationFrameRef = ref<number | null>(null);
-const lenisRef = ref<Lenis | null>(null);
 const cardsRef = ref<HTMLElement[]>([]);
 const lastTransformsRef = ref(new Map<number, CardTransform>());
 const isUpdatingRef = ref(false);
+const externalScrollTop = ref(0);
 
 const calculateProgress = (scrollTop: number, start: number, end: number) => {
   if (scrollTop < start) return 0;
@@ -63,11 +64,14 @@ const updateCardTransforms = () => {
 
   isUpdatingRef.value = true;
 
-  const scrollTop = scroller.scrollTop;
-  const containerHeight = scroller.clientHeight;
+  const scrollTop = props.controlled ? externalScrollTop.value : window.scrollY;
+  const containerHeight = window.innerHeight;
   const stackPositionPx = parsePercentage(props.stackPosition, containerHeight);
   const scaleEndPositionPx = parsePercentage(props.scaleEndPosition, containerHeight);
   const endElement = scroller.querySelector('.scroll-stack-end') as HTMLElement;
+  // For controlled/global scroll, we might not rely on endElement.offsetTop in the same way, 
+  // but let's keep it if it's used for pinning logic relative to the flow.
+  // However, if controlled, we drive it manually.
   const endElementTop = endElement ? endElement.offsetTop : 0;
 
   cardsRef.value.forEach((card, i) => {
@@ -104,10 +108,20 @@ const updateCardTransforms = () => {
     let translateY = 0;
     const isPinned = scrollTop >= pinStart && scrollTop <= pinEnd;
 
-    if (isPinned) {
-      translateY = scrollTop - cardTop + stackPositionPx + props.itemStackDistance * i;
-    } else if (scrollTop > pinEnd) {
-      translateY = pinEnd - cardTop + stackPositionPx + props.itemStackDistance * i;
+    if (props.controlled) {
+      if (scrollTop < pinStart) {
+        translateY = -scrollTop;
+      } else if (scrollTop <= pinEnd) {
+        translateY = pinStart * -1; // Fixed at stack position (which is cardTop - pinStart)
+      } else {
+        translateY = (pinStart * -1) - (scrollTop - pinEnd);
+      }
+    } else {
+      if (isPinned) {
+        translateY = scrollTop - cardTop + stackPositionPx + props.itemStackDistance * i;
+      } else if (scrollTop > pinEnd) {
+        translateY = pinEnd - cardTop + stackPositionPx + props.itemStackDistance * i;
+      }
     }
 
     const newTransform = {
@@ -149,40 +163,20 @@ const updateCardTransforms = () => {
   isUpdatingRef.value = false;
 };
 
-const handleScroll = () => {
+
+
+const handleScroll = (scrollVal?: number) => {
+  if (typeof scrollVal === 'number') {
+    externalScrollTop.value = scrollVal;
+  }
   updateCardTransforms();
 };
 
-const setupLenis = () => {
-  const scroller = scrollerRef.value;
-  if (!scroller) return;
+defineExpose({
+  handleScroll
+});
 
-  const lenis = new Lenis({
-    wrapper: scroller,
-    content: scroller.querySelector('.scroll-stack-inner') as HTMLElement,
-    duration: 1.2,
-    easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-    smoothWheel: true,
-    touchMultiplier: 2,
-    infinite: false,
-    gestureOrientation: 'vertical',
-    wheelMultiplier: 1,
-    lerp: 0.1,
-    syncTouch: true,
-    syncTouchLerp: 0.075
-  });
 
-  lenis.on('scroll', handleScroll);
-
-  const raf = (time: number) => {
-    lenis.raf(time);
-    animationFrameRef.value = requestAnimationFrame(raf);
-  };
-  animationFrameRef.value = requestAnimationFrame(raf);
-
-  lenisRef.value = lenis;
-  return lenis;
-};
 
 let cleanup: (() => void) | null = null;
 const setup = () => {
@@ -206,7 +200,9 @@ const setup = () => {
     card.style.webkitPerspective = '1000px';
   });
 
-  setupLenis();
+  if (!props.controlled) {
+    window.addEventListener('scroll', () => handleScroll());
+  }
 
   updateCardTransforms();
 
@@ -214,8 +210,8 @@ const setup = () => {
     if (animationFrameRef.value) {
       cancelAnimationFrame(animationFrameRef.value);
     }
-    if (lenisRef.value) {
-      lenisRef.value.destroy();
+    if (!props.controlled) {
+      window.removeEventListener('scroll', handleScroll as any);
     }
     stackCompletedRef.value = false;
     cardsRef.value = [];
@@ -258,7 +254,7 @@ export const ScrollStackItem = defineComponent({
         'div',
         {
           class:
-            `scroll-stack-card relative w-full h-80 my-8 p-12 rounded-[40px] shadow-[0_0_30px_rgba(0,0,0,0.1)] box-border origin-top will-change-transform ${props.itemClassName}`.trim(),
+            `scroll-stack-card relative w-full h-80 my-8 rounded-[40px] box-border origin-top will-change-transform ${props.itemClassName}`.trim(),
           style: {
             backfaceVisibility: 'hidden',
             transformStyle: 'preserve-3d'
@@ -287,7 +283,8 @@ export const ScrollStackItem = defineComponent({
       willChange: 'scroll-position',
     }"
   >
-    <div class="px-20 pt-[20vh] pb-[50rem] min-h-screen scroll-stack-inner">
+    <div class="px-4 md:px-20 pt-[10vh] pb-20 md:pb-[50rem] min-h-screen scroll-stack-inner">
+    <!-- <div class="pb-[50rem] min-h-screen scroll-stack-inner"> -->
       <slot />
       <!-- Spacer so the last pin can release cleanly -->
       <div class="w-full h-px scroll-stack-end" />

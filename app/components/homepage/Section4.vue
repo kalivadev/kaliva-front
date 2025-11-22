@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="container py-40 font-secondary md:h-screen">
+  <section ref="section" class="container py-20 font-secondary md:h-screen">
     <!-- <Badge ref="badge" class="rounded-full mx-auto flex">
       <InfoIcon class="w-[18px] h-[18px]"/>
       propos de KΛLIVΛ

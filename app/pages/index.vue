@@ -6,7 +6,7 @@
     </div>
     <!--page loader ends-->
     <!--HeroSection -->
-    <section class="md:flex min-h-screen relative hero-section">
+    <section class="flex flex-col md:flex-row h-[100svh] md:h-auto md:min-h-screen relative hero-section">
       <aside class="px-4 py-5 w-full md:w-[190px] flex flex-col justify-between">
 
         <Logo class="cursor-target cursor-pointer" ref="headerLogo" />
@@ -79,7 +79,7 @@
             -
             {{ new Date().getFullYear() }} <br>
           </span>
-
+          
           <span class="gap-6">tous droits réservés</span> -->
 
           <span class="block mt-2">
@@ -95,13 +95,13 @@
 
       </aside>
       <!-- HeroContent -->
-      <FadeContent v-if="!isPageLoading" class-name="w-full md:min-h-screen">
+      <FadeContent v-if="!isPageLoading" class-name="w-full flex-1 md:min-h-screen">
         <div
           class="h-full bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between select-none"
           ref="heroSection">
           <Carousel class="w-full absolute top-0 left-0 h-full" :opts="{ align: 'start', loop: true, }"
             :plugins="[Autoplay({ delay: 3000, })]" @init-api="setApi">
-            <CarouselContent class="min-h-screen h-full w-full ml-0">
+            <CarouselContent class="h-full w-full ml-0 md:min-h-screen">
               <CarouselItem class="bg-[url('/hero/heroBackground.png')] blur-3xl  bg-cover w-full pl-0"></CarouselItem>
               <CarouselItem class="bg-[url('/property-2.png')] blur-3xl  bg-cover  w-full pl-0"></CarouselItem>
               <CarouselItem class="bg-[url('/hero/heroBackground.png')] blur-3xl bg-cover  w-full pl-0"></CarouselItem>

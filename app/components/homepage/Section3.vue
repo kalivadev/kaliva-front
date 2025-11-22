@@ -1,38 +1,73 @@
 <template>
+  <div class="mt-20 md:mt-60 w-full bg-[#F5F5F5]">
   <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
-    <Badge ref="badge" class="rounded-full mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
-      <!-- <SheildIcon /> -->
-      à propos de KΛLIVΛ
-    </Badge>
 
     <h1 ref="headline"
-      class="text-3xl md:text-[80px] font-semibold text-center mx-auto md:leading-[80px] mt-12 md:opacity-0 md:translate-y-10 min-h-[160px]">
+      class="text-3xl md:text-[80px] font-semibold text-center mx-auto md:leading-[80px] mt-20 md:mt-60 md:opacity-0 md:translate-y-10 min-h-[160px]">
       <BlurText v-if="width > 768 ? showHeadline : true" text="chez KΛLIVΛ, nous pensons que l’immobilier mérite mieux."
         :delay="200" class-name="justify-center" animate-by="words" direction="top" :threshold="0.1" root-margin="0px"
         :step-duration="0.35" />
     </h1>
 
-    
-
-    <div class="w-full flex-1 relative min-h-[600px] md:min-h-0">
-      <ScrollStack :item-distance="80" :item-scale="0.05" :item-stack-distance="20">
+    <div class="w-full flex-1 relative min-h-[800px] mt-10 md:-mt-20">
+      <ScrollStack ref="scrollStackRef" :controlled="true" :item-distance="80" :item-scale="0.05" :item-stack-distance="10">
         <ScrollStackItem v-for="(card, index) in cards" :key="index"
-          item-class-name="bg-[#111] border border-white/10 flex flex-col justify-center items-start !h-[400px]">
-          <h1 class="font-tertiary text-[80px] text-[#CECECE] leading-[70px]">
-            0{{ index + 1 }}
-          </h1>
+          :item-class-name="`flex flex-col justify-center items-center !h-[400px] shadow-lg transition-colors duration-500 ${index % 2 !== 0 ? 'bg-[#111] border border-white/10' : 'bg-white border border-black/10'}`">
+          
+          <div class="flex w-full h-full p-6 md:p-12 items-center justify-between" :class="index % 2 !== 0 ? 'flex-row-reverse' : 'flex-row'">
+            
+            <!-- Text Side -->
+            <div class="flex flex-col justify-between h-full w-full md:w-2/3" :class="index % 2 !== 0 ? 'items-end text-right' : 'items-start text-left'">
+               <h1 class="font-tertiary text-4xl md:text-[80px] leading-none" :class="index % 2 !== 0 ? 'text-white/50' : 'text-black/20'">
+                 0{{ index + 1 }}
+               </h1>
+               <h1 class="mt-4 md:mt-10 leading-tight text-2xl md:text-4xl max-w-md" :class="index % 2 !== 0 ? 'text-white' : 'text-black'">
+                 <span class="font-bold">mieux</span> {{ card }}
+               </h1>
+            </div>
 
-          <h1 class="mt-10 leading-[50px] w-fit max-w-[500px] break-normal text-3xl md:text-4xl text-white">
-            mieux {{ card }}
-          </h1>
+            <!-- Icon Side -->
+            <div class="hidden md:flex w-[180px] h-[180px] items-center justify-center flex-shrink-0">
+                <!-- Icon Noir (for White bg / index even) -->
+                <svg v-if="index % 2 === 0" viewBox="0 0 325 325" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <g :clip-path="`url(#clip_${index})`">
+                    <path d="M276.624 0H48.0486C21.5121 0 0 21.5121 0 48.0486V276.624C0 303.16 21.5121 324.672 48.0486 324.672H276.624C303.16 324.672 324.672 303.16 324.672 276.624V48.0486C324.672 21.5121 303.16 0 276.624 0Z" :fill="`url(#paint_${index})`"/>
+                    <path d="M145.287 231.052L82.6388 158.704L144.032 92.3652H115.932L60.1162 153.098V92.3652H38.207V232.305H60.1162V165.759L116.978 231.052H145.287Z" fill="white"/>
+                    <path d="M286.462 231.629L231.938 93.3496H211.002L155.691 231.629H180.182L222.295 123.99L261.969 231.629H286.462Z" fill="white"/>
+                    </g>
+                    <defs>
+                    <linearGradient :id="`paint_${index}`" x1="162.336" y1="324.672" x2="162.336" y2="0" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#333333"/>
+                    <stop offset="1"/>
+                    </linearGradient>
+                    <clipPath :id="`clip_${index}`">
+                    <rect width="324.672" height="324.672" fill="white"/>
+                    </clipPath>
+                    </defs>
+                </svg>
+
+                <!-- Icon Blanc (for Black bg / index odd) -->
+                <svg v-else viewBox="0 0 325 325" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                    <path d="M48.0479 2H276.622C302.054 2.00015 322.67 22.6164 322.67 48.0479V276.622C322.67 302.054 302.054 322.67 276.622 322.67H48.0479C22.6164 322.67 2.00015 302.054 2 276.622V48.0479C2.00021 22.6164 22.6164 2.00021 48.0479 2Z" stroke="white" stroke-width="4"/>
+                    <path d="M144.845 233.514L79.8368 158.44L143.543 89.5996H114.383L56.4627 152.623V89.5996H33.7305V234.816H56.4627V165.762L115.47 233.514H144.845Z" fill="white"/>
+                    <path d="M291.337 234.112L234.757 90.6211H213.032L155.637 234.112H181.053L224.752 122.417L265.922 234.112H291.337Z" fill="white"/>
+                </svg>
+            </div>
+          </div>
         </ScrollStackItem>
       </ScrollStack>
     </div>
 
   </section>
-  <section ref="bgSection" class="md:min-h-screen md:container flex items-center justify-center">
+
+  <Badge ref="badge" class="rounded-full mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
+    à propos de KΛLIVΛ
+  </Badge>
+
+  <section ref="bgSection" class="md:container flex items-center justify-center pb-20">
     <div
-      class="mt-10 md:mt-[140px] m-2 md:mx-0 rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-full py-20 md:py-0 md:h-[618px] flex items-center justify-center md:scale-95">
+      class="mt-10 md:mt-[80px] m-2 md:mx-0 rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-full py-20 md:py-0 md:h-[618px] flex items-center justify-center md:scale-95">
+      
       <h1 ref="aboutTextRef"
         class="text-muted-foreground text-2xl px-2 md:text-5xl max-w-6xl text-center md:leading-[60px]">
         <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
@@ -41,6 +76,7 @@
       </h1>
     </div>
   </section>
+  </div>
 </template>
 
 <script setup>
@@ -61,6 +97,7 @@ const badge = ref(null);
 const headline = ref(null);
 const bgSection = ref(null);
 const aboutTextRef = ref(null);
+const scrollStackRef = ref(null);
 const showHeadline = ref(false)
 const { width, height } = useWindowSize()
 
@@ -83,9 +120,14 @@ onMounted(() => {
         pinnedContainer: section.value,
         trigger: section.value,
         start: "top top",
-        end: "+=3000",
+        end: "+=1000",
         scrub: true,
         pin: true,
+        onUpdate: (self) => {
+          if (scrollStackRef.value) {
+            scrollStackRef.value.handleScroll(self.progress * 1000);
+          }
+        },
       },
     });
 
@@ -144,7 +186,7 @@ onMounted(() => {
           .timeline({
             scrollTrigger: {
               trigger: bgSection.value,
-              start: "top 50%",
+              start: "top 10%",
               end: "bottom 80%",
               scrub: 1,
 
