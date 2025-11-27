@@ -2,9 +2,9 @@
   <Accordion :default-value="1" class="w-full space-y-2" collapsible type="single">
     <AccordionItem v-for="(question, index) in questions" :key="index" :value="question.title">
       <AccordionTrigger class="border-0">
-        <h6 class="text-base md:text-xl">{{ question.title }}</h6>
+        <h6 class="text-base md:text-3xl">{{ question.title }}</h6>
       </AccordionTrigger>
-      <AccordionContent>
+      <AccordionContent class="text-[20px]">
         {{ question.content }}
       </AccordionContent>
     </AccordionItem>
@@ -39,12 +39,12 @@ export default {
         {
           title: 'zéro commission : combien ça coûte ?',
           content:
-            'aucun pourcentage sur le prix de vente. Un forfait fixe et transparent couvre la préparation du dossier, la vérification et la diffusion auprès de notre réseau d’investisseurs qualifiés.'
+            'aucun pourcentage sur le prix de vente. un forfait fixe et transparent couvre la préparation du dossier, la vérification et la diffusion auprès de notre réseau d’investisseurs qualifiés.'
         },
         {
           title: 'qui voit mon bien ?',
           content:
-            'diffusion off-market uniquement à nos membres vérifiés. Aucune publication sur les portails publics. Les offres vous sont transmises directement.'
+            'diffusion off-market uniquement à nos membres vérifiés. aucune publication sur les portails publics. les offres vous sont transmises directement.'
         },
         {
           title: 'comment être sûr du sérieux des acheteurs ?',
@@ -54,7 +54,7 @@ export default {
         {
           title: 'prix de réserve : suis-je obligé de vendre ?',
           content:
-            'non. Le prix de réserve est votre filet de sécurité. S’il n’est pas atteint, vous gardez la main : accepter, négocier ou retirer.'
+            'non. le prix de réserve est votre filet de sécurité. s’il n’est pas atteint, vous gardez la main : accepter, négocier ou retirer.'
         },
         {
           title: 'délais',

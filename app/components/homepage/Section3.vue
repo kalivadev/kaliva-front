@@ -3,10 +3,8 @@
   <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
 
     <h1 ref="headline"
-      class="text-3xl md:text-[80px] font-semibold text-center mx-auto md:leading-[80px] mt-20 md:mt-60 md:opacity-0 md:translate-y-10 min-h-[160px]">
-      <BlurText v-if="width > 768 ? showHeadline : true" text="chez KΛLIVΛ, nous pensons que l’immobilier mérite mieux."
-        :delay="200" class-name="justify-center" animate-by="words" direction="top" :threshold="0.1" root-margin="0px"
-        :step-duration="0.35" />
+      class="text-3xl md:text-[70px] font-bold text-center mx-auto md:leading-[80px] mt-20 md:mt-60 md:opacity-0 md:translate-y-10 min-h-[160px]">
+      <p v-if="width > 768 ? showHeadline : true" ref="blurTextRef" class="flex flex-wrap justify-center"></p>
     </h1>
 
     <div class="w-full flex-1 relative min-h-[800px] mt-10 md:-mt-20">
@@ -60,22 +58,24 @@
 
   </section>
 
-  <Badge ref="badge" class="rounded-full mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
-    à propos de KΛLIVΛ
-  </Badge>
+  <div ref="aboutWrapper" class="flex flex-col items-center justify-center w-full min-h-screen">
+    <Badge ref="badge" class="rounded-full md:h-16 px-10 md:!text-3xl mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
+      à propos de <span class="font-dancuq">KALIVA</span>
+    </Badge>
 
-  <section ref="bgSection" class="md:container flex items-center justify-center pb-20">
-    <div
-      class="mt-10 md:mt-[80px] m-2 md:mx-0 rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-full py-20 md:py-0 md:h-[618px] flex items-center justify-center md:scale-95">
-      
-      <h1 ref="aboutTextRef"
-        class="text-muted-foreground text-2xl px-2 md:text-5xl max-w-6xl text-center md:leading-[60px]">
-        <span class="font-bold">KΛLIVΛ</span> est né d’une idée simple : connecter
-        directement les propriétaires et les investisseurs sérieux, sans
-        intermédiaire, sans pourcentage, et sans perte de valeur.
-      </h1>
-    </div>
-  </section>
+    <section ref="bgSection" class="md:container flex items-center justify-center">
+      <div
+        class="mt-10 md:mt-[50px] m-2 md:mx-0 rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-full py-20 md:py-0 md:h-[618px] flex items-center justify-center md:scale-95">
+        
+        <h1 ref="aboutTextRef"
+          class="text-muted-foreground text-2xl px-2 md:text-5xl max-w-6xl text-center md:leading-[60px]">
+          <span class="font-bold font-dancuq">KALIVA</span> est né d'une idée simple : connecter
+          directement les propriétaires et les investisseurs sérieux, sans
+          intermédiaire, sans pourcentage, et sans perte de valeur.
+        </h1>
+      </div>
+    </section>
+  </div>
   </div>
 </template>
 
@@ -83,6 +83,7 @@
 import { ref, onMounted } from "vue";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Motion } from "motion-v";
 import SheildIcon from "~/components/icons/SheildIcon.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
 import ScrollStack, { ScrollStackItem } from "~/components/ScrollStack/ScrollStack.vue";
@@ -96,16 +97,73 @@ const section = ref(null);
 const badge = ref(null);
 const headline = ref(null);
 const bgSection = ref(null);
+const aboutWrapper = ref(null);
 const aboutTextRef = ref(null);
 const scrollStackRef = ref(null);
+const blurTextRef = ref(null);
 const showHeadline = ref(false)
 const { width, height } = useWindowSize()
 
 const cards = ref([
-  "qu’un système opaque, long et coûteux.",
-  "qu’une commission calculée sur votre succès.",
-  "qu’une simple vitrine digitale sans sélection.",
+  "qu'un système opaque, long et coûteux.",
+  "qu'une commission calculée sur votre succès.",
+  "qu'une simple vitrine digitale sans sélection.",
 ]);
+
+// Create blur text animation manually with support for styled words
+const createBlurText = () => {
+  if (!blurTextRef.value || !showHeadline.value) return;
+  
+  const text = "chez KALIVA, nous pensons que l'immobilier mérite mieux.";
+  const words = text.split(" ");
+  
+  // Clear existing content
+  blurTextRef.value.innerHTML = "";
+  
+  // Create word elements with animation
+  words.forEach((word, index) => {
+    const span = document.createElement("span");
+    span.style.display = "inline-block";
+    span.style.willChange = "transform, filter, opacity";
+    span.style.filter = "blur(10px)";
+    span.style.opacity = "0";
+    span.style.transform = "translateY(-50px)";
+    
+    // Add font-dancuq class to KALIVA
+    if (word.includes("KALIVA")) {
+      span.classList.add("font-dancuq");
+    }
+    
+    span.textContent = word;
+    blurTextRef.value.appendChild(span);
+    
+    // Add space after word (except last)
+    if (index < words.length - 1) {
+      const space = document.createTextNode("\u00A0");
+      blurTextRef.value.appendChild(space);
+    }
+    
+    // Animate each word
+    setTimeout(() => {
+      gsap.to(span, {
+        filter: "blur(5px)",
+        opacity: 0.5,
+        y: 5,
+        duration: 0.175,
+        ease: "power2.out",
+        onComplete: () => {
+          gsap.to(span, {
+            filter: "blur(0px)",
+            opacity: 1,
+            y: 0,
+            duration: 0.175,
+            ease: "power2.out",
+          });
+        }
+      });
+    }, index * 200);
+  });
+};
 
 onMounted(() => {
   // Main section animation
@@ -149,8 +207,16 @@ onMounted(() => {
     .to(
       headline.value,
       {
-        y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => (showHeadline.value = true),
-        onReverseComplete: () => (showHeadline.value = false),
+        y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => {
+          showHeadline.value = true;
+          setTimeout(createBlurText, 50);
+        },
+        onReverseComplete: () => {
+          showHeadline.value = false;
+          if (blurTextRef.value) {
+            blurTextRef.value.innerHTML = "";
+          }
+        },
       },
       "-=0.4"
     );
@@ -163,19 +229,25 @@ onMounted(() => {
       const hasProcessed = aboutText.querySelector(".letter");
 
       if (!hasProcessed) {
-        // Replace content with wrapped spans
+        // Replace content with wrapped spans, keeping font-dancuq on KALIVA
+        const tempDiv = document.createElement('div');
+        tempDiv.innerHTML = aboutText.innerHTML;
+        const kalivaSpan = tempDiv.querySelector('.font-dancuq');
+        
         aboutText.innerHTML =
           text
             .split(" ")
             .map(
-              (word) =>
-                `<span class="word" style="will-change: opacity; display: inline-block;">${word
+              (word, idx) => {
+                const wordClass = word === "KALIVA" ? 'word font-dancuq' : 'word';
+                return `<span class="${wordClass}" style="will-change: opacity; display: inline-block;">${word
                   .split("")
                   .map(
                     (letter) =>
                       `<span class="letter text-white" style="will-change: opacity; display: inline-block;">${letter}</span>`
                   )
                   .join("")}</span>`
+              }
             )
             .join(" ") + " ";
 
@@ -185,22 +257,28 @@ onMounted(() => {
         gsap
           .timeline({
             scrollTrigger: {
-              trigger: bgSection.value,
-              start: "top 10%",
-              end: "bottom 80%",
-              scrub: 1,
-
+              trigger: aboutWrapper.value,
+              start: "top top",
+              end: "+=1500",
+              scrub: true,
+              pin: true,
             },
           })
           .to(letters, {
             opacity: 1,
             duration: 1,
-            stagger: 0.02,
+            stagger: 0.1,
             ease: "power2.out",
           });
       }
     }
 
   })
+  
+  // Mobile: Create blur text immediately
+  if (width.value <= 768) {
+    showHeadline.value = true;
+    setTimeout(createBlurText, 50);
+  }
 });
 </script>

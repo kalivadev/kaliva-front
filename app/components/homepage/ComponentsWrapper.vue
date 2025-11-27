@@ -3,9 +3,11 @@
   <!-- <Section2/> -->
   <Section3/>
   <Section4/>
+  <Section4Mission/>
   <CounterAnimation/>
   <!-- <Section5/> -->
   <Section6/>
+  <Section6Features/>
   <Section7/>
   <Section8/>
   <Section9/>

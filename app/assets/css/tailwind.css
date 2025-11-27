@@ -1,6 +1,14 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+@font-face {
+  font-family: 'Dancuq';
+  src: url('/fonts/Dancuq.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @utility container {
@@ -119,6 +127,7 @@
 @theme {
     --font-secondary: "Quicksand", sans-serif;
     --font-tertiary: "DM Sans";
+    --font-dancuq: "Dancuq", sans-serif;
 
     @keyframes rotate-y {
         from {

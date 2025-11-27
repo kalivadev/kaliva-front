@@ -13,7 +13,7 @@
     <div class="container h-full flex flex-col lg:mt-40 mt-10">
       <ScrollVelocity
         :texts="['KΛLIVΛ']"
-        :velocity="50"
+        :velocity="0"
         :damping="50"
         :stiffness="400"
         :velocity-mapping="{ input: [0, 1000], output: [0, 5] }"
@@ -97,7 +97,7 @@
       <ScrollVelocity2
         class-name="mt-10"
         :texts="['rejoignez nous']"
-        :velocity="50"
+        :velocity="20"
         :damping="50"
         :stiffness="400"
         :velocity-mapping="{ input: [0, 1000], output: [0, 5] }"

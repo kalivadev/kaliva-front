@@ -29,13 +29,13 @@
           style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"
         >
           <div class="flex flex-col items-center gap-6 mt-20 mb-20">
-            <div class="branding-head-wrap text-3xl md:text-9xl font-bold md:mt-40 text-center">
+            <div class="branding-head-wrap text-3xl md:text-9xl font-bold text-center md:mt-40 ">
               <div class="heading-wrap">les meilleures opportunités</div>
               <div class="heading-wrap">sont invisibles.</div>
             </div>
 
             <p class="text-center md:text-[32px]">
-              KΛLIVΛ est le cercle privé qui vous donne accès au <br />
+              <span class="font-dancuq">KALIVA</span> est le cercle privé qui vous donne accès au <br />
               marché immobilier caché.
             </p>
 
@@ -45,7 +45,7 @@
                 class="!rounded-full md:h-16 px-10 md:!text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
                 type="submit"
               >
-                rejoindre KΛLIVΛ
+                rejoindre <span class="font-dancuq">KALIVA</span>
               </GsapButton>
             </NuxtLink>
           </div>
@@ -56,7 +56,7 @@
 
     <div class="content text-black opacity-1">
       <div class="text-4xl text-center">
-        KΛLIVΛ est le cercle privé qui vous donne accès au
+        <span class="font-dancuq">KALIVA</span> est le cercle privé qui vous donne accès au
       </div>
       <div class="text-4xl text-center">
         marché immobilier caché.

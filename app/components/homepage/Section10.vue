@@ -1,6 +1,6 @@
 <template>
   <section ref="section" class="container md:mt-40 py-20 font-secondary">
-    <Badge ref="badge" class="rounded-full mx-auto flex text-2xl">
+    <Badge ref="badge" class="rounded-full mx-auto flex md:h-16 px-10 md:!text-3xl text-2xl">
       <!-- <HandGive class="!w-4 !h-4"/> -->
       vous êtes propriétaire ?
     </Badge>
@@ -21,7 +21,7 @@
     </h1>
 
     <p ref="subheadline" class="mt-8 text-2xl md:text-4xl text-center md:opacity-0 md:translate-y-10">
-      chez KΛLIVΛ, nous vous redonnons le contrôle.
+      chez <span class="font-dancuq">KALIVA</span>, nous vous redonnons le contrôle.
     </p>
 
     <section ref="featuresGrid"
@@ -56,7 +56,7 @@
         <div class="border text-center rounded-[24px] px-6 py-4 md:opacity-0 md:translate-y-10 right-card">
           <TickIcon stroke-width="3px" size="30px" class="mx-auto"/>
           <h1 class="text-2xl font-bold">prix de réserve</h1>
-          <p class="mt-5">un prix de réserve est fixé entre vous et KΛLIVΛ. Si atteint, la vente se réalise. Sinon, vous
+          <p class="mt-5">un prix de réserve est fixé entre vous et <span class="font-dancuq">KALIVA</span>. Si atteint, la vente se réalise. Sinon, vous
             décidez d'accepter ou non.</p>
         </div>
       </div>

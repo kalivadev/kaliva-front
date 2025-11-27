@@ -21,9 +21,9 @@
           <h1 class="text-6xl">01</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
-            <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">contactez-nous</h1>
-            <p class="max-w-xs  mx-auto">nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
+            <CkeckedIcon class="mx-auto"/>
+            <h1 class="text-4xl font-bold">contactez-nous</h1>
+            <p class="max-w-xs text-[20px]  mx-auto">nous organisons une visite en vue d’évoquer votre bien immobilier.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -36,9 +36,9 @@
           <h1 class="text-6xl">02</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
-            <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">nous validons ensemble votre annonce</h1>
-            <p class="max-w-xs  mx-auto">photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
+            <CkeckedIcon class="mx-auto"/>
+            <h1 class="text-4xl font-bold">validons l’annonce</h1>
+            <p class="max-w-sm text-[20px] mx-auto ">nous finalisons ensemble le dossier complet, les photos et le prix de réserve.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -52,9 +52,9 @@
           <h1 class="text-6xl">03</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
-            <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">votre bien est diffusé aux investisseurs KΛLIVΛ</h1>
-            <p class="max-w-xs  mx-auto">photos, prix de réserve défini et dossier complet prêt à être mis en ligne.</p>
+            <CkeckedIcon class="mx-auto"/>
+            <h1 class="text-4xl font-bold">diffusons le bien</h1>
+            <p class="max-w-md text-[20px] mx-auto">nous le présentons aux investisseurs Kaliva durant 30 jours, en toute confidentialité.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -68,10 +68,9 @@
           <h1 class="text-6xl">04</h1>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <div>
-            <EmailTickIcon class="mx-auto"/>
-            <h1 class="text-2xl font-bold">réception des offres et analyses</h1>
-            <p class="max-w-xs  mx-auto">vous choisissez la meilleure, sans aucune pression si le prix de réserve n’est
-              pas atteint.</p>
+            <CkeckedIcon class="mx-auto"/>
+            <h1 class="text-4xl font-bold">recevez les offres</h1>
+            <p class="max-w-sm text-[20px]  mx-auto">nous vous laissons choisir la meilleure, sans obligation si le prix n'est pas atteint.</p>
           </div>
           <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
           <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto"/>
@@ -88,7 +87,7 @@
           class="text-3xl md:text-[70px] text-center mx-auto md:leading-[70px] text-black font-bold opacity-0 translate-y-10">
         <BlurText
             v-if="showTitle2"
-            text="Votre bien. Votre prix. Votre décision"
+            text="votre bien. votre prix. votre décision"
             :delay="200"
             animate-by="words"
             direction="top"
@@ -101,9 +100,9 @@
 
       <div ref="heroContent" class="grid md:grid-cols-2 text-4xl opacity-0 gap-10 md:gap-0 mt-10 md:mt-0">
         <h1 ref="leftText" class="md:max-w-md opacity-0 translate-x-[-50px]">
-          chez KΛLIVΛ, vous vendez librement, rapidement et sans perte de valeur en commission.
+          chez <span class="font-dancuq">KALIVA</span>, vous vendez librement, rapidement et sans perte de valeur en commission.
         </h1>
-        <h1 ref="rightText" class="md:max-w-md font-bold text-right ml-auto opacity-0 translate-x-[50px]">
+        <h1 ref="rightText" class="md:max-w-md text-right ml-auto opacity-0 translate-x-[50px]">
           parce que vous êtes celui qui a investi, vous êtes celui qui décide.
         </h1>
       </div>
@@ -114,7 +113,7 @@
           <GsapButton variant="outlined"
                       class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
                       type="submit">
-            rejoindre KΛLIVΛ
+            rejoindre <span class="font-dancuq">KALIVA</span>
           </GsapButton>
         </NuxtLink>
       </div>
@@ -130,6 +129,7 @@ import SemiCircle from "~/components/icons/SemiCircle.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
 import EmailTickIcon from "~/components/icons/EmailTickIcon.vue";
 import GsapButton from '@/components/common/GsapButton.vue'
+import CkeckedIcon from '@/components/icons/CkeckedIcon.vue'
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);

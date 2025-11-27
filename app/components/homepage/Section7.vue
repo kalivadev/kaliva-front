@@ -1,29 +1,27 @@
 <template>
-  <section ref="section" class="md:mt-20 py-20 bg-[#DDDDDD] text-black font-secondary ">
+  <section ref="section" class="min-h-screen flex flex-col justify-center py-20 bg-[#DDDDDD] text-black font-secondary ">
     <div class="container mx-auto">
       <h1 ref="sectionTitle" class="mt-20 text-4xl md:text-[62px] font-bold text-center mx-auto md:opacity-0 md:translate-y-10">
-        comment fonctionne KΛLIVΛ ?
+        comment fonctionne <span class="font-dancuq">KALIVA</span> ?
       </h1>
-      <div ref="cardsWrapper" class="grid md:grid-cols-4 md:mt-20 max-w-7xl mx-auto md:opacity-0 pt-20">
+      <div ref="cardsWrapper" class="grid md:grid-cols-2 xl:grid-cols-4 gap-8 xl:gap-12 md:mt-20 max-w-7xl mx-auto md:opacity-0 pt-20">
         <div
             v-for="(card, i) in cards"
             :key="i"
             :ref="el => cardRefs[i] = el"
-            class="p-8 bg-white rounded-4xl md:opacity-0 scale-95 mt-20"
+            class="p-6 lg:p-8 bg-white rounded-4xl md:opacity-0 scale-95 mt-20 w-full max-w-[340px] mx-auto"
             :class="i % 2 === 0 ? 'rotate-[-15deg]' : 'rotate-[15deg]'"
         >
           <div class="flex gap-6 items-center">
             <h1 :ref="el => countRefs[i] = el"
-                class="count text-[#B4B4B4] text-6xl font-bold font-tertiary md:opacity-0 md:translate-y-5">{{
+                class="count text-[#B4B4B4] text-4xl lg:text-6xl font-bold font-tertiary md:opacity-0 md:translate-y-5">{{
                 card.count
               }}</h1>
             <h1 :ref="el => titleRefs[i] = el" class="card-title text-xl font-bold md:opacity-0 md:translate-y-5">{{
                 card.title
               }}</h1>
           </div>
-          <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 md:opacity-0 md:translate-y-5">
-            {{ card.desc }}
-          </p>
+          <p :ref="el => descRefs[i] = el" class="desc text-xl mt-4 md:opacity-0 md:translate-y-5" v-html="card.desc"></p>
         </div>
       </div>
     </div>
@@ -51,7 +49,7 @@ const cards = [
   {
     count: "01",
     title: "rejoindre la plateforme",
-    desc: "créer votre profil KΛLIVΛ et accédez à son réseau exclusif.",
+    desc: "créer votre profil <span class=\"font-dancuq\">KALIVA</span> et accédez à son réseau exclusif.",
   },
   {
     count: "02",
@@ -61,7 +59,7 @@ const cards = [
   {
     count: "03",
     title: "faites votre offre en toute discrétion",
-    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur KΛLIVΛ.",
+    desc: "chaque offre est transmise au vendeur sans qu'elle soit communiquée sur <span class=\"font-dancuq\">KALIVA</span>.",
   },
   {
     count: "04",
@@ -105,7 +103,7 @@ onMounted(() => {
           opacity: 1,
           scale: 1,
           stagger: 0.2,
-          margin: 0,
+          marginTop: 0,
           duration: 1,
           ease: "power2.out"
         }, "-=0.1");

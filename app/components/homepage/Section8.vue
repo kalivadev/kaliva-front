@@ -11,7 +11,7 @@
           ce n'est pas négocier !<br/>
           <span class="font-bold">c'est décider.</span>
         </h1>
-        <h5>avec KΛLIVΛ, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
+        <h5 class="text-[20px]">avec <span class="font-dancuq">KΛLIVΛ</span>, <br/>concentrez-vous sur <br/>ce qui compte :</h5>
       </div>
 
       <!-- RIGHT (Scroll content) -->
@@ -31,11 +31,11 @@
           </h6>
 
 
-          <NuxtLink to="/signup">
+          <NuxtLink to="/signup" v-if="i === 2">
             <GsapButton variant="outlined"
                         class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
                         type="submit">
-              rejoindre KΛLIVΛ
+              rejoindre <span class="font-dancuq">KALIVA</span>
             </GsapButton>
           </NuxtLink>
         </div>
@@ -60,9 +60,9 @@ const leftPanel = ref(null);
 const rightPanel = ref(null);
 
 const steps = [
-  {num: "01", title: "détecter la bonne opportunité"},
-  {num: "02", title: "décider avec toutes les cartes en mains"},
-  {num: "03", title: "optimiser vos rendements"},
+  {num: "01", title: "détectez la bonne opportunité"},
+  {num: "02", title: "décidez avec toutes les cartes en mains"},
+  {num: "03", title: "optimisez vos rendements"},
 ];
 
 onMounted(async () => {

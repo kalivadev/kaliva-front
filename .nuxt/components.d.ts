@@ -81,8 +81,10 @@ export const Section12: typeof import("../app/components/homepage/Section12.vue"
 export const Section2: typeof import("../app/components/homepage/Section2.vue")['default']
 export const Section3: typeof import("../app/components/homepage/Section3.vue")['default']
 export const Section4: typeof import("../app/components/homepage/Section4.vue")['default']
+export const Section4Mission: typeof import("../app/components/homepage/Section4Mission.vue")['default']
 export const Section5: typeof import("../app/components/homepage/Section5.vue")['default']
 export const Section6: typeof import("../app/components/homepage/Section6.vue")['default']
+export const Section6Features: typeof import("../app/components/homepage/Section6Features.vue")['default']
 export const Section7: typeof import("../app/components/homepage/Section7.vue")['default']
 export const Section8: typeof import("../app/components/homepage/Section8.vue")['default']
 export const Section9: typeof import("../app/components/homepage/Section9.vue")['default']
@@ -137,6 +139,7 @@ export const CommonFormCFormContext: typeof import("../app/components/common/for
 export const CommonFormUseCheckbox: typeof import("../app/components/common/form/useCheckbox")['default']
 export const IconsBankIcon: typeof import("../app/components/icons/BankIcon.vue")['default']
 export const IconsBullsEye: typeof import("../app/components/icons/BullsEye.vue")['default']
+export const IconsCkeckedIcon: typeof import("../app/components/icons/CkeckedIcon.vue")['default']
 export const IconsDoubleTick: typeof import("../app/components/icons/DoubleTick.vue")['default']
 export const IconsEmailTickIcon: typeof import("../app/components/icons/EmailTickIcon.vue")['default']
 export const IconsEyeLock: typeof import("../app/components/icons/EyeLock.vue")['default']
@@ -254,8 +257,10 @@ export const LazySection12: LazyComponent<typeof import("../app/components/homep
 export const LazySection2: LazyComponent<typeof import("../app/components/homepage/Section2.vue")['default']>
 export const LazySection3: LazyComponent<typeof import("../app/components/homepage/Section3.vue")['default']>
 export const LazySection4: LazyComponent<typeof import("../app/components/homepage/Section4.vue")['default']>
+export const LazySection4Mission: LazyComponent<typeof import("../app/components/homepage/Section4Mission.vue")['default']>
 export const LazySection5: LazyComponent<typeof import("../app/components/homepage/Section5.vue")['default']>
 export const LazySection6: LazyComponent<typeof import("../app/components/homepage/Section6.vue")['default']>
+export const LazySection6Features: LazyComponent<typeof import("../app/components/homepage/Section6Features.vue")['default']>
 export const LazySection7: LazyComponent<typeof import("../app/components/homepage/Section7.vue")['default']>
 export const LazySection8: LazyComponent<typeof import("../app/components/homepage/Section8.vue")['default']>
 export const LazySection9: LazyComponent<typeof import("../app/components/homepage/Section9.vue")['default']>
@@ -310,6 +315,7 @@ export const LazyCommonFormCFormContext: LazyComponent<typeof import("../app/com
 export const LazyCommonFormUseCheckbox: LazyComponent<typeof import("../app/components/common/form/useCheckbox")['default']>
 export const LazyIconsBankIcon: LazyComponent<typeof import("../app/components/icons/BankIcon.vue")['default']>
 export const LazyIconsBullsEye: LazyComponent<typeof import("../app/components/icons/BullsEye.vue")['default']>
+export const LazyIconsCkeckedIcon: LazyComponent<typeof import("../app/components/icons/CkeckedIcon.vue")['default']>
 export const LazyIconsDoubleTick: LazyComponent<typeof import("../app/components/icons/DoubleTick.vue")['default']>
 export const LazyIconsEmailTickIcon: LazyComponent<typeof import("../app/components/icons/EmailTickIcon.vue")['default']>
 export const LazyIconsEyeLock: LazyComponent<typeof import("../app/components/icons/EyeLock.vue")['default']>

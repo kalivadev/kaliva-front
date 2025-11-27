@@ -81,8 +81,10 @@ interface _GlobalComponents {
     'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
     'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
     'Section4': typeof import("../../app/components/homepage/Section4.vue")['default']
+    'Section4Mission': typeof import("../../app/components/homepage/Section4Mission.vue")['default']
     'Section5': typeof import("../../app/components/homepage/Section5.vue")['default']
     'Section6': typeof import("../../app/components/homepage/Section6.vue")['default']
+    'Section6Features': typeof import("../../app/components/homepage/Section6Features.vue")['default']
     'Section7': typeof import("../../app/components/homepage/Section7.vue")['default']
     'Section8': typeof import("../../app/components/homepage/Section8.vue")['default']
     'Section9': typeof import("../../app/components/homepage/Section9.vue")['default']
@@ -137,6 +139,7 @@ interface _GlobalComponents {
     'CommonFormUseCheckbox': typeof import("../../app/components/common/form/useCheckbox")['default']
     'IconsBankIcon': typeof import("../../app/components/icons/BankIcon.vue")['default']
     'IconsBullsEye': typeof import("../../app/components/icons/BullsEye.vue")['default']
+    'IconsCkeckedIcon': typeof import("../../app/components/icons/CkeckedIcon.vue")['default']
     'IconsDoubleTick': typeof import("../../app/components/icons/DoubleTick.vue")['default']
     'IconsEmailTickIcon': typeof import("../../app/components/icons/EmailTickIcon.vue")['default']
     'IconsEyeLock': typeof import("../../app/components/icons/EyeLock.vue")['default']
@@ -254,8 +257,10 @@ interface _GlobalComponents {
     'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
     'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
     'LazySection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
+    'LazySection4Mission': LazyComponent<typeof import("../../app/components/homepage/Section4Mission.vue")['default']>
     'LazySection5': LazyComponent<typeof import("../../app/components/homepage/Section5.vue")['default']>
     'LazySection6': LazyComponent<typeof import("../../app/components/homepage/Section6.vue")['default']>
+    'LazySection6Features': LazyComponent<typeof import("../../app/components/homepage/Section6Features.vue")['default']>
     'LazySection7': LazyComponent<typeof import("../../app/components/homepage/Section7.vue")['default']>
     'LazySection8': LazyComponent<typeof import("../../app/components/homepage/Section8.vue")['default']>
     'LazySection9': LazyComponent<typeof import("../../app/components/homepage/Section9.vue")['default']>
@@ -310,6 +315,7 @@ interface _GlobalComponents {
     'LazyCommonFormUseCheckbox': LazyComponent<typeof import("../../app/components/common/form/useCheckbox")['default']>
     'LazyIconsBankIcon': LazyComponent<typeof import("../../app/components/icons/BankIcon.vue")['default']>
     'LazyIconsBullsEye': LazyComponent<typeof import("../../app/components/icons/BullsEye.vue")['default']>
+    'LazyIconsCkeckedIcon': LazyComponent<typeof import("../../app/components/icons/CkeckedIcon.vue")['default']>
     'LazyIconsDoubleTick': LazyComponent<typeof import("../../app/components/icons/DoubleTick.vue")['default']>
     'LazyIconsEmailTickIcon': LazyComponent<typeof import("../../app/components/icons/EmailTickIcon.vue")['default']>
     'LazyIconsEyeLock': LazyComponent<typeof import("../../app/components/icons/EyeLock.vue")['default']>

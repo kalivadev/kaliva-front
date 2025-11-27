@@ -14,7 +14,7 @@
                 propriétaires
               </TabsTrigger>
               <TabsTrigger value="tab2" class="rounded-4xl h-11 font-semibold text-xs md:text-lg">
-                propriétaire
+                investisseurs
               </TabsTrigger>
             </TabsList>
           </Tabs>
@@ -52,7 +52,7 @@
 
               <GsapButton
                   variant="outlined"
-                  class="!rounded-full h-12 px-10 mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black ">
+                  class="!rounded-full h-12 px-10 mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black md:h-16 md:!text-3xl ">
                 envoyer le message
                 <ArrowRight class="ms-auto"/>
               </GsapButton>
