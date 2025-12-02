@@ -72,6 +72,7 @@ export const CounterAnimation: typeof import("../app/components/homepage/Counter
 export const FAQs: typeof import("../app/components/homepage/FAQs.vue")['default']
 export const FAQs2: typeof import("../app/components/homepage/FAQs2.vue")['default']
 export const Footer: typeof import("../app/components/homepage/Footer.vue")['default']
+export const ProcessCard: typeof import("../app/components/homepage/ProcessCard.vue")['default']
 export const RotatingFive: typeof import("../app/components/homepage/RotatingFive.vue")['default']
 export const Section1 copy: typeof import("../app/components/homepage/Section1 copy.vue")['default']
 export const Section1: typeof import("../app/components/homepage/Section1.vue")['default']
@@ -145,6 +146,7 @@ export const IconsEmailTickIcon: typeof import("../app/components/icons/EmailTic
 export const IconsEyeLock: typeof import("../app/components/icons/EyeLock.vue")['default']
 export const IconsFive: typeof import("../app/components/icons/Five.vue")['default']
 export const IconsFooterText: typeof import("../app/components/icons/FooterText.vue")['default']
+export const IconsFullLogo: typeof import("../app/components/icons/FullLogo.vue")['default']
 export const IconsGoogleIcon: typeof import("../app/components/icons/GoogleIcon.vue")['default']
 export const IconsHandGive: typeof import("../app/components/icons/HandGive.vue")['default']
 export const IconsHandshakeIcon: typeof import("../app/components/icons/HandshakeIcon.vue")['default']
@@ -248,6 +250,7 @@ export const LazyCounterAnimation: LazyComponent<typeof import("../app/component
 export const LazyFAQs: LazyComponent<typeof import("../app/components/homepage/FAQs.vue")['default']>
 export const LazyFAQs2: LazyComponent<typeof import("../app/components/homepage/FAQs2.vue")['default']>
 export const LazyFooter: LazyComponent<typeof import("../app/components/homepage/Footer.vue")['default']>
+export const LazyProcessCard: LazyComponent<typeof import("../app/components/homepage/ProcessCard.vue")['default']>
 export const LazyRotatingFive: LazyComponent<typeof import("../app/components/homepage/RotatingFive.vue")['default']>
 export const LazySection1 copy: LazyComponent<typeof import("../app/components/homepage/Section1 copy.vue")['default']>
 export const LazySection1: LazyComponent<typeof import("../app/components/homepage/Section1.vue")['default']>
@@ -321,6 +324,7 @@ export const LazyIconsEmailTickIcon: LazyComponent<typeof import("../app/compone
 export const LazyIconsEyeLock: LazyComponent<typeof import("../app/components/icons/EyeLock.vue")['default']>
 export const LazyIconsFive: LazyComponent<typeof import("../app/components/icons/Five.vue")['default']>
 export const LazyIconsFooterText: LazyComponent<typeof import("../app/components/icons/FooterText.vue")['default']>
+export const LazyIconsFullLogo: LazyComponent<typeof import("../app/components/icons/FullLogo.vue")['default']>
 export const LazyIconsGoogleIcon: LazyComponent<typeof import("../app/components/icons/GoogleIcon.vue")['default']>
 export const LazyIconsHandGive: LazyComponent<typeof import("../app/components/icons/HandGive.vue")['default']>
 export const LazyIconsHandshakeIcon: LazyComponent<typeof import("../app/components/icons/HandshakeIcon.vue")['default']>

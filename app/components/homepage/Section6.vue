@@ -25,17 +25,38 @@
         <h5 ref="description" class="text-3xl text-center mx-auto md:mx-0 md:opacity-0 md:translate-y-10">
           <div class="md:w-[400px]">
 
-            <DecryptedText
-                v-if="width >  768  ? showHeading : true"
-                text="chez KΛLIVΛ, nous supprimons les barrières inutiles entre vous et les opportunités réelles."
-                :speed="100"
-                :max-iterations="10"
-                :sequential="false"
-                reveal-direction="start"
-                :use-original-chars-only="false"
-                animate-on="view"
-                class-name="justify-center md:justify-start"
-            />
+            <div v-if="width > 768 ? showHeading : true" class="md:text-left">
+              <DecryptedText
+                  text="chez "
+                  :speed="100"
+                  :max-iterations="10"
+                  :sequential="false"
+                  reveal-direction="start"
+                  :use-original-chars-only="false"
+                  animate-on="view"
+                  parent-className="!inline"
+              />
+              <DecryptedText
+                  text="KALIVA"
+                  :speed="100"
+                  :max-iterations="10"
+                  :sequential="false"
+                  reveal-direction="start"
+                  :use-original-chars-only="false"
+                  animate-on="view"
+                  parent-className="!inline font-dancuq"
+              />
+              <DecryptedText
+                  text=", nous supprimons les barrières inutiles entre vous et les opportunités réelles."
+                  :speed="100"
+                  :max-iterations="10"
+                  :sequential="false"
+                  reveal-direction="start"
+                  :use-original-chars-only="false"
+                  animate-on="view"
+                  parent-className="!inline"
+              />
+            </div>
           </div>
 
         </h5>

@@ -10,16 +10,20 @@
     ></div>
 
     <!-- Contenu centré -->
-    <div class="container h-full flex flex-col lg:mt-40 mt-10">
+    <div class="container h-full flex flex-col lg:mt-20 mt-10">
       <ScrollVelocity
-        :texts="['KΛLIVΛ']"
-        :velocity="0"
+        :texts="['']"
+        :velocity="20"
         :damping="50"
         :stiffness="400"
         :velocity-mapping="{ input: [0, 1000], output: [0, 5] }"
         parallax-class-name="custom-parallax"
         scroller-class-name="custom-scroller"
-      />
+      >
+        <template #icon>
+          <FullLogo class="h-16 md:h-34 w-auto mx-8" />
+        </template>
+      </ScrollVelocity>
 
       <!-- Stats -->
       <div
@@ -96,7 +100,7 @@
 
       <ScrollVelocity2
         class-name="mt-10"
-        :texts="['rejoignez nous']"
+        :texts="['rejoignez-nous          |']"
         :velocity="20"
         :damping="50"
         :stiffness="400"
@@ -113,6 +117,7 @@ import CountUp from "~/components/CountUp/CountUp.vue";
 import SplitText from "~/components/SplitText/SplitText.vue";
 import ScrollVelocity from "~/components/ScrollVelocity/ScrollVelocity.vue";
 import ScrollVelocity2 from "~/components/ScrollVelocity/ScrollVelocity2.vue";
+import FullLogo from "~/components/icons/FullLogo.vue";
 import gsap from "gsap";
 
 

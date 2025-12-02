@@ -72,6 +72,7 @@ interface _GlobalComponents {
     'FAQs': typeof import("../../app/components/homepage/FAQs.vue")['default']
     'FAQs2': typeof import("../../app/components/homepage/FAQs2.vue")['default']
     'Footer': typeof import("../../app/components/homepage/Footer.vue")['default']
+    'ProcessCard': typeof import("../../app/components/homepage/ProcessCard.vue")['default']
     'RotatingFive': typeof import("../../app/components/homepage/RotatingFive.vue")['default']
     'Section1 copy': typeof import("../../app/components/homepage/Section1 copy.vue")['default']
     'Section1': typeof import("../../app/components/homepage/Section1.vue")['default']
@@ -145,6 +146,7 @@ interface _GlobalComponents {
     'IconsEyeLock': typeof import("../../app/components/icons/EyeLock.vue")['default']
     'IconsFive': typeof import("../../app/components/icons/Five.vue")['default']
     'IconsFooterText': typeof import("../../app/components/icons/FooterText.vue")['default']
+    'IconsFullLogo': typeof import("../../app/components/icons/FullLogo.vue")['default']
     'IconsGoogleIcon': typeof import("../../app/components/icons/GoogleIcon.vue")['default']
     'IconsHandGive': typeof import("../../app/components/icons/HandGive.vue")['default']
     'IconsHandshakeIcon': typeof import("../../app/components/icons/HandshakeIcon.vue")['default']
@@ -248,6 +250,7 @@ interface _GlobalComponents {
     'LazyFAQs': LazyComponent<typeof import("../../app/components/homepage/FAQs.vue")['default']>
     'LazyFAQs2': LazyComponent<typeof import("../../app/components/homepage/FAQs2.vue")['default']>
     'LazyFooter': LazyComponent<typeof import("../../app/components/homepage/Footer.vue")['default']>
+    'LazyProcessCard': LazyComponent<typeof import("../../app/components/homepage/ProcessCard.vue")['default']>
     'LazyRotatingFive': LazyComponent<typeof import("../../app/components/homepage/RotatingFive.vue")['default']>
     'LazySection1 copy': LazyComponent<typeof import("../../app/components/homepage/Section1 copy.vue")['default']>
     'LazySection1': LazyComponent<typeof import("../../app/components/homepage/Section1.vue")['default']>
@@ -321,6 +324,7 @@ interface _GlobalComponents {
     'LazyIconsEyeLock': LazyComponent<typeof import("../../app/components/icons/EyeLock.vue")['default']>
     'LazyIconsFive': LazyComponent<typeof import("../../app/components/icons/Five.vue")['default']>
     'LazyIconsFooterText': LazyComponent<typeof import("../../app/components/icons/FooterText.vue")['default']>
+    'LazyIconsFullLogo': LazyComponent<typeof import("../../app/components/icons/FullLogo.vue")['default']>
     'LazyIconsGoogleIcon': LazyComponent<typeof import("../../app/components/icons/GoogleIcon.vue")['default']>
     'LazyIconsHandGive': LazyComponent<typeof import("../../app/components/icons/HandGive.vue")['default']>
     'LazyIconsHandshakeIcon': LazyComponent<typeof import("../../app/components/icons/HandshakeIcon.vue")['default']>

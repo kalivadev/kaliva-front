@@ -25,7 +25,9 @@
           :class="`flex-shrink-0 ${className}`"
           :ref="spanIndex === 1 ? (el) => setCopyRef(el, index) : undefined"
         >
-          {{ text }}&nbsp;
+          <slot name="icon" :text="text" :index="index">
+            {{ text }}&nbsp;
+          </slot>
         </span>
       </div>
     </div>

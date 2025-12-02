@@ -30,7 +30,7 @@
             <h3 :ref="el => titleRefs[i] = el" class="text-4xl font-bold mt-6 md:opacity-0 md:translate-y-10">{{
                 card.title
               }}</h3>
-            <p :ref="el => descRefs[i] = el" class="mt-4 text-lg md:opacity-0 md:translate-y-10">{{ card.text }}</p>
+            <p :ref="el => descRefs[i] = el" class="mt-4 text-lg md:opacity-0 md:translate-y-10" v-html="card.text"></p>
           </div>
         </div>
       </div>
@@ -71,7 +71,7 @@ const featureCards = [
   {
     icon: Shape4,
     title: "aucun intermédiaire",
-    text: "vous traitez directement avec le propriétaire. sans frais d'agence ni pourcentage prélevé sur votre acquisition. votre inscription forfaitaire de CHF 2'500 TTC par année vous donne un libre accès à tous les biens de la plateforme KALIVA."
+    text: "vous traitez directement avec le propriétaire. sans frais d'agence ni pourcentage prélevé sur votre acquisition. votre inscription forfaitaire de CHF 2'500 TTC par année vous donne un libre accès à tous les biens de la plateforme <span class='font-dancuq'>KALIVA</span>."
   },
   {
     icon: Shape4,
