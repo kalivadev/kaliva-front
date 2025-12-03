@@ -89,6 +89,15 @@ interface _GlobalComponents {
     'Section7': typeof import("../../app/components/homepage/Section7.vue")['default']
     'Section8': typeof import("../../app/components/homepage/Section8.vue")['default']
     'Section9': typeof import("../../app/components/homepage/Section9.vue")['default']
+    'Counter': typeof import("../../app/components/homepage/counter/Counter.vue")['default']
+    'CounterCustomCursor': typeof import("../../app/components/homepage/counter/CustomCursor.vue")['default']
+    'CounterFooterMarquee': typeof import("../../app/components/homepage/counter/FooterMarquee.vue")['default']
+    'CounterHeaderMarquee': typeof import("../../app/components/homepage/counter/HeaderMarquee.vue")['default']
+    'CounterHeroData': typeof import("../../app/components/homepage/counter/HeroData.vue")['default']
+    'CounterLogoSVG': typeof import("../../app/components/homepage/counter/LogoSVG.vue")['default']
+    'CounterMarquee': typeof import("../../app/components/homepage/counter/Marquee.vue")['default']
+    'CounterParallaxText': typeof import("../../app/components/homepage/counter/ParallaxText.vue")['default']
+    'CounterStatBlock': typeof import("../../app/components/homepage/counter/StatBlock.vue")['default']
     'AnimatedContent': typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']
     'BlobCursor': typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']
     'BlurText': typeof import("../../app/components/BlurText/BlurText.vue")['default']
@@ -125,6 +134,7 @@ interface _GlobalComponents {
     'TiltedCard': typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']
     'CommonCursor': typeof import("../../app/components/common/Cursor.vue")['default']
     'CommonGsapButton': typeof import("../../app/components/common/GsapButton.vue")['default']
+    'CommonMagneticButton': typeof import("../../app/components/common/MagneticButton.vue")['default']
     'CommonSpinner': typeof import("../../app/components/common/Spinner.vue")['default']
     'CommonFormCDatePicker': typeof import("../../app/components/common/form/CDatePicker.vue")['default']
     'CommonFormCField': typeof import("../../app/components/common/form/CField.vue")['default']
@@ -180,6 +190,13 @@ interface _GlobalComponents {
     'CarouselApi': typeof import("../../app/components/ui/carousel/index")['CarouselApi']
     'Toaster': typeof import("../../app/components/ui/sonner/index")['Toaster']
     'GSAPTransition': typeof import("../../node_modules/v-gsap-nuxt/dist/runtime/components/GSAPTransition.vue")['default']
+    'Motion': typeof import("motion-v")['Motion']
+    'AnimatePresence': typeof import("motion-v")['AnimatePresence']
+    'LayoutGroup': typeof import("motion-v")['LayoutGroup']
+    'MotionConfig': typeof import("motion-v")['MotionConfig']
+    'ReorderGroup': typeof import("motion-v")['ReorderGroup']
+    'ReorderItem': typeof import("motion-v")['ReorderItem']
+    'M': typeof import("motion-v")['M']
     'NuxtPage': typeof import("../../node_modules/nuxt/dist/pages/runtime/page")['default']
     'NoScript': typeof import("../../node_modules/nuxt/dist/head/runtime/components")['NoScript']
     'Link': typeof import("../../node_modules/nuxt/dist/head/runtime/components")['Link']
@@ -267,6 +284,15 @@ interface _GlobalComponents {
     'LazySection7': LazyComponent<typeof import("../../app/components/homepage/Section7.vue")['default']>
     'LazySection8': LazyComponent<typeof import("../../app/components/homepage/Section8.vue")['default']>
     'LazySection9': LazyComponent<typeof import("../../app/components/homepage/Section9.vue")['default']>
+    'LazyCounter': LazyComponent<typeof import("../../app/components/homepage/counter/Counter.vue")['default']>
+    'LazyCounterCustomCursor': LazyComponent<typeof import("../../app/components/homepage/counter/CustomCursor.vue")['default']>
+    'LazyCounterFooterMarquee': LazyComponent<typeof import("../../app/components/homepage/counter/FooterMarquee.vue")['default']>
+    'LazyCounterHeaderMarquee': LazyComponent<typeof import("../../app/components/homepage/counter/HeaderMarquee.vue")['default']>
+    'LazyCounterHeroData': LazyComponent<typeof import("../../app/components/homepage/counter/HeroData.vue")['default']>
+    'LazyCounterLogoSVG': LazyComponent<typeof import("../../app/components/homepage/counter/LogoSVG.vue")['default']>
+    'LazyCounterMarquee': LazyComponent<typeof import("../../app/components/homepage/counter/Marquee.vue")['default']>
+    'LazyCounterParallaxText': LazyComponent<typeof import("../../app/components/homepage/counter/ParallaxText.vue")['default']>
+    'LazyCounterStatBlock': LazyComponent<typeof import("../../app/components/homepage/counter/StatBlock.vue")['default']>
     'LazyAnimatedContent': LazyComponent<typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']>
     'LazyBlobCursor': LazyComponent<typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']>
     'LazyBlurText': LazyComponent<typeof import("../../app/components/BlurText/BlurText.vue")['default']>
@@ -303,6 +329,7 @@ interface _GlobalComponents {
     'LazyTiltedCard': LazyComponent<typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']>
     'LazyCommonCursor': LazyComponent<typeof import("../../app/components/common/Cursor.vue")['default']>
     'LazyCommonGsapButton': LazyComponent<typeof import("../../app/components/common/GsapButton.vue")['default']>
+    'LazyCommonMagneticButton': LazyComponent<typeof import("../../app/components/common/MagneticButton.vue")['default']>
     'LazyCommonSpinner': LazyComponent<typeof import("../../app/components/common/Spinner.vue")['default']>
     'LazyCommonFormCDatePicker': LazyComponent<typeof import("../../app/components/common/form/CDatePicker.vue")['default']>
     'LazyCommonFormCField': LazyComponent<typeof import("../../app/components/common/form/CField.vue")['default']>
@@ -358,6 +385,13 @@ interface _GlobalComponents {
     'LazyCarouselApi': LazyComponent<typeof import("../../app/components/ui/carousel/index")['CarouselApi']>
     'LazyToaster': LazyComponent<typeof import("../../app/components/ui/sonner/index")['Toaster']>
     'LazyGSAPTransition': LazyComponent<typeof import("../../node_modules/v-gsap-nuxt/dist/runtime/components/GSAPTransition.vue")['default']>
+    'LazyMotion': LazyComponent<typeof import("motion-v")['Motion']>
+    'LazyAnimatePresence': LazyComponent<typeof import("motion-v")['AnimatePresence']>
+    'LazyLayoutGroup': LazyComponent<typeof import("motion-v")['LayoutGroup']>
+    'LazyMotionConfig': LazyComponent<typeof import("motion-v")['MotionConfig']>
+    'LazyReorderGroup': LazyComponent<typeof import("motion-v")['ReorderGroup']>
+    'LazyReorderItem': LazyComponent<typeof import("motion-v")['ReorderItem']>
+    'LazyM': LazyComponent<typeof import("motion-v")['M']>
     'LazyNuxtPage': LazyComponent<typeof import("../../node_modules/nuxt/dist/pages/runtime/page")['default']>
     'LazyNoScript': LazyComponent<typeof import("../../node_modules/nuxt/dist/head/runtime/components")['NoScript']>
     'LazyLink': LazyComponent<typeof import("../../node_modules/nuxt/dist/head/runtime/components")['Link']>

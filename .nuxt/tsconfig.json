@@ -181,6 +181,7 @@
     "../node_modules/@vueuse/nuxt/node_modules",
     "../node_modules/nuxt-svgo/node_modules",
     "../node_modules/v-gsap-nuxt/node_modules",
+    "../node_modules/motion-v/node_modules",
     "../node_modules/@nuxt/devtools/node_modules",
     "../node_modules/@nuxt/telemetry/node_modules",
     "../dist",

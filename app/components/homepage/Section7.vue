@@ -13,8 +13,8 @@
 
     <!-- Intro Header (Desktop) -->
     <div class="absolute top-12 left-6 md:left-20 z-20 md:block hidden">
-       <h2 ref="introLabelRef" class="text-xl md:text-2xl font-bold font-display uppercase tracking-tight text-kaliva-black">
-           Comment ça fonctionne ?
+       <h2 ref="introLabelRef" class="text-xl md:text-[32px] font-bold font-display tracking-tight text-kaliva-black">
+           comment ça fonctionne ?
        </h2>
     </div>
 
@@ -23,35 +23,35 @@
       
       <!-- Intro Card / Text Block -->
       <div class="w-full md:w-[30vw] flex-shrink-0 md:pr-10 mb-8 md:mb-0">
-          <h2 class="md:hidden text-sm font-bold font-display uppercase tracking-widest text-gray-400 mb-4">Le Modèle</h2>
+          <h2 class="md:hidden text-sm font-bold font-display uppercase tracking-widest text-gray-400 mb-4">le modèle</h2>
           
           <h3 class="font-display font-bold text-4xl md:text-7xl mb-6 leading-[0.95] text-kaliva-black">
               <div class="overflow-hidden">
-                <span ref="introTitleLine1" class="inline-block origin-top-left">Une méthode</span>
+                <span ref="introTitleLine1" class="inline-block origin-top-left">une méthode</span>
               </div>
               <div class="overflow-hidden">
-                <span ref="introTitleLine2" class="inline-block text-gray-500 italic origin-top-left">éprouvée.</span>
+                <span ref="introTitleLine2" class="inline-block text-gray-500 origin-top-left">éprouvée.</span>
               </div>
           </h3>
           
-          <p ref="introDescRef" class="font-sans text-base md:text-lg text-gray-700 max-w-md font-medium leading-relaxed">
-              Nous avons simplifié l'investissement immobilier de luxe en supprimant les frictions. Un parcours fluide, transparent et exclusif.
-          </p>
+          <!-- <p ref="introDescRef" class="text-[20px] text-gray-700 max-w-md font-medium leading-relaxed">
+              nous avons simplifié l'investissement immobilier de luxe en supprimant les frictions. un parcours fluide, transparent et exclusif.
+          </p> -->
           
           <!-- Desktop Scrub Hint -->
-          <div ref="scrollIndicatorRef" class="hidden md:flex mt-8 items-center gap-4">
+          <!-- <div ref="scrollIndicatorRef" class="hidden md:flex mt-8 items-center gap-4">
              <div class="w-12 h-12 rounded-full border border-black flex items-center justify-center animate-spin-slow">
                <svg class="w-full h-full p-2" viewBox="0 0 100 100">
                   <path id="curve" d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" fill="transparent"/>
                   <text fontSize="14">
                       <textPath href="#curve" class="uppercase font-bold tracking-widest">
-                          Scroll to explore •
+                          glissez pour explorer •
                       </textPath>
                   </text>
                </svg>
              </div>
-             <span class="text-xs font-bold uppercase tracking-widest">Glissez</span>
-          </div>
+             <span class="text-xs font-bold uppercase tracking-widest">glissez</span>
+          </div> -->
       </div>
 
       <!-- Steps -->
@@ -86,33 +86,33 @@ gsap.registerPlugin(ScrollTrigger)
 const steps = [
   {
     id: "01",
-    title: "Rejoindre",
-    subtitle: "L'Accès",
-    description: "Créer votre profil KALIVA et accédez à son réseau exclusif d'opportunités off-market.",
+    title: "rejoindre",
+    subtitle: "l'accès",
+    description: "créer votre profil KALIVA et accédez à son réseau exclusif d'opportunités off-market.",
     icon: Globe,
     color: "bg-[#e9e9e9]"
   },
   {
     id: "02",
-    title: "Opportunités",
-    subtitle: "Le Timing",
-    description: "Chaque bien est disponible durant 30 jours dès sa parution. La rareté crée la valeur.",
+    title: "opportunités",
+    subtitle: "le timing",
+    description: "chaque bien est disponible durant 30 jours dès sa parution. la rareté crée la valeur.",
     icon: Clock,
     color: "bg-[#e0e0e0]"
   },
   {
     id: "03",
-    title: "Offre Privée",
-    subtitle: "La Discrétion",
-    description: "Votre offre est transmise directement au vendeur. Aucune donnée publique. Confidentialité totale.",
+    title: "offre privée",
+    subtitle: "la discrétion",
+    description: "votre offre est transmise directement au vendeur. aucune donnée publique. confidentialité totale.",
     icon: Lock,
     color: "bg-[#d6d6d6]"
   },
   {
     id: "04",
-    title: "Closing",
-    subtitle: "L'Acquisition",
-    description: "Sans négociation interminable. Le propriétaire vend si son prix de réserve est atteint.",
+    title: "closing",
+    subtitle: "l'acquisition",
+    description: "sans négociation interminable. le propriétaire vend si son prix de réserve est atteint.",
     icon: Zap,
     color: "bg-[#cccccc]"
   }

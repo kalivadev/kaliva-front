@@ -23,12 +23,12 @@
                   <span class="font-display font-bold text-5xl md:text-6xl text-transparent bg-clip-text bg-gradient-to-br from-black to-gray-400">
                       {{ step.id }}
                   </span>
-                  <div class="w-10 h-10 md:w-12 md:h-12 rounded-full border border-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all duration-300">
-                      <component :is="step.icon" :size="20" :stroke-width="1.5" />
+                  <div class="w-10 h-10 md:w-16 md:h-16 rounded-full border border-black/10 flex items-center justify-center group-hover:bg-black group-hover:text-white transition-all duration-300">
+                      <component :is="step.icon" :size="50" :stroke-width="1.5" />
                   </div>
               </div>
               
-              <h4 class="font-sans font-bold uppercase text-[10px] md:text-[32px] tracking-widest text-gray-400 mb-2">
+              <h4 class="font-bold text-[10px] md:text-[32px] tracking-widest text-gray-400 mb-2">
                   {{ step.subtitle }}
               </h4>
               <h3 class="font-display font-bold text-2xl md:text-[70px] leading-none mb-4 md:mb-6">
@@ -37,14 +37,14 @@
           </div>
 
           <div class="relative z-10">
-              <p class="font-sans text-gray-600 text-sm md:text-lg leading-relaxed mb-6 md:mb-8">
+              <p class="text-gray-600 text-sm md:text-[32px] leading-relaxed mb-6 md:mb-8">
                   {{ step.description }}
               </p>
               
               <div class="w-full h-px bg-gray-200 mb-6 origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 delay-100" />
               
               <div class="flex items-center gap-4 text-xs md:text-sm font-bold uppercase tracking-wide opacity-0 group-hover:opacity-100 transform translate-y-4 group-hover:translate-y-0 transition-all duration-500 delay-200">
-                  En savoir plus <ArrowRight :size="14" />
+                  en savoir plus <ArrowRight :size="14" />
               </div>
           </div>
       </div>

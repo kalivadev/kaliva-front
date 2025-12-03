@@ -3,7 +3,8 @@ import tailwindcss from '@tailwindcss/vite'
 export default defineNuxtConfig({
     devtools: {enabled: true},
     compatibilityDate: '2025-07-15',
-    modules: ['@nuxt/image', '@nuxt/fonts', '@nuxtjs/tailwindcss', 'shadcn-nuxt', '@vueuse/nuxt', 'nuxt-svgo', 'v-gsap-nuxt'],
+    modules: ['@nuxt/image', '@nuxt/fonts', '@nuxtjs/tailwindcss', 'shadcn-nuxt', '@vueuse/nuxt', 'nuxt-svgo', 'v-gsap-nuxt', 
+      'motion-v/nuxt'],
     css: ['~/assets/css/tailwind.css', '~/assets/css/style.scss'],
     components: {
         dirs: [
