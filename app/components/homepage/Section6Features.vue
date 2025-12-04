@@ -1,50 +1,72 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted, nextTick } from 'vue';
+import { ref, onMounted, onUnmounted } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
-import { ArrowRight, ChevronDown } from 'lucide-vue-next';
+import { ArrowRight } from 'lucide-vue-next';
+import GsapButton from '~/components/common/GsapButton.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
+// --- CONSTANTS & CONFIG ---
+const BACKGROUND_COLOR = 0xffffff; // White background
+const FOG_DENSITY = 0.02;
+
+// The KALIVA Icon SVG - Updated fills to dark for white bg
+const KALIVA_SVG = `
+<svg width="325" height="325" viewBox="0 0 325 325" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M276.624 0H48.0486C21.5121 0 0 21.5121 0 48.0486V276.624C0 303.16 21.5121 324.672 48.0486 324.672H276.624C303.16 324.672 324.672 303.16 324.672 276.624V48.0486C324.672 21.5121 303.16 0 276.624 0Z" fill="url(#paint0_linear_5643_1611)"/>
+<path d="M145.287 231.052L82.6388 158.704L144.032 92.3652H115.932L60.1162 153.098V92.3652H38.207V232.305H60.1162V165.759L116.978 231.052H145.287Z" fill="#1a1a1a"/>
+<path d="M286.462 231.629L231.938 93.3496H211.002L155.691 231.629H180.182L222.295 123.99L261.969 231.629H286.462Z" fill="#1a1a1a"/>
+<defs>
+<linearGradient id="paint0_linear_5643_1611" x1="162.336" y1="324.672" x2="162.336" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#e5e5e5"/>
+<stop offset="1" stop-color="#ffffff"/>
+</linearGradient>
+</defs>
+</svg>
+`;
+
+// --- REFS ---
 const containerRef = ref<HTMLElement | null>(null);
 const canvasRef = ref<HTMLCanvasElement | null>(null);
-const scrollContainerRef = ref<HTMLElement | null>(null);
 
 // Text Refs
-const titleRef = ref<HTMLElement | null>(null);
+const heroRef = ref<HTMLElement | null>(null);
 const section1Ref = ref<HTMLElement | null>(null);
 const section2Ref = ref<HTMLElement | null>(null);
 const section3Ref = ref<HTMLElement | null>(null);
 const ctaRef = ref<HTMLElement | null>(null);
 
+// State
 const mouse = ref({ x: 0, y: 0 });
+const targetMouse = ref({ x: 0, y: 0 });
 
 let renderer: THREE.WebGLRenderer | null = null;
 let animationFrameId: number;
 let ctx: gsap.Context;
 
-const handleMouseMove = (event: MouseEvent) => {
+// Handle Mouse Move
+const onMouseMove = (event: MouseEvent) => {
   mouse.value = {
     x: (event.clientX / window.innerWidth) * 2 - 1,
     y: -(event.clientY / window.innerHeight) * 2 + 1
   };
 };
 
-// Store handleResize in a ref to easily remove it later
 const resizeHandler = ref<(() => void) | null>(null);
 
 onMounted(() => {
-  window.addEventListener('mousemove', handleMouseMove);
+  window.addEventListener('mousemove', onMouseMove);
 
-  if (!canvasRef.value || !scrollContainerRef.value) return;
+  if (!canvasRef.value || !containerRef.value) return;
 
-  // --- THREE JS SETUP ---
+  // --- 1. THREE.JS SETUP ---
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x000000, 0.035); // Dense fog for depth
+  scene.fog = new THREE.FogExp2(BACKGROUND_COLOR, FOG_DENSITY);
 
-  const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 100);
-  camera.position.z = 5;
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 300);
+  camera.position.z = 20;
 
   renderer = new THREE.WebGLRenderer({
     canvas: canvasRef.value,
@@ -55,330 +77,346 @@ onMounted(() => {
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 
-  // --- LIGHTS ---
-  const ambientLight = new THREE.AmbientLight(0x404040, 2);
+  // --- 2. LIGHTING ---
+  const ambientLight = new THREE.AmbientLight(0xffffff, 0.8); // Slightly brighter for white bg
   scene.add(ambientLight);
 
-  const pointLight = new THREE.PointLight(0x4b8bff, 2, 50);
-  pointLight.position.set(0, 0, 5);
-  scene.add(pointLight);
+  const headLight = new THREE.PointLight(0xffffff, 1.0, 45);
+  headLight.position.set(0, 0, 0);
+  camera.add(headLight);
+  scene.add(camera);
 
-  // --- GEOMETRY: THE VOID TUNNEL ---
-  // We create random geometric shards floating in space
-  const geometry = new THREE.IcosahedronGeometry(0.5, 0);
-  const material = new THREE.MeshPhysicalMaterial({
-    color: 0x333333, // Updated to #333333
+  // --- 3. MATERIALS & TEXTURES ---
+  const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(KALIVA_SVG)}`;
+  const iconTexture = new THREE.TextureLoader().load(svgUrl);
+  iconTexture.colorSpace = THREE.SRGBColorSpace;
+  iconTexture.minFilter = THREE.LinearFilter;
+  iconTexture.magFilter = THREE.LinearFilter;
+
+  const iconGeometry = new THREE.PlaneGeometry(2.2, 2.2);
+  const iconMaterial = new THREE.MeshStandardMaterial({
+    map: iconTexture,
+    transparent: true,
+    side: THREE.DoubleSide,
     roughness: 0.2,
-    metalness: 0.8,
-    wireframe: true,
-    emissive: 0xffffff,
-    emissiveIntensity: 0.1,
+    metalness: 0.5,
+    emissive: 0x000000,
+    emissiveIntensity: 0,
+    alphaTest: 0.05
   });
 
-  const particlesCount = 400;
-  const meshGroup = new THREE.Group();
+  // Star/Dust Material - Darker for white bg
+  const starGeometry = new THREE.BufferGeometry();
+  const starCount = 1000;
+  const starPos = new Float32Array(starCount * 3);
+  for(let i=0; i<starCount * 3; i++) {
+    starPos[i * 3] = (Math.random() - 0.5) * 100;
+    starPos[i * 3 + 1] = (Math.random() - 0.5) * 100;
+    starPos[i * 3 + 2] = -120 + Math.random() * 160;
+  }
+  starGeometry.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  
+  const starMaterial = new THREE.PointsMaterial({
+    color: 0x333333, // Dark gray stars
+    size: 0.08,
+    transparent: true,
+    opacity: 0.5,
+    sizeAttenuation: true
+  });
+  const starSystem = new THREE.Points(starGeometry, starMaterial);
+  scene.add(starSystem);
 
-  for (let i = 0; i < particlesCount; i++) {
-    const mesh = new THREE.Mesh(geometry, material);
+  // --- 4. OBJECTS (ICONS) ---
+  const particlesGroup = new THREE.Group();
+  const particles: { mesh: THREE.Mesh; speed: number; rotSpeed: { x: number; y: number } }[] = [];
+  const particleCount = 120;
+
+  for (let i = 0; i < particleCount; i++) {
+    const mesh = new THREE.Mesh(iconGeometry, iconMaterial);
     
-    // Random placement in a tunnel shape
     const angle = Math.random() * Math.PI * 2;
-    const radius = 3 + Math.random() * 10; // Keep center empty for camera
-    const z = -50 + Math.random() * 100; // Long tunnel
+    const radius = 8 + Math.random() * 25;
+    const z = -120 + Math.random() * 160; 
 
-    mesh.position.set(
-      Math.cos(angle) * radius,
-      Math.sin(angle) * radius,
-      z
-    );
+    mesh.position.set(Math.cos(angle) * radius, Math.sin(angle) * radius, z);
+    mesh.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
 
-    // Random rotation
-    mesh.rotation.x = Math.random() * Math.PI;
-    mesh.rotation.y = Math.random() * Math.PI;
-
-    // Random scale
-    const scale = Math.random() * 0.5 + 0.1;
+    const scale = Math.random() * 0.8 + 0.5;
     mesh.scale.set(scale, scale, scale);
 
-    meshGroup.add(mesh);
-  }
-  scene.add(meshGroup);
+    particlesGroup.add(mesh);
 
-  // --- MAIN STAR/CORE ---
-  // A central abstract object at the end
-  const coreGeo = new THREE.OctahedronGeometry(1, 0);
-  const coreMat = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true });
+    particles.push({
+      mesh,
+      speed: Math.random() * 0.05 + 0.02,
+      rotSpeed: {
+        x: (Math.random() - 0.5) * 0.005,
+        y: (Math.random() - 0.5) * 0.005
+      }
+    });
+  }
+  scene.add(particlesGroup);
+
+  // --- 5. THE HERO POLYGON ---
+  const coreGeo = new THREE.IcosahedronGeometry(10, 0);
+  const coreMat = new THREE.MeshStandardMaterial({ 
+    color: 0x111111, // Dark wireframe
+    wireframe: true, 
+    transparent: true, 
+    opacity: 0.1,
+    roughness: 0,
+    metalness: 1
+  });
   const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-  coreMesh.position.z = -60;
-  coreMesh.scale.set(10, 10, 10);
+  coreMesh.position.z = -50; 
   scene.add(coreMesh);
 
-
-  // --- ANIMATION LOOP ---
+  // --- 6. ANIMATION LOOP ---
   const clock = new THREE.Clock();
+  const flightSpeed = 0.08;
 
   const animate = () => {
     const time = clock.getElapsedTime();
-    
-    // Gentle rotation of the entire tunnel
-    meshGroup.rotation.z = time * 0.05;
-    coreMesh.rotation.y = time * 0.2;
-    coreMesh.rotation.x = time * 0.1;
 
-    // Mouse Parallax
-    const targetX = mouse.value.x * 0.5;
-    const targetY = mouse.value.y * 0.5;
-    
-    camera.position.x += (targetX - camera.position.x) * 0.05;
-    camera.position.y += (targetY - camera.position.y) * 0.05;
-    
-    // Look slightly ahead
-    camera.lookAt(0, 0, camera.position.z - 10);
+    // Mouse Parallax Logic
+    targetMouse.value.x += (mouse.value.x - targetMouse.value.x) * 0.05;
+    targetMouse.value.y += (mouse.value.y - targetMouse.value.y) * 0.05;
 
-    if (renderer) {
-      renderer.render(scene, camera);
+    camera.position.x = targetMouse.value.x * 3; 
+    camera.position.y = targetMouse.value.y * 3;
+    
+    camera.rotation.x = -targetMouse.value.y * 0.08;
+    camera.rotation.y = -targetMouse.value.x * 0.08;
+
+    // Global Rotation
+    particlesGroup.rotation.z = time * 0.03;
+    starSystem.rotation.z = time * 0.01;
+    
+    // Core Mesh follows camera Z with offset
+    coreMesh.position.z = camera.position.z - 70;
+    coreMesh.rotation.y = time * 0.05;
+    coreMesh.rotation.z = time * 0.02;
+
+    // Dynamic Recycling Bounds
+    const spawnZ = camera.position.z - 140;
+    const disappearZ = camera.position.z + 5;
+
+    // Treadmill Logic for Particles
+    particles.forEach(p => {
+      p.mesh.rotation.x += p.rotSpeed.x;
+      p.mesh.rotation.y += p.rotSpeed.y;
+      
+      // Move particle forward
+      p.mesh.position.z += flightSpeed;
+      
+      // Recycle
+      if (p.mesh.position.z > disappearZ) {
+        p.mesh.position.z = spawnZ; 
+      }
+    });
+
+    // Treadmill Logic for Stars
+    const positions = starGeometry.attributes.position.array as Float32Array;
+    for(let i = 0; i < starCount; i++) {
+        positions[i*3 + 2] += flightSpeed * 0.5;
+        if(positions[i*3 + 2] > disappearZ) {
+            positions[i*3 + 2] = spawnZ;
+        }
     }
+    starGeometry.attributes.position.needsUpdate = true;
+
+    if (renderer) renderer.render(scene, camera);
     animationFrameId = requestAnimationFrame(animate);
   };
   animate();
 
-  // --- RESIZE HANDLER ---
+  // --- RESIZE ---
   resizeHandler.value = () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
-    if (renderer) {
-      renderer.setSize(window.innerWidth, window.innerHeight);
-    }
+    if (renderer) renderer.setSize(window.innerWidth, window.innerHeight);
   };
   window.addEventListener('resize', resizeHandler.value);
 
-
-  // --- GSAP SCROLL LOGIC ---
+  // --- 7. GSAP SCROLL LOGIC ---
   ctx = gsap.context(() => {
-    // Create a timeline linked to the scroll of the entire container
-    // We want the scroll length to determine the Z travel
     const tl = gsap.timeline({
       scrollTrigger: {
-        trigger: scrollContainerRef.value,
+        trigger: containerRef.value,
         start: "top top",
         end: "bottom bottom",
-        scrub: 1.5, // Smooth scrubbing
-        // markers: true, // Remove in prod
+        scrub: 1.5,
       }
     });
 
-    // 1. Move Camera through the tunnel
+    // Move camera forward significantly during scroll
     tl.to(camera.position, {
-      z: -50,
-      ease: "none",
+      z: -60, // From 20 to -60
+      ease: "none"
     }, 0);
 
-    // 2. Rotate mesh group faster as we go
-    tl.to(meshGroup.rotation, {
-      z: Math.PI,
-      ease: "power2.inOut"
-    }, 0);
+    // Helper for directional text animations
+    const animateDirectional = (
+      elem: HTMLElement, 
+      direction: 'top' | 'bottom' | 'left' | 'right',
+      startTime: number,
+      endTime?: number
+    ) => {
+      const dist = 100; 
+      const initialVars: gsap.TweenVars = { 
+        autoAlpha: 0, 
+        filter: "blur(20px)", 
+        scale: 0.95 
+      };
 
+      if (direction === 'top') initialVars.y = -dist;
+      if (direction === 'bottom') initialVars.y = dist;
+      if (direction === 'left') initialVars.x = -dist;
+      if (direction === 'right') initialVars.x = dist;
 
-    // --- TEXT ANIMATIONS (Linked to same timeline or separate ScrollTriggers) ---
-    
-    // Setup initial states
-    const sections = [section1Ref.value, section2Ref.value, section3Ref.value, ctaRef.value];
-    sections.forEach(s => {
-      if(s) gsap.set(s, { opacity: 0, autoAlpha: 0 }); // autoAlpha handles visibility
-    });
+      gsap.set(elem, initialVars);
 
-    // Intro Title Fade Out
-    if (titleRef.value) {
-      gsap.to(titleRef.value, {
-        scrollTrigger: {
-          trigger: scrollContainerRef.value,
-          start: "top top",
-          end: "+=500",
-          scrub: true,
-        },
-        opacity: 0,
-        scale: 1.5,
-        filter: "blur(20px)",
-        y: -100
+      // Animation In
+      tl.to(elem, {
+          x: 0, y: 0, autoAlpha: 1, scale: 1, filter: "blur(0px)",
+          duration: 0.15, ease: "power3.out"
+      }, startTime);
+
+      // Animation Out
+      if (endTime) {
+          tl.to(elem, {
+              autoAlpha: 0, filter: "blur(20px)", scale: 0.95,
+              duration: 0.1, ease: "power2.in"
+          }, endTime);
+      }
+    };
+
+    // Hero Out
+    if(heroRef.value) {
+      gsap.to(heroRef.value, {
+          scrollTrigger: {
+              trigger: containerRef.value,
+              start: "top top",
+              end: "500px",
+              scrub: true
+          },
+          autoAlpha: 0, y: -50, filter: "blur(20px)",
       });
     }
 
-    // Section 1: HORS MARCHÉ (Appears at 15% scroll)
-    if (section1Ref.value) {
-      tl.fromTo(section1Ref.value, 
-        { autoAlpha: 0, z: 100, scale: 0.5, rotationY: 20 },
-        { autoAlpha: 1, z: 0, scale: 1, rotationY: 0, duration: 0.1, ease: "power2.out" },
-        0.15
-      ).to(section1Ref.value, 
-        { autoAlpha: 0, z: -100, scale: 1.5, filter: "blur(10px)", duration: 0.1 },
-        0.35
-      );
-    }
+    if (section1Ref.value) animateDirectional(section1Ref.value, 'top', 0.15, 0.35);
+    if (section2Ref.value) animateDirectional(section2Ref.value, 'bottom', 0.45, 0.65);
+    if (section3Ref.value) animateDirectional(section3Ref.value, 'left', 0.75, 0.90);
 
-    // Section 2: DIRECT / NO INTERMEDIARY (Appears at 45% scroll)
-    if (section2Ref.value) {
-      tl.fromTo(section2Ref.value,
-        { autoAlpha: 0, x: -100, rotationZ: -10 },
-        { autoAlpha: 1, x: 0, rotationZ: 0, duration: 0.1, ease: "back.out(1.7)" },
-        0.45
-      ).to(section2Ref.value,
-        { autoAlpha: 0, x: 100, filter: "blur(10px)", duration: 0.1 },
-        0.65
-      );
-    }
-
-    // Section 3: EFFICACITÉ (Appears at 75% scroll)
-    if (section3Ref.value) {
-      tl.fromTo(section3Ref.value,
-        { autoAlpha: 0, y: 100, scale: 0.8 },
-        { autoAlpha: 1, y: 0, scale: 1, duration: 0.1, ease: "power2.out" },
-        0.75
-      ).to(section3Ref.value,
-        { autoAlpha: 0, scale: 0.5, filter: "blur(20px)", duration: 0.1 },
-        0.90
-      );
-    }
-
-    // CTA: Final (Appears at 90% scroll)
+    // CTA
     if (ctaRef.value) {
-      tl.fromTo(ctaRef.value,
-        { autoAlpha: 0, scale: 0.5 },
-        { autoAlpha: 1, scale: 1, duration: 0.1, ease: "elastic.out(1, 0.5)" },
-        0.92
-      );
+       gsap.set(ctaRef.value, { autoAlpha: 0, x: 100, filter: "blur(20px)" });
+       tl.to(ctaRef.value, {
+           autoAlpha: 1, x: 0, filter: "blur(0px)",
+           duration: 0.15, ease: "power3.out"
+       }, 0.92);
     }
   });
 });
 
 onUnmounted(() => {
-  window.removeEventListener('mousemove', handleMouseMove);
-  if (resizeHandler.value) {
-    window.removeEventListener('resize', resizeHandler.value);
-  }
+  window.removeEventListener('mousemove', onMouseMove);
+  if (resizeHandler.value) window.removeEventListener('resize', resizeHandler.value);
   
   cancelAnimationFrame(animationFrameId);
   
-  if (renderer) {
-    renderer.dispose();
-  }
-  
-  if (ctx) ctx.revert(); // Kill all ScrollTriggers and GSAP animations created in context
+  if (renderer) renderer.dispose();
+  if (ctx) ctx.revert();
 });
 </script>
 
 <template>
-  <div ref="containerRef" class="bg-black relative">
+  <div ref="containerRef" class="relative w-full h-[700vh]">
     
-    <!-- SCROLL CONTAINER (The Height determines animation duration) -->
-    <div ref="scrollContainerRef" class="relative w-full h-[600vh]">
+    <!-- STICKY VIEWPORT -->
+    <div class="sticky top-0 left-0 w-full h-screen overflow-hidden">
       
-      <!-- STICKY VIEWPORT (Limits effects to this section) -->
-      <div class="sticky top-0 left-0 w-full h-screen overflow-hidden">
-        
-        <!-- 1. CANVAS BACKGROUND (Absolute within sticky container) -->
-        <canvas 
-          ref="canvasRef" 
-          class="absolute top-0 left-0 w-full h-full z-0 pointer-events-none"
-        ></canvas>
+      <!-- LOCAL BACKGROUNDS -->
+      <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#e5e5e5_100%)] z-0 pointer-events-none opacity-40"></div>
+      <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-[0.15] pointer-events-none z-0 mix-blend-multiply"></div>
 
-        <!-- 2. UI ELEMENTS (Logo, Navigation) -->
-        <!-- <nav class="absolute top-0 left-0 w-full p-8 flex justify-between items-center z-50 mix-blend-difference">
-          <div class="font-display font-bold text-2xl tracking-widest text-white">KΛLIVΛ</div>
-          <div class="hidden md:flex gap-8 text-xs font-bold uppercase tracking-widest text-white/70">
-            <span>Manifesto</span>
-            <span>Accès Membre</span>
-          </div>
-        </nav> -->
+      <!-- CANVAS -->
+      <canvas ref="canvasRef" class="absolute top-0 left-0 w-full h-full z-10 block"></canvas>
 
-        <!-- SCENE 0: INTRO -->
-        <div class="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center pointer-events-none perspective-text">
-          <div ref="titleRef" class="text-center relative">
-             <!-- <h2 class="text-blue-400 font-mono text-xs md:text-sm tracking-[0.5em] mb-4 uppercase animate-pulse">
-                L'immobilier réinventé
-             </h2> -->
-             <h1 class="font-display font-bold text-7xl md:text-9xl text-white tracking-tighter mix-blend-overlay">
-                pourquoi rejoindre <span class="font-dancuq">KALIVA</span> ?
-             </h1>
-             <div class="mt-12 flex flex-col items-center gap-2 opacity-50">
-               <span class="text-[10px] uppercase tracking-widest">Initialiser l'expérience</span>
-               <ChevronDown class="animate-bounce w-4 h-4 text-white" />
-             </div>
-          </div>
-        </div>
-
-        <!-- 4. CONTENT LAYERS (Absolute within sticky container, controlled by GSAP) -->
-        
-        <!-- SECTION 1: OFF MARKET -->
-        <div ref="section1Ref" class="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none z-20 invisible">
-          <div class="max-w-4xl text-center md:text-left md:flex items-center gap-12 px-6">
-             <div class="hidden md:block w-32 h-[1px] bg-white/30"></div>
-             <div>
-               <h2 class="font-display text-3xl md:text-8xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-500 mb-2">
-                 des biens<br/>hors marché
-               </h2>
-               <p class="font-manrope md:text-[32px] text-white max-w-md leading-relaxed backdrop-blur-sm p-4 border-l border-black/20">
-                 Découvrez en avant-première des biens exclusifs qui ne sont pas publiés sur les plateformes usuelles. Profitez d'un accès privilégié à un marché caché.
-               </p>
-             </div>
-          </div>
-        </div>
-
-        <!-- SECTION 2: NO INTERMEDIARY -->
-        <div ref="section2Ref" class="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none z-20 invisible">
-          <div class="max-w-4xl text-right flex flex-col items-end px-6">
-               <h2 class="font-display text-5xl md:text-8xl font-bold text-white mb-6 relative">
-                 <span class="absolute -top-8 right-0 text-sm font-mono text-gray tracking-widest">0% COMMISSION</span>
-                 aucun intermédiaire
-               </h2>
-               <p class="font-manrope md:text-[32px] text-gray-300 max-w-lg leading-relaxed">
-                 aucune commission ni frais d'agence. un simple abonnement annuel de CHF 2’500 TTC vous donne un accès libre et direct à tous les propriétaires.
- <!-- <span class='font-dancuq'>KALIVA</span>. <br/> -->
-                 <!-- <span class="text-white font-bold">Liberté absolue.</span> -->
-               </p>
-          </div>
-        </div>
-
-        <!-- SECTION 3: EFFICIENCY -->
-        <div ref="section3Ref" class="absolute top-0 left-0 w-full h-full flex items-center justify-center pointer-events-none z-20 invisible">
-           <div class="text-center px-6">
-              <div class="inline-block border border-blue-500/30 rounded-full px-6 py-2 mb-8 bg-blue-900/10 backdrop-blur-md">
-                <span class="text-blue-400 font-mono text-xs uppercase tracking-widest">algorithme de vérification</span>
-              </div>
-              <h2 class="font-display text-6xl md:text-9xl font-bold text-white mb-2 tracking-tight">
-                gain de temps et efficacité
-              </h2>
-              <p class="text-white/50 md:text-[32px] tracking-wide font-light">
-                chaque dossier est audité et complet. ne perdez plus de temps sur des biens déjà vendus ou mal renseignés : nous ne proposons que du concret.
-              </p>
-           </div>
-        </div>
-
-        <!-- CTA SECTION -->
-        <div ref="ctaRef" class="absolute top-0 left-0 w-full h-full flex flex-col items-center justify-center pointer-events-auto z-30 invisible">
-           <div class="relative group cursor-pointer">
-              <div class="absolute inset-0 bg-blue-600 rounded-full blur-[50px] opacity-20 group-hover:opacity-40 transition-opacity duration-500"></div>
-              <button class="relative bg-white text-black font-display font-bold text-xl md:text-2xl px-12 py-6 rounded-none hover:scale-105 transition-transform duration-300 flex items-center gap-4">
-                REJOINDRE LE CERCLE
-                <ArrowRight class="w-6 h-6" />
-              </button>
-           </div>
-           <p class="mt-8 text-white/30 text-xs font-mono tracking-widest">
-             membership only • switzerland
-           </p>
-        </div>
-        
-        <!-- Noise Overlay (Absolute within sticky container) -->
-        <div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-5 pointer-events-none z-40 mix-blend-overlay"></div>
-
+      <!-- HERO -->
+      <div ref="heroRef" class="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none text-center">
+         <div class="relative">
+            <h5 class="font-display font-bold text-6xl md:text-9xl text-black tracking-tighter mb-4 mix-blend-multiply opacity-90">
+              pourquoi rejoindre <span class="font-dancuq">KALIVA</span> ?
+            </h5>
+         </div>
       </div>
+
+      <!-- SECTION 1 -->
+      <div ref="section1Ref" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none invisible text-center px-4">
+          <h2 class="font-display text-5xl md:text-8xl text-black font-bold mb-6 tracking-tight leading-none">
+            des biens<br/><span class="text-black/40">hors marché</span>
+          </h2>
+          <div class="w-16 h-[1px] bg-black/20 mb-8"></div>
+          <p class="font-body text-black text-lg md:text-[32px] font-light leading-relaxed max-w-3xl">
+            découvrez en avant-première des biens exclusifs qui ne sont pas publiés sur les plateformes usuelles. profitez d'un accès privilégié à un marché caché.
+          </p>
+      </div>
+
+      <!-- SECTION 2 -->
+      <div ref="section2Ref" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none invisible text-center px-4">
+          <h2 class="font-display text-5xl md:text-8xl text-black font-bold mb-6 tracking-tight leading-none">
+            zero<br/><span class="text-black/40">intermédiaire</span>
+          </h2>
+          <div class="w-16 h-[1px] bg-black/20 mb-8"></div>
+          <p class="font-body text-black text-lg md:text-[32px] font-light leading-relaxed max-w-3xl">
+            aucune commission ni frais d'agence. un simple abonnement annuel de CHF 2’500 TTC vous donne un accès libre et direct à tous les propriétaires.
+          </p>
+      </div>
+
+      <!-- SECTION 3 -->
+      <div ref="section3Ref" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none invisible text-center px-4">
+          <div class="inline-block border border-black/10 rounded-full px-4 py-1 mb-8 backdrop-blur-md">
+              <span class="text-[15px] font-mono tracking-widest text-black">vérification certifiée</span>
+          </div>
+          <h2 class="font-display text-5xl md:text-8xl text-black font-bold mb-8 tracking-tight leading-none">
+            gain de temps<br/><span class="text-black/40">et efficacité</span>
+          </h2>
+          <p class="font-body text-black text-lg md:text-[32px] font-light max-w-3xl mx-auto">
+            chaque dossier est audité et complet. ne perdez plus de temps sur des biens déjà vendus ou mal renseignés : nous ne proposons que du concret.
+          </p>
+      </div>
+
+      <!-- CTA -->
+      <div ref="ctaRef" class="absolute inset-0 flex items-center justify-center z-40 pointer-events-auto invisible">
+         <div class="group cursor-pointer relative">
+            <div class="absolute -inset-4 bg-black/5 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
+            
+            <NuxtLink to="/signup">
+              <GsapButton
+                variant="outlined"
+                class="!rounded-full md:h-16 px-10 md:!text-3xl !border border-black bg-black text-white hover:bg-transparent hover:text-black transition-colors duration-300"
+                type="submit"
+              >
+                rejoindre <span class="font-dancuq">KALIVA</span>
+              </GsapButton>
+            </NuxtLink>
+            
+            <div class="mt-8 text-center">
+               <p class="text-[15px] font-mono tracking-[0.3em] text-black">
+                 <span class="font-dancuq font-bold">KALIVA</span> l'immobilier autrement.
+               </p>
+            </div>
+         </div>
+      </div>
+
     </div>
   </div>
 </template>
 
 <style scoped>
-/* Add any specific styles if needed, though Tailwind handles most */
-.perspective-text {
-  perspective: 1000px;
-}
+/* Les polices doivent être importées dans le projet (Google Fonts ou local) */
+/* Exemple: .font-display { font-family: 'Syne', sans-serif; } */
+/* Exemple: .font-serif { font-family: 'Playfair Display', serif; } */
+/* Exemple: .font-body { font-family: 'Manrope', sans-serif; } */
 </style>

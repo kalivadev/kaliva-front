@@ -98,6 +98,8 @@ interface _GlobalComponents {
     'CounterMarquee': typeof import("../../app/components/homepage/counter/Marquee.vue")['default']
     'CounterParallaxText': typeof import("../../app/components/homepage/counter/ParallaxText.vue")['default']
     'CounterStatBlock': typeof import("../../app/components/homepage/counter/StatBlock.vue")['default']
+    'CounterStatBlock2': typeof import("../../app/components/homepage/counter/StatBlock2.vue")['default']
+    'CounterStatsSection': typeof import("../../app/components/homepage/counter/StatsSection.vue")['default']
     'AnimatedContent': typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']
     'BlobCursor': typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']
     'BlurText': typeof import("../../app/components/BlurText/BlurText.vue")['default']
@@ -293,6 +295,8 @@ interface _GlobalComponents {
     'LazyCounterMarquee': LazyComponent<typeof import("../../app/components/homepage/counter/Marquee.vue")['default']>
     'LazyCounterParallaxText': LazyComponent<typeof import("../../app/components/homepage/counter/ParallaxText.vue")['default']>
     'LazyCounterStatBlock': LazyComponent<typeof import("../../app/components/homepage/counter/StatBlock.vue")['default']>
+    'LazyCounterStatBlock2': LazyComponent<typeof import("../../app/components/homepage/counter/StatBlock2.vue")['default']>
+    'LazyCounterStatsSection': LazyComponent<typeof import("../../app/components/homepage/counter/StatsSection.vue")['default']>
     'LazyAnimatedContent': LazyComponent<typeof import("../../app/components/AnimatedContent/AnimatedContent.vue")['default']>
     'LazyBlobCursor': LazyComponent<typeof import("../../app/components/BlobCursor/BlobCursor.vue")['default']>
     'LazyBlurText': LazyComponent<typeof import("../../app/components/BlurText/BlurText.vue")['default']>

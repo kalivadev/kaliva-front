@@ -51,8 +51,8 @@ onUnmounted(() => {
         <StatBlock 
           :value="98" 
           suffix="%" 
-          label="Performance" 
-          subLabel="Taux de validation des transactions."
+          label="performance" 
+          subLabel="taux de validation des transactions."
           align="left"
           :delay="0.2"
           :parallaxX="mouseX"
@@ -61,12 +61,12 @@ onUnmounted(() => {
         />
       </div>
 
-      <div class="pointer-events-auto">
+      <div class="pointer-events-auto font-syne font-bold">
          <StatBlock 
           :value="24" 
           suffix="h" 
-          label="Rapidité" 
-          subLabel="Délai moyen de traitement global."
+          label="rapidité" 
+          subLabel="délai moyen de traitement global."
           align="center"
           :delay="0.4"
           :parallaxX="mouseX"
@@ -80,8 +80,8 @@ onUnmounted(() => {
         <StatBlock 
           :value="100" 
           suffix="%" 
-          label="Fiabilité" 
-          subLabel="Transactions entièrement sécurisées."
+          label="fiabilité" 
+          subLabel="transactions entièrement sécurisées."
           align="right"
           :delay="0.6"
           :parallaxX="mouseX"

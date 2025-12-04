@@ -61,7 +61,7 @@ onMounted(() => {
         />
 
         <!-- Label -->
-        <h4 class="font-sans text-[10px] md:text-xs uppercase tracking-[0.2em] mb-1 text-gray-500 font-bold">
+        <h4 class="font-sans text-[10px] md:text-xs tracking-[0.2em] mb-1 text-gray-500 font-bold">
           {{ label }}
         </h4>
 
@@ -82,7 +82,7 @@ onMounted(() => {
 
         <!-- Description -->
         <p 
-          class="font-sans text-xs md:text-sm max-w-[200px] mt-2 font-medium text-gray-800 opacity-0 translate-y-2 transition-all duration-700"
+          class="font-sans text-xs md:text-sm mt-2 font-medium text-gray-800 opacity-0 translate-y-2 transition-all duration-700"
           :class="{ '!opacity-100 !translate-y-0': isVisible }"
           :style="{ transitionDelay: `${delay + 0.8}s` }"
         >

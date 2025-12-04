@@ -9,6 +9,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Syne';
+  src: url('/fonts/Syne.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 @custom-variant dark (&:is(.dark *));
 
 @utility container {
@@ -128,6 +136,7 @@
     --font-secondary: "Quicksand", sans-serif;
     --font-tertiary: "DM Sans";
     --font-dancuq: "Dancuq", sans-serif;
+    --font-syne: "Syne", sans-serif;
 
     @keyframes rotate-y {
         from {

@@ -98,6 +98,8 @@ export const CounterLogoSVG: typeof import("../app/components/homepage/counter/L
 export const CounterMarquee: typeof import("../app/components/homepage/counter/Marquee.vue")['default']
 export const CounterParallaxText: typeof import("../app/components/homepage/counter/ParallaxText.vue")['default']
 export const CounterStatBlock: typeof import("../app/components/homepage/counter/StatBlock.vue")['default']
+export const CounterStatBlock2: typeof import("../app/components/homepage/counter/StatBlock2.vue")['default']
+export const CounterStatsSection: typeof import("../app/components/homepage/counter/StatsSection.vue")['default']
 export const AnimatedContent: typeof import("../app/components/AnimatedContent/AnimatedContent.vue")['default']
 export const BlobCursor: typeof import("../app/components/BlobCursor/BlobCursor.vue")['default']
 export const BlurText: typeof import("../app/components/BlurText/BlurText.vue")['default']
@@ -293,6 +295,8 @@ export const LazyCounterLogoSVG: LazyComponent<typeof import("../app/components/
 export const LazyCounterMarquee: LazyComponent<typeof import("../app/components/homepage/counter/Marquee.vue")['default']>
 export const LazyCounterParallaxText: LazyComponent<typeof import("../app/components/homepage/counter/ParallaxText.vue")['default']>
 export const LazyCounterStatBlock: LazyComponent<typeof import("../app/components/homepage/counter/StatBlock.vue")['default']>
+export const LazyCounterStatBlock2: LazyComponent<typeof import("../app/components/homepage/counter/StatBlock2.vue")['default']>
+export const LazyCounterStatsSection: LazyComponent<typeof import("../app/components/homepage/counter/StatsSection.vue")['default']>
 export const LazyAnimatedContent: LazyComponent<typeof import("../app/components/AnimatedContent/AnimatedContent.vue")['default']>
 export const LazyBlobCursor: LazyComponent<typeof import("../app/components/BlobCursor/BlobCursor.vue")['default']>
 export const LazyBlurText: LazyComponent<typeof import("../app/components/BlurText/BlurText.vue")['default']>
