@@ -69,9 +69,12 @@ interface _GlobalComponents {
     'Textarea': typeof import("../../app/components/ui/textarea/index")['Textarea']
     'ComponentsWrapper': typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']
     'CounterAnimation': typeof import("../../app/components/homepage/CounterAnimation.vue")['default']
+    'CustomCursor': typeof import("../../app/components/homepage/CustomCursor.vue")['default']
     'FAQs': typeof import("../../app/components/homepage/FAQs.vue")['default']
     'FAQs2': typeof import("../../app/components/homepage/FAQs2.vue")['default']
     'Footer': typeof import("../../app/components/homepage/Footer.vue")['default']
+    'GradualBlur': typeof import("../../app/components/homepage/GradualBlur.vue")['default']
+    'NoiseOverlay': typeof import("../../app/components/homepage/NoiseOverlay.vue")['default']
     'ProcessCard': typeof import("../../app/components/homepage/ProcessCard.vue")['default']
     'RotatingFive': typeof import("../../app/components/homepage/RotatingFive.vue")['default']
     'Section1 copy': typeof import("../../app/components/homepage/Section1 copy.vue")['default']
@@ -266,9 +269,12 @@ interface _GlobalComponents {
     'LazyTextarea': LazyComponent<typeof import("../../app/components/ui/textarea/index")['Textarea']>
     'LazyComponentsWrapper': LazyComponent<typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']>
     'LazyCounterAnimation': LazyComponent<typeof import("../../app/components/homepage/CounterAnimation.vue")['default']>
+    'LazyCustomCursor': LazyComponent<typeof import("../../app/components/homepage/CustomCursor.vue")['default']>
     'LazyFAQs': LazyComponent<typeof import("../../app/components/homepage/FAQs.vue")['default']>
     'LazyFAQs2': LazyComponent<typeof import("../../app/components/homepage/FAQs2.vue")['default']>
     'LazyFooter': LazyComponent<typeof import("../../app/components/homepage/Footer.vue")['default']>
+    'LazyGradualBlur': LazyComponent<typeof import("../../app/components/homepage/GradualBlur.vue")['default']>
+    'LazyNoiseOverlay': LazyComponent<typeof import("../../app/components/homepage/NoiseOverlay.vue")['default']>
     'LazyProcessCard': LazyComponent<typeof import("../../app/components/homepage/ProcessCard.vue")['default']>
     'LazyRotatingFive': LazyComponent<typeof import("../../app/components/homepage/RotatingFive.vue")['default']>
     'LazySection1 copy': LazyComponent<typeof import("../../app/components/homepage/Section1 copy.vue")['default']>
