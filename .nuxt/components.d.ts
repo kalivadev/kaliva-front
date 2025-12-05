@@ -74,6 +74,7 @@ export const FAQs: typeof import("../app/components/homepage/FAQs.vue")['default
 export const FAQs2: typeof import("../app/components/homepage/FAQs2.vue")['default']
 export const Footer: typeof import("../app/components/homepage/Footer.vue")['default']
 export const GradualBlur: typeof import("../app/components/homepage/GradualBlur.vue")['default']
+export const MagneticButton: typeof import("../app/components/homepage/MagneticButton.vue")['default']
 export const NoiseOverlay: typeof import("../app/components/homepage/NoiseOverlay.vue")['default']
 export const ProcessCard: typeof import("../app/components/homepage/ProcessCard.vue")['default']
 export const RotatingFive: typeof import("../app/components/homepage/RotatingFive.vue")['default']
@@ -81,6 +82,7 @@ export const Section1 copy: typeof import("../app/components/homepage/Section1 c
 export const Section1: typeof import("../app/components/homepage/Section1.vue")['default']
 export const Section10: typeof import("../app/components/homepage/Section10.vue")['default']
 export const Section11: typeof import("../app/components/homepage/Section11.vue")['default']
+export const Section11Item: typeof import("../app/components/homepage/Section11Item.vue")['default']
 export const Section12: typeof import("../app/components/homepage/Section12.vue")['default']
 export const Section2: typeof import("../app/components/homepage/Section2.vue")['default']
 export const Section3: typeof import("../app/components/homepage/Section3.vue")['default']
@@ -274,6 +276,7 @@ export const LazyFAQs: LazyComponent<typeof import("../app/components/homepage/F
 export const LazyFAQs2: LazyComponent<typeof import("../app/components/homepage/FAQs2.vue")['default']>
 export const LazyFooter: LazyComponent<typeof import("../app/components/homepage/Footer.vue")['default']>
 export const LazyGradualBlur: LazyComponent<typeof import("../app/components/homepage/GradualBlur.vue")['default']>
+export const LazyMagneticButton: LazyComponent<typeof import("../app/components/homepage/MagneticButton.vue")['default']>
 export const LazyNoiseOverlay: LazyComponent<typeof import("../app/components/homepage/NoiseOverlay.vue")['default']>
 export const LazyProcessCard: LazyComponent<typeof import("../app/components/homepage/ProcessCard.vue")['default']>
 export const LazyRotatingFive: LazyComponent<typeof import("../app/components/homepage/RotatingFive.vue")['default']>
@@ -281,6 +284,7 @@ export const LazySection1 copy: LazyComponent<typeof import("../app/components/h
 export const LazySection1: LazyComponent<typeof import("../app/components/homepage/Section1.vue")['default']>
 export const LazySection10: LazyComponent<typeof import("../app/components/homepage/Section10.vue")['default']>
 export const LazySection11: LazyComponent<typeof import("../app/components/homepage/Section11.vue")['default']>
+export const LazySection11Item: LazyComponent<typeof import("../app/components/homepage/Section11Item.vue")['default']>
 export const LazySection12: LazyComponent<typeof import("../app/components/homepage/Section12.vue")['default']>
 export const LazySection2: LazyComponent<typeof import("../app/components/homepage/Section2.vue")['default']>
 export const LazySection3: LazyComponent<typeof import("../app/components/homepage/Section3.vue")['default']>

@@ -1,16 +1,11 @@
 <template>
-  <section data-overlap-previous="" class="md:mt-[40svh]"></section>
-
-  <section
-    ref="containerRef"
-    data-overlap-previous=""
-    class="section is-branding font-secondary md:mt-[-40svh] z-0 flex flex-col items-center justify-center relative overflow-clip"
-  >
-    <!-- LightRays en Background -->
-    <div class="absolute inset-0 -z-10 pointer-events-none bg-black">
+  <section ref="containerRef" class="relative w-full h-screen overflow-hidden font-medium bg-black opacity-0">
+    
+    <!-- LightRays en Background (Preserved) -->
+    <div class="absolute inset-0 z-0 pointer-events-none">
       <LightRays
         rays-origin="top-center"
-        rays-color="#00ffff"
+        rays-color="#ffffff"
         :rays-speed="1.6"
         :light-spread="2"
         :ray-length="2"
@@ -18,113 +13,114 @@
         :mouse-influence="0"
         :noise-amount="0"
         :distortion="0"
+        :saturation="2"
         class-name="custom-rays w-full h-full"
       />
     </div>
 
-    <div class="branding-block flex flex-col relative h-[160px] md:h-[200svh]">
-      <div class="branding-bg-wrap flex flex-col justify-center items-center w-screen md:h-[550px] md:sticky top-0">
-
-        <!-- The Card (branding-head) -->
-        <!-- Changed bg-white to bg-[#050505] to maintain the dark design of the concept -->
-        <div
-          class="branding-head mx-auto flex flex-col items-center absolute top-0 bg-white w-full py-10 md:py-0 md:h-screen z-10 border border-white/10 rounded-3xl overflow-hidden cursor-none"
-          style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);"
-        >
-          
-          <!-- --- CONCEPT CONTENT (Inside the Card) --- -->
-
-          <!-- 1. Grain Overlay -->
-          <div class="absolute inset-0 z-50 pointer-events-none opacity-[0.07] mix-blend-overlay"
-            :style="{ backgroundImage: `url('data:image/svg+xml,%3Csvg viewBox=\'0 0 200 200\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noiseFilter\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.65\' numOctaves=\'3\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noiseFilter)\'/%3E%3C/svg%3E')` }" 
-          />
-
-          <!-- 2. The Dynamic Spotlight (The "Lantern") -->
-          <!-- Changed fixed to absolute so it stays within the card -->
-          <div ref="cursorRef"
-            class="absolute top-0 left-0 w-[600px] h-[600px] pointer-events-none z-0 rounded-full mix-blend-screen -translate-x-1/2 -translate-y-1/2 will-change-transform"
-            style="background: radial-gradient(circle, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.01) 40%, rgba(0,0,0,0) 70%); backdrop-filter: blur(2px);">
-          </div>
-
-          <!-- 3. Small "Cursor" Dot -->
-          <div ref="dotRef"
-            class="absolute top-0 left-0 w-2 h-2 bg-[#D4AF37] rounded-full z-[60] pointer-events-none -translate-x-1/2 -translate-y-1/2 mix-blend-difference">
-          </div>
-
-          <!-- 4. Architectural Grid Lines -->
-          <div class="absolute inset-0 flex justify-between px-[10%] pointer-events-none z-0">
-            <div class="grid-line w-[1px] h-full bg-[#333333] origin-top scale-y-0 opacity-0" />
-            <div class="grid-line w-[1px] h-full bg-[#333333] origin-bottom scale-y-0 opacity-0" />
-            <div class="grid-line w-[1px] h-full bg-[#333333] origin-top scale-y-0 opacity-0" />
-          </div>
-
-          <!-- Content Layers -->
-          <div class="relative z-10 container mx-auto px-6 h-full flex flex-col items-center justify-center perspective-[1000px]">
-
-            <!-- Top Label -->
-            <div class="detail-fade mb-12 flex flex-col items-center gap-2">
-              <span class="md:text-[20px] tracking-[0.4em] text-black">cercle privé</span>
-              <div class="w-[1px] h-8 bg-gradient-to-b from-[#333333] to-transparent"></div>
-            </div>
-
-            <!-- Main Headline -->
-            <h2 ref="heroTextRef"
-              class="relative text-3xl md:text-[95px] font-bold text-center leading-[0.9] text-black">
-
-              <!-- Line 1 -->
-              <div class="overflow-hidden flex justify-center gap-[0.5vw]">
-                <span v-for="(char, i) in 'les meilleures opportunités'.split('')" :key="i" class="char-mask block transform-gpu">{{ char }}</span>
-              </div>
-
-              <!-- Line 2 - The Hook -->
-              <div class="relative mt-2 md:mt-6">
-
-                <div class="overflow-hidden p-2">
-                  <span class="hero-invisible block italic text-black bg-clip-text bg-gradient-to-b from-white via-white/80 to-white/20 drop-shadow-[0_0_35px_rgba(255,255,255,0.3)]">
-                    sont invisibles.
-                  </span>
-                </div>
-              </div>
-
-            </h2>
-
-            <!-- Description & CTA -->
-            <div class="mt-16 md:mt-24 flex flex-col items-center gap-10">
-              <p class="detail-fade text-center text-sm md:text-[32px] text-black leading-relaxed">
-                <span class="font-dancuq">KALIVA</span> est le cercle privé qui vous donne accès au <br /> marché immobilier caché.
-              </p>
-
-              <div class="detail-fade">
-                <NuxtLink to="/signup">
-                  <GsapButton variant="outlined"
-                        class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
-                        type="submit">
-                    rejoindre <strong class="font-dancuq">KALIVA</strong>
-                  </GsapButton >
-                </NuxtLink>
-              </div>
-            </div>
-
-            <!-- Decorator Coordinates -->
-            <!-- <div class="absolute bottom-10 left-10 detail-fade hidden md:block">
-              <p class="font-mono text-[9px] text-white/30">
-                48.8566° N<br />2.3522° E
-              </p>
-            </div>
-            <div class="absolute bottom-10 right-10 detail-fade hidden md:block">
-              <p class="font-mono text-[9px] text-white/30 text-right">
-                STATUS: OFF-MARKET<br />SECURE CONNECTION
-              </p>
-            </div> -->
-
-          </div>
-          
+    <!-- --- SECTION 1: THE HOOK (Dark) --- -->
+    <div 
+      ref="introSectionRef"
+      class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white overflow-hidden"
+      style="background: radial-gradient(circle at 50% 40%, rgba(42,42,42,0.5) 0%, rgba(0,0,0,0.8) 70%);"
+    >
+      <!-- Content Wrapper (Target for Exit Animation) -->
+      <div 
+        ref="textWrapperRef"
+        class="relative z-10 px-6 md:px-20 text-center max-w-7xl mx-auto will-change-transform"
+      >
+        <!-- Line 1 -->
+        <div ref="titleLine1Ref" class="flex flex-wrap justify-center gap-[0.05em] text-3xl md:text-6xl tracking-tight leading-none mb-4 md:mb-6 text-white/90 lowercase font-light">
+          <span v-for="(char, i) in 'les meilleures opportunités'.split('')" :key="i" class="inline-block overflow-hidden py-4">
+            <span class="char-reveal block transform-gpu will-change-transform min-w-[0.2em]">{{ char === ' ' ? '\u00A0' : char }}</span>
+          </span>
         </div>
-
+        
+        <!-- Line 2 -->
+        <div ref="titleLine2Ref" class="relative">
+           <h2 class="text-4xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-transparent opacity-90 lowercase">
+             sont invisibles.
+           </h2>
+           <!-- Glow reflection -->
+           <div class="absolute inset-0 blur-3xl bg-white/5 -z-10 rounded-full scale-y-50 opacity-30" />
+        </div>
       </div>
     </div>
 
-    <div class="g_section-overlay" style="opacity: 0.3687;"></div>
+    <!-- --- SECTION 2: THE REVEAL (White Card) --- -->
+    <div 
+      ref="cardSectionRef"
+      class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden shadow-[0_-50px_100px_rgba(0,0,0,0.8)] origin-bottom will-change-transform"
+    >
+      <!-- Card Internals Container -->
+      <div ref="cardRef" class="relative w-full h-full overflow-hidden">
+        
+        <!-- Noise Texture -->
+        <div 
+          class="absolute inset-0 z-50 pointer-events-none opacity-[0.12] mix-blend-overlay"
+          :style="{ backgroundImage: `url('${noiseSvg}')` }" 
+        />
+
+
+
+        <!-- Grid Decor -->
+        <div class="absolute inset-0 flex justify-between px-[15%] pointer-events-none opacity-[0.03] z-0">
+           <div class="w-[1px] h-full bg-black" />
+           <div class="w-[1px] h-full bg-black" />
+        </div>
+
+        <!-- Content Wrapper -->
+        <div class="relative z-20 h-full flex flex-col items-center justify-center text-center px-6 md:px-12">
+          
+          <!-- Top Label -->
+          <div ref="labelRef" class="mb-12 flex flex-col items-center gap-4 opacity-0 will-change-transform">
+            <span class="text-xs tracking-[0.3em] font-semibold text-neutral-500 lowercase">
+              cercle privé
+            </span>
+            <div class="w-[1px] h-12 bg-neutral-200"></div>
+          </div>
+
+          <!-- The Explanation - Char by Char Splitting Logic -->
+          <div ref="brandTextContainerRef" class="max-w-5xl mx-auto mb-20 flex flex-wrap justify-center leading-[1.1]">
+            
+            <!-- "kaliva" branded word block -->
+            <div class="relative inline-block whitespace-nowrap mr-[0.25em]">
+              <!-- Text -->
+              <span v-for="(word, i) in 'KALIVA'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.25em] py-2 font-dancuq">
+                <span v-for="(char, j) in word.split('')" :key="j" class="inline-block overflow-hidden align-bottom">
+                   <span class="char-reveal-2 block transform-gpu will-change-transform font-bold text-3xl md:text-6xl text-black">
+                     {{ char }}
+                   </span>
+                </span>
+              </span>
+              <!-- Underline -->
+              <span ref="underlineRef" class="absolute bottom-1 left-0 w-full h-[3px] bg-black/5 rounded-full origin-left"></span>
+            </div>
+
+            <!-- Rest of the sentence -->
+             <span v-for="(word, i) in 'est le cercle privé qui vous donne accès au marché immobilier caché.'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.25em] py-2">
+                <span v-for="(char, j) in word.split('')" :key="j" class="inline-block overflow-hidden align-bottom">
+                   <span class="char-reveal-2 block transform-gpu will-change-transform text-2xl md:text-5xl text-neutral-800">
+                     {{ char }}
+                   </span>
+                </span>
+              </span>
+          </div>
+
+          <!-- CTA -->
+          <div ref="ctaRef" class="relative z-30 opacity-0 will-change-transform">
+             <MagneticButton 
+               variant="solid" 
+               class="md:scale-110 !bg-gradient-to-b !from-[#333333] !to-black !text-white !border !border-white/10 hover:!opacity-95 shadow-2xl !font-bold !tracking-widest lowercase"
+             >
+                rejoindre kaliva
+             </MagneticButton>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
   </section>
 </template>
 
@@ -132,186 +128,182 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { useWindowSize } from '@vueuse/core';
-import MagneticButton from '~/components/common/MagneticButton.vue';
+import MagneticButton from './MagneticButton.vue';
 import LightRays from '../LightRays/LightRays.vue';
-import GsapButton from "~/components/common/GsapButton.vue";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const containerRef = ref<HTMLElement | null>(null);
-const cursorRef = ref<HTMLElement | null>(null);
-const dotRef = ref<HTMLElement | null>(null);
-const heroTextRef = ref<HTMLElement | null>(null);
+const introSectionRef = ref<HTMLElement | null>(null);
+const cardSectionRef = ref<HTMLElement | null>(null);
+const cardRef = ref<HTMLElement | null>(null);
+const textWrapperRef = ref<HTMLElement | null>(null);
+const titleLine1Ref = ref<HTMLElement | null>(null);
+const titleLine2Ref = ref<HTMLElement | null>(null);
 
-// Mouse tracking
-const mouse = { x: 0, y: 0 };
-const delayedMouse = { x: 0, y: 0 };
+const labelRef = ref<HTMLElement | null>(null);
+const brandTextContainerRef = ref<HTMLElement | null>(null);
+const underlineRef = ref<HTMLElement | null>(null);
+const ctaRef = ref<HTMLElement | null>(null);
 
-// Helper for smooth movement
+const mouse = ref({ x: 0, y: 0 });
+const delayedMouse = ref({ x: 0, y: 0 });
+const rafId = ref<number | null>(null);
+
+const noiseSvg = `data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E`;
+
 const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
 
-// Handle mouse move
-const manageMouseMove = (e: MouseEvent) => {
-  const { clientX, clientY } = e;
-  
-  // Update mouse coordinates relative to viewport (for the logic)
-  mouse.x = clientX;
-  mouse.y = clientY;
-
-  // For the dot (absolute inside card), we need to adjust if the card is transformed?
-  // Actually, if the card is fixed/sticky, clientX/Y might need adjustment relative to the card's bounding box
-  // BUT, since the card is 'fixed' or 'sticky' and fills the screen mostly, let's try using client coordinates first.
-  // If the card has `position: absolute` inside the sticky container, we might need to map coordinates.
-  // However, for simplicity and performance, let's assume the card covers the view or we use a simple offset if needed.
-  // Since the card is `absolute top-0` inside a `sticky` container, it should align with the viewport when sticky.
-  
-  // We'll update the dot position directly here if we want instant response, 
-  // but let's do it in the loop for consistency with the spotlight.
+const handleMouseMove = (e: MouseEvent) => {
+  mouse.value = { x: e.clientX, y: e.clientY };
 };
 
-let animationFrameId: number;
+const animateLoop = () => {
+  delayedMouse.value = {
+    x: lerp(delayedMouse.value.x, mouse.value.x, 0.075),
+    y: lerp(delayedMouse.value.y, mouse.value.y, 0.075)
+  };
 
-const moveCircle = () => {
-  delayedMouse.x = lerp(delayedMouse.x, mouse.x, 0.075);
-  delayedMouse.y = lerp(delayedMouse.y, mouse.y, 0.075);
 
-  // We need to calculate the position relative to the card if the card is not full screen fixed.
-  // But the card is inside a sticky container.
-  // Let's get the card's bounding rect to be precise.
-  const card = document.querySelector('.branding-head');
-  if (card) {
-    const rect = card.getBoundingClientRect();
-    const relativeX = delayedMouse.x - rect.left;
-    const relativeY = delayedMouse.y - rect.top;
+
+  // 2. Parallax for Intro Text
+  if (textWrapperRef.value) {
+    const xOffset = (window.innerWidth / 2 - delayedMouse.value.x) / 60;
+    const yOffset = (window.innerHeight / 2 - delayedMouse.value.y) / 60;
     
-    const dotRelativeX = mouse.x - rect.left;
-    const dotRelativeY = mouse.y - rect.top;
-
-    if (cursorRef.value) {
-      gsap.set(cursorRef.value, {
-        x: relativeX,
-        y: relativeY
-      });
-    }
-    
-    if (dotRef.value) {
-      gsap.set(dotRef.value, {
-        x: dotRelativeX,
-        y: dotRelativeY
-      });
-    }
-  }
-
-  if (heroTextRef.value) {
-    const rotateX = (window.innerHeight / 2 - delayedMouse.y) / 200;
-    const rotateY = (window.innerWidth / 2 - delayedMouse.x) / 200;
-    gsap.set(heroTextRef.value, {
-      rotationX: rotateX,
-      rotationY: rotateY,
+    gsap.set(textWrapperRef.value, {
+      x: xOffset,
+      y: yOffset
     });
   }
 
-  animationFrameId = window.requestAnimationFrame(moveCircle);
-};
-
-// Section Overlap Logic (from original file)
-const initSectionOverlap = () => {
-  gsap.utils.toArray("[data-overlap-previous]").forEach((e: any) => {
-    const t = e.previousElementSibling;
-    if (!t) return;
-    const r = document.createElement("div");
-    r.className = "g_section-overlay";
-    t.appendChild(r);
-    const o = () => window.innerHeight / 4;
-    const a = gsap.timeline({
-      scrollTrigger: {
-        trigger: e,
-        start: "top bottom",
-        end: "top top",
-        scrub: true,
-        onRefresh: (self) => {
-          self.end = `bottom+=${o()}px top`;
-        },
-      },
-    });
-    a.to(t, { y: () => o(), rotate: 0.001, ease: "none" }, 0);
-    a.to(r, { opacity: 0.5, ease: "none" }, 0);
-    
-    ScrollTrigger.create({
-      trigger: e,
-      start: "top bottom",
-      end: "top top",
-      onEnter: () => { gsap.set(e, { zIndex: 1 }); gsap.set(t, { zIndex: 0 }); },
-      onLeaveBack: () => { gsap.set(e, { zIndex: "auto" }); gsap.set(t, { zIndex: "auto" }); },
-    });
-  });
+  rafId.value = requestAnimationFrame(animateLoop);
 };
 
 onMounted(() => {
-  window.addEventListener("mousemove", manageMouseMove);
-  moveCircle();
+  window.addEventListener('mousemove', handleMouseMove);
+  animateLoop();
 
-  const mm = gsap.matchMedia();
-
-  mm.add("(min-width: 768px)", () => {
-    // Card Scaling Animation
-    gsap.timeline({
-      scrollTrigger: {
-        trigger: '.section.is-branding',
-        start: "top top",
-        end: "80% bottom",
-        scrub: 1,
-      },
-    })
-    .fromTo(".branding-head", { scale: 0.55 }, { scale: 1 });
-
-    initSectionOverlap();
-  });
-
-  // Internal Content Animations (Entrance)
   const ctx = gsap.context(() => {
-    const tl = gsap.timeline({
+      
+    // 0. Initial Setup
+    gsap.set(textWrapperRef.value, { opacity: 1, y: 0, filter: 'blur(0px)' });
+    
+    // 1. INTRO LOAD ANIMATION (Triggered when section enters view)
+    const loadTl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.value,
-        start: "top center",
-        end: "bottom bottom",
+        start: "top 60%", // Starts when the top of the section is 60% down the viewport
+        end: "bottom center",
         toggleActions: "play none none reverse"
       }
     });
-
-    // 1. Reveal Background Elements
-    tl.to(".grid-line", { scaleY: 1, opacity: 0.1, duration: 1.5, stagger: 0.1, ease: "power3.inOut" });
-
-    // 2. Kinetic Text Reveal
-    tl.fromTo(".char-mask", 
-      { y: "110%", rotation: 5 },
-      { y: "0%", rotation: 0, duration: 1.2, stagger: 0.05, ease: "power4.out" },
-      "-=1.0"
-    );
-
-    // 3. The "Invisibles" special reveal
-    tl.fromTo(".hero-invisible", 
-      { opacity: 0, scale: 0.9, filter: "blur(20px)" },
-      { opacity: 1, scale: 1, filter: "blur(0px)", duration: 2, ease: "slow(0.7, 0.7, false)" },
-      "-=1"
-    );
     
-    // 4. Reveal details
-    tl.from(".detail-fade", {
-      opacity: 0,
-      y: 20,
-      duration: 1,
-      stagger: 0.2,
-      ease: "power2.out"
-    }, "-=1.5");
+    // Split text logic for Line 1
+    const chars = titleLine1Ref.value?.querySelectorAll('.char-reveal');
+    
+    if (containerRef.value) {
+        loadTl.to(containerRef.value, { opacity: 1, duration: 1 });
+    }
 
-  }, containerRef.value);
+    if (chars) {
+        loadTl.fromTo(chars, 
+            { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+            { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', duration: 1.4, stagger: 0.03, ease: "power4.out" },
+            "<" // start with container fade
+        );
+    }
+    
+    if (titleLine2Ref.value) {
+        loadTl.fromTo(titleLine2Ref.value,
+            { opacity: 0, scale: 0.95, filter: 'blur(20px)' },
+            { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 2.5, ease: "power2.out" },
+            "-=1.2"
+        );
+    }
+
+    // 2. REVEAL ANIMATION (Content inside Card)
+    const revealTl = gsap.timeline({ paused: true });
+    const charElements2 = brandTextContainerRef.value?.querySelectorAll('.char-reveal-2');
+    
+    if (labelRef.value) {
+        revealTl.fromTo(labelRef.value,
+          { y: 20, opacity: 0, letterSpacing: '0.5em' },
+          { y: 0, opacity: 1, letterSpacing: '0.3em', duration: 0.8, ease: "power3.out" }
+        );
+    }
+
+    if (charElements2) {
+        revealTl.fromTo(charElements2,
+          { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+          { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.02, duration: 1.2, ease: "power4.out" },
+          "-=0.6"
+        );
+    }
+
+    if (underlineRef.value) {
+        revealTl.fromTo(underlineRef.value,
+          { scaleX: 0, opacity: 0 },
+          { scaleX: 1, opacity: 1, duration: 1.2, ease: "power3.out" },
+          "-=1.0"
+        );
+    }
+
+    if (ctaRef.value) {
+        revealTl.fromTo(ctaRef.value,
+          { scale: 0.8, opacity: 0, y: 20 },
+          { scale: 1, opacity: 1, y: 0, duration: 1, ease: "elastic.out(1, 0.75)" },
+          "-=0.8"
+        );
+    }
+
+    // 3. SCROLL TRANSITION (Section 1 -> Section 2)
+    const scrollTl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.value,
+        start: "top top",
+        end: "+=150%", 
+        pin: true,
+        scrub: 1.5,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          if (self.progress > 0.55) {
+            revealTl.play();
+          } else {
+            revealTl.reverse();
+          }
+        }
+      }
+    });
+
+    // Step A: Intro WRAPPER fades out and moves up
+    if (textWrapperRef.value) {
+        scrollTl.to(textWrapperRef.value, {
+            y: -200,
+            opacity: 0,
+            filter: 'blur(20px)',
+            scale: 0.95,
+            duration: 0.8,
+            ease: "power2.in",
+            immediateRender: false 
+        }, 0);
+    }
+
+    // Step B: Card Rises
+    if (cardSectionRef.value) {
+        scrollTl.fromTo(cardSectionRef.value, 
+            { y: '100%', scale: 0.7, borderRadius: '60px' },
+            { y: '0%', scale: 1, borderRadius: '0px', duration: 1.2, ease: "power2.inOut" },
+            0 
+        );
+    }
+
+  }, containerRef.value); // Scope to container
 
   onUnmounted(() => {
-    window.removeEventListener("mousemove", manageMouseMove);
-    window.cancelAnimationFrame(animationFrameId);
     ctx.revert();
+    window.removeEventListener('mousemove', handleMouseMove);
+    if (rafId.value) cancelAnimationFrame(rafId.value);
   });
 });
 </script>

@@ -1,250 +1,255 @@
 <template>
-  <section ref="section" class="md:container mt-40 font-secondary h-screen flex flex-col justify-between bg-[#DDDDDD]">
-    <div></div>
-    <h1 ref="mainTitle" class="text-center text-5xl opacity-0 translate-y-10">
-      <BlurText v-if="showTitle" text="comment ça fonctionne?" :delay="200" animate-by="words" direction="top"
-        :threshold="0.1" root-margin="0px" :step-duration="0.35" class-name="justify-center font-bold md:text-7xl" />
-    </h1>
-    <div ref="circlesWrapper" class="h-[530px] relative overflow-hidden">
-      <div class="h-[530px] text-center z-10 relative circle-clip-path">
-        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2" />
-        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3">
-          <h1 class="text-6xl">01</h1>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <div>
-            <CkeckedIcon class="mx-auto" />
-            <h1 class="text-4xl font-bold">contactez-nous</h1>
-            <p class="max-w-xs text-[20px]  mx-auto">nous organisons une visite en vue d’évoquer votre bien immobilier.
-            </p>
-          </div>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto" />
-        </div>
-      </div>
-      <div ref="circle2"
-        class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full z-20 circle-clip-path">
-        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2" />
-        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-[#DDDDDD]">
-          <h1 class="text-6xl">02</h1>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <div>
-            <CkeckedIcon class="mx-auto" />
-            <h1 class="text-4xl font-bold">validons l’annonce</h1>
-            <p class="max-w-sm text-[20px] mx-auto ">nous finalisons ensemble le dossier complet, les photos et le prix
-              de réserve.</p>
-          </div>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto" />
-        </div>
-      </div>
+  <div ref="containerRef"
+    class="relative w-full h-screen overflow-hidden bg-white text-black selection:bg-black selection:text-white">
+    <!-- Noise Texture Overlay -->
+    <div class="absolute inset-0 pointer-events-none z-0" :style="{ backgroundImage: NOISE_BG }"></div>
 
-      <div ref="circle3"
-        class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20 circle-clip-path">
-        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2" />
-        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-[#DDDDDD]">
-          <h1 class="text-6xl">03</h1>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <div>
-            <CkeckedIcon class="mx-auto" />
-            <h1 class="text-4xl font-bold">diffusons le bien</h1>
-            <p class="max-w-md text-[20px] mx-auto">nous le présentons aux investisseurs Kaliva durant 30 jours, en
-              toute confidentialité.</p>
-          </div>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto" />
-        </div>
-      </div>
-
-      <div ref="circle4"
-        class="h-[530px] text-center rotate-180 origin-bottom absolute top-0 w-full  z-20 circle-clip-path">
-        <SemiCircle class="mx-auto border-b absolute top-0 left-1/2 -translate-x-1/2" />
-        <div class=" flex flex-col h-full p-10 justify-between bg-balck gap-3 bg-[#DDDDDD]">
-          <h1 class="text-6xl">04</h1>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <div>
-            <CkeckedIcon class="mx-auto" />
-            <h1 class="text-4xl font-bold">recevez les offres</h1>
-            <p class="max-w-sm text-[20px]  mx-auto">nous vous laissons choisir la meilleure, sans obligation si le prix
-              n'est pas atteint.</p>
-          </div>
-          <div class="flex-1 bg-black w-0.5 rounded-full mx-auto"></div>
-          <img width="82" height="82" src="/homepage/ka.png" alt="ka" class="mx-auto" />
-        </div>
-      </div>
-
-    </div>
-  </section>
-  <section ref="section2" class="container font-secondary h-screen">
-    <div ref="heroCard"
-      class="mt-[140px] rounded-3xl bg-[url('/homepage/bg-graphic.png')] bg-cover bg-no-repeat h-[618px] md:p-10 flex flex-col justify-between opacity-0 scale-95">
-
-      <h1 ref="heroTitle"
-        class="text-3xl md:text-[70px] text-center mx-auto md:leading-[70px] text-black font-bold opacity-0 translate-y-10">
-        <BlurText v-if="showTitle2" text="votre bien. votre prix. votre décision" :delay="200" animate-by="words"
-          direction="top" :threshold="0.1" root-margin="0px" :step-duration="0.35" class-name="justify-center" />
+    <!-- Top Right Header -->
+    <div class="absolute top-0 right-0 p-6 md:p-8 lg:p-12 z-30">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl italic text-black tracking-tight leading-none opacity-90">
+        Comment ça marche.
       </h1>
+    </div>
 
-      <div ref="heroContent" class="grid md:grid-cols-2 text-4xl opacity-0 gap-10 md:gap-0 mt-10 md:mt-0">
-        <h1 ref="leftText" class="md:max-w-md opacity-0 translate-x-[-50px]">
-          chez <span class="font-dancuq">KALIVA</span>, vous vendez librement, rapidement et sans perte de valeur en
-          commission.
-        </h1>
-        <h1 ref="rightText" class="md:max-w-md text-right ml-auto opacity-0 translate-x-[50px]">
-          parce que vous êtes celui qui a investi, vous êtes celui qui décide.
-        </h1>
-      </div>
+    <!-- ARC SECTION -->
+    <div class="absolute z-30 pointer-events-none transition-all duration-500 will-change-transform"
+      :style="arcContainerStyle">
+      <div class="absolute inset-0 rounded-full border border-black/10 bg-white shadow-2xl md:shadow-none"></div>
 
-
-      <div class="opacity-0 translate-y-10 text-center md:text-start mx-auto" ref="ctaButton">
-        <NuxtLink to="https://app.kaliva.ch/signup">
-          <GsapButton variant="outlined"
-            class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
-            type="submit">
-            rejoindre <span class="font-dancuq">KALIVA</span>
-          </GsapButton>
-        </NuxtLink>
+      <div class="absolute inset-0 rounded-full will-change-transform" :style="{ transform: `rotate(${rotation}deg)` }">
+        <Section11Item v-for="(step, index) in processSteps" :key="step.id" :step="step" :angle="index * separation"
+          :radius="radius" :size="itemSize" :is-active="index === activeIndex" :layout="layout"
+          :global-rotation="rotation" @click="goToStep(index)" />
       </div>
     </div>
-  </section>
+
+    <!-- CONTENT SECTION -->
+    <div class="relative w-full h-full flex flex-col z-20 pointer-events-none transition-all duration-500" :class="layout === 'mobile'
+      ? 'items-center justify-start pt-[15vh] px-6 text-center'
+      : 'justify-center items-start px-12 text-left'" :style="contentContainerStyle">
+      <div class="relative max-w-4xl w-full pointer-events-auto">
+        <div class="absolute font-serif leading-none text-neutral-100 select-none -z-10 overflow-hidden"
+          :style="watermarkStyle">
+          <Transition mode="out-in" @enter="enterWatermark" @leave="leaveWatermark">
+            <div :key="activeStep.number" class="will-change-transform">
+              {{ activeStep.number }}
+            </div>
+          </Transition>
+        </div>
+
+        <div class="flex flex-col" :class="layout === 'mobile' ? 'mt-8 gap-4 items-center' : 'gap-6 items-start'">
+          <Transition mode="out-in" @enter="enterContent" @leave="leaveContent">
+            <div :key="activeIndex" class="flex flex-col relative w-full">
+              <h3
+                class="text-3xl md:text-5xl lg:text-7xl italic font-bold mb-3 md:mb-6 text-neutral-900 leading-[0.95] md:leading-[0.9]">
+                {{ activeStep.title }}
+              </h3>
+
+              <p
+                class="text-base md:text-xl lg:text-2xl text-neutral-600 font-light leading-relaxed max-w-[300px] md:max-w-xl mx-auto md:mx-0">
+                {{ activeStep.description }}
+              </p>
+            </div>
+          </Transition>
+
+          <!-- DOTS -->
+          <div class="flex gap-2 md:gap-3 mt-8 md:mt-12">
+            <button v-for="(_, idx) in processSteps" :key="idx" @click="goToStep(idx)"
+              class="h-1.5 rounded-full transition-all duration-500 ease-out"
+              :class="idx === activeIndex ? 'w-8 md:w-12 bg-black' : 'w-2 bg-neutral-300 hover:bg-neutral-400'"
+              :aria-label="`Go to step ${idx + 1}`"></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import SemiCircle from "~/components/icons/SemiCircle.vue";
-import BlurText from "~/components/BlurText/BlurText.vue";
-import EmailTickIcon from "~/components/icons/EmailTickIcon.vue";
-import GsapButton from '@/components/common/GsapButton.vue'
-import CkeckedIcon from '@/components/icons/CkeckedIcon.vue'
+import { ref, computed, onMounted, onUnmounted, watch, markRaw, nextTick } from 'vue';
+import { Mail, FileCheck, Megaphone, Inbox } from 'lucide-vue-next';
+import Section11Item from './Section11Item.vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
-if (process.client) {
-  gsap.registerPlugin(ScrollTrigger);
-}
+gsap.registerPlugin(ScrollTrigger);
 
-const section = ref(null);
-const section2 = ref(null);
-const mainTitle = ref(null);
-const showTitle = ref(false);
-const heroCard = ref(null);
-const heroTitle = ref(null);
-const heroContent = ref(null);
-const leftText = ref(null);
-const rightText = ref(null);
-const ctaButton = ref(null);
-const circlesWrapper = ref(null);
-const circle2 = ref(null);
-const circle3 = ref(null);
-const circle4 = ref(null);
-const showTitle2 = ref(null);
+const NOISE_BG = `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.04'/%3E%3C/svg%3E")`;
 
-const cards = ref([
-  "qu'un système opaque, long, et coûteux.",
-  "qu'une commission calculée sur votre succès.",
-  "qu'une simple vitrine digitale sans sélection.",
-]);
+const VISUAL_CONFIG = {
+  itemSeparation: 30,
+  baseRadius: 400,
+};
 
-onMounted(() => {
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section.value,
-      start: "top top",
-      end: "+=8000",
-      scrub: true,
-      pin: true,
-    },
-  });
+const RAW_STEPS = [
+  { id: 1, number: '01', title: 'contactez-nous', description: "nous organisons une visite en vue d’évoquer votre bien immobilier.", icon: markRaw(Mail) },
+  { id: 2, number: '02', title: "validons l’annonce", description: 'nous finalisons ensemble le dossier complet, les photos et le prix de réserve.', icon: markRaw(FileCheck) },
+  { id: 3, number: '03', title: 'diffusons le bien', description: 'nous le présentons aux investisseurs Kaliva durant 30 jours, en toute confidentialité.', icon: markRaw(Megaphone) },
+  { id: 4, number: '04', title: 'recevez les offres', description: "nous vous laissons choisir la meilleure, sans obligation si le prix n'est pas atteint.", icon: markRaw(Inbox) },
+];
 
-  // Sequential reveal animation
-  tl.to(mainTitle.value, {
-    y: 0,
-    opacity: 1,
-    duration: 0.8,
-    ease: "power2.out",
-    onStart: () => (showTitle.value = true),
-    onReverseComplete: () => (showTitle.value = false),
-  }).to(circlesWrapper.value, {
-    y: 0,
-    opacity: 1,
-    duration: 0.8,
-    ease: "power2.out"
-  }).to(circle2.value, {
-    rotate: 0, duration: 2, ease: "power2.out"
-  }).to(circle3.value, {
-    rotate: 0, duration: 2, ease: "power2.out"
-  }).to(circle4.value, {
-    rotate: 0, duration: 2, ease: "power2.out"
-  })
+const processSteps = ref(RAW_STEPS);
+const activeIndex = ref(0);
+const layout = ref<'desktop' | 'mobile'>('desktop');
+const radius = ref(VISUAL_CONFIG.baseRadius);
+const itemSize = ref(80);
+const containerRef = ref<HTMLElement | null>(null);
 
+const rotation = ref(0);
+const separation = computed(() => (layout.value === 'mobile' ? 28 : VISUAL_CONFIG.itemSeparation));
+const activeStep = computed(() => processSteps.value[activeIndex.value]);
 
-  animateSection2()
+const arcContainerStyle = computed(() => {
+  if (layout.value === 'mobile') {
+    return {
+      bottom: `-${radius.value}px`,
+      left: '50%',
+      width: `${radius.value * 2}px`,
+      height: `${radius.value * 2}px`,
+      transform: 'translateX(-50%)',
+    };
+  }
+  return {
+    left: `-${radius.value}px`,
+    top: '50%',
+    width: `${radius.value * 2}px`,
+    height: `${radius.value * 2}px`,
+    transform: 'translateY(-50%)',
+  };
 });
 
-const animateSection2 = () => {
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: section2.value,
+const contentContainerStyle = computed(() => {
+  if (layout.value === 'desktop') return { paddingLeft: `${radius.value + 100}px`, paddingRight: '60px' };
+  return { paddingRight: '24px' };
+});
+
+const watermarkStyle = computed(() => {
+  return {
+    fontSize: layout.value === 'mobile' ? 'min(40vw, 12rem)' : '30rem',
+    top: layout.value === 'mobile' ? '-3rem' : '-16rem',
+    left: layout.value === 'mobile' ? '50%' : '-10rem',
+    transform: layout.value === 'mobile' ? 'translateX(-50%)' : 'none',
+    opacity: 0.6,
+  };
+});
+
+watch(
+  () => [activeIndex.value, separation.value],
+  () => {
+    const targetRotation = activeIndex.value * -separation.value;
+    gsap.to(rotation, { value: targetRotation, duration: 1.0, ease: 'elastic.out(1, 0.8)', overwrite: true });
+  },
+  { immediate: true }
+);
+
+const enterWatermark = (el: Element, done: () => void) => {
+  gsap.fromTo(el, { y: '100%' }, { y: '0%', duration: 0.7, ease: 'power4.out', onComplete: done });
+};
+const leaveWatermark = (el: Element, done: () => void) => {
+  gsap.to(el, { y: '-100%', duration: 0.7, ease: 'power4.out', onComplete: done });
+};
+
+const enterContent = (el: Element, done: () => void) => {
+  const isMobile = layout.value === 'mobile';
+  gsap.fromTo(
+    el,
+    { opacity: 0, x: isMobile ? 0 : 20, y: isMobile ? 20 : 0 },
+    { opacity: 1, x: 0, y: 0, duration: 0.5, ease: 'circ.out', onComplete: done }
+  );
+};
+const leaveContent = (el: Element, done: () => void) => {
+  const isMobile = layout.value === 'mobile';
+  gsap.to(el, { opacity: 0, x: isMobile ? 0 : -20, y: isMobile ? -20 : 0, duration: 0.5, ease: 'circ.out', onComplete: done });
+};
+
+// ---------------------------
+// STABLE SCROLL LOGIC
+// ---------------------------
+let stInstance: ScrollTrigger | null = null;
+let ctx: gsap.Context | null = null;
+
+const setActiveIndex = (i: number) => {
+  const max = processSteps.value.length - 1;
+  activeIndex.value = Math.max(0, Math.min(max, i));
+};
+
+// Function called by click on items to scroll to them
+const goToStep = (index: number) => {
+  if (!stInstance || !stInstance.isActive) return;
+
+  const total = processSteps.value.length;
+  // Calculate progress 0-1
+  const progress = total <= 1 ? 0 : index / (total - 1);
+  const scrollPos = stInstance.start + (stInstance.end - stInstance.start) * progress;
+
+  gsap.to(window, { scrollTo: scrollPos, duration: 0.8, ease: "power2.out" });
+};
+
+onMounted(async () => {
+  await nextTick();
+
+  // Use GSAP Context for easy cleanup
+  ctx = gsap.context(() => {
+    if (!containerRef.value) return;
+
+    // Layout handler
+    const handleResize = () => {
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      const isMobileLayout = width < 1024;
+      layout.value = isMobileLayout ? 'mobile' : 'desktop';
+
+      if (isMobileLayout) {
+        const baseDim = Math.min(width, height * 0.7);
+        radius.value = Math.min(baseDim * 0.45, 380);
+        itemSize.value = width < 768 ? 56 : 72;
+      } else {
+        radius.value = Math.min(height * 0.45, 600);
+        itemSize.value = 90;
+      }
+    };
+
+    // Config
+    const totalSteps = processSteps.value.length;
+    // We give enough scroll space: 75vh per step roughly
+    const scrollHeight = window.innerHeight * 0.75 * totalSteps;
+
+    stInstance = ScrollTrigger.create({
+      id: "section11-snap",
+      trigger: containerRef.value,
       start: "top top",
-      end: "+=2000",
-      scrub: true,
+      end: `+=${scrollHeight}`,
       pin: true,
-    },
-  });
-
-
-  tl
-    .to(heroCard.value, {
-      opacity: 1,
-      scale: 1,
-      duration: 1,
-      ease: "power2.out"
-    }, "-=0.2")
-
-    // Hero title slides up
-    .to(heroTitle.value, {
-      y: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: "power2.out",
-      onStart: () => {
-        showTitle2.value = true
+      scrub: 0.5, // Smooth scrubbing linking scroll to progress
+      snap: {
+        snapTo: 1 / (totalSteps - 1), // Snap to step points
+        duration: { min: 0.2, max: 0.5 }, // Quick snap
+        delay: 0.1, // Wait a bit before snapping
+        ease: "power1.inOut"
       },
-      onReverseComplete: () => {
-        showTitle2.value = false
-      },
-    }, "-=0.4")
+      invalidateOnRefresh: true,
+      onUpdate: (self) => {
+        // Just update UI state, don't force scroll
+        const idx = Math.round(self.progress * (totalSteps - 1));
+        if (idx !== activeIndex.value) {
+          setActiveIndex(idx);
+        }
+      }
+    });
 
-    .to(heroContent.value, {
-      opacity: 1,
-      duration: 0.2
-    })
+    // Run initial layout check
+    handleResize();
+    window.addEventListener('resize', handleResize, { passive: true });
 
-    .to(leftText.value, {
-      x: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: "power2.out"
-    }, "-=0.1")
-    .to(rightText.value, {
-      x: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: "power2.out"
-    }, "-=0.6")
+    // Cleanup internal listener
+    return () => {
+      window.removeEventListener('resize', handleResize);
+    };
+  }, containerRef.value); // Scope to container
+});
 
-    .to(ctaButton.value, {
-      y: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: "power2.out"
-    }, "-=0.3");
-
-}
+onUnmounted(() => {
+  ctx?.revert(); // Cleans up ScrollTrigger + listeners added inside context
+  stInstance = null;
+});
 </script>
-<style lang="scss">
-.circle-clip-path {
-  @media (min-width: 768px) {
-    clip-path: circle(57% at 50% 100%)
-  }
-}
-</style>

@@ -74,6 +74,7 @@ interface _GlobalComponents {
     'FAQs2': typeof import("../../app/components/homepage/FAQs2.vue")['default']
     'Footer': typeof import("../../app/components/homepage/Footer.vue")['default']
     'GradualBlur': typeof import("../../app/components/homepage/GradualBlur.vue")['default']
+    'MagneticButton': typeof import("../../app/components/homepage/MagneticButton.vue")['default']
     'NoiseOverlay': typeof import("../../app/components/homepage/NoiseOverlay.vue")['default']
     'ProcessCard': typeof import("../../app/components/homepage/ProcessCard.vue")['default']
     'RotatingFive': typeof import("../../app/components/homepage/RotatingFive.vue")['default']
@@ -81,6 +82,7 @@ interface _GlobalComponents {
     'Section1': typeof import("../../app/components/homepage/Section1.vue")['default']
     'Section10': typeof import("../../app/components/homepage/Section10.vue")['default']
     'Section11': typeof import("../../app/components/homepage/Section11.vue")['default']
+    'Section11Item': typeof import("../../app/components/homepage/Section11Item.vue")['default']
     'Section12': typeof import("../../app/components/homepage/Section12.vue")['default']
     'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
     'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
@@ -274,6 +276,7 @@ interface _GlobalComponents {
     'LazyFAQs2': LazyComponent<typeof import("../../app/components/homepage/FAQs2.vue")['default']>
     'LazyFooter': LazyComponent<typeof import("../../app/components/homepage/Footer.vue")['default']>
     'LazyGradualBlur': LazyComponent<typeof import("../../app/components/homepage/GradualBlur.vue")['default']>
+    'LazyMagneticButton': LazyComponent<typeof import("../../app/components/homepage/MagneticButton.vue")['default']>
     'LazyNoiseOverlay': LazyComponent<typeof import("../../app/components/homepage/NoiseOverlay.vue")['default']>
     'LazyProcessCard': LazyComponent<typeof import("../../app/components/homepage/ProcessCard.vue")['default']>
     'LazyRotatingFive': LazyComponent<typeof import("../../app/components/homepage/RotatingFive.vue")['default']>
@@ -281,6 +284,7 @@ interface _GlobalComponents {
     'LazySection1': LazyComponent<typeof import("../../app/components/homepage/Section1.vue")['default']>
     'LazySection10': LazyComponent<typeof import("../../app/components/homepage/Section10.vue")['default']>
     'LazySection11': LazyComponent<typeof import("../../app/components/homepage/Section11.vue")['default']>
+    'LazySection11Item': LazyComponent<typeof import("../../app/components/homepage/Section11Item.vue")['default']>
     'LazySection12': LazyComponent<typeof import("../../app/components/homepage/Section12.vue")['default']>
     'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
     'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
