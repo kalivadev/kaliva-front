@@ -1,0 +1,198 @@
+<template>
+  <!-- HERO SECTION -->
+  <section 
+    ref="heroContainer" 
+    class="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-20 pb-12 overflow-hidden bg-background feature-hero concrete-texture"
+  >
+    <div class="hero-content relative z-10 w-full max-w-7xl mx-auto">
+      
+      <!-- === TITLE SECTION === -->
+      <div class="mb-8 md:mb-12">
+        <!-- Line 1: Black "un réseau exclusif pour" -->
+        <div class="flex flex-wrap items-center gap-[1.5vw] mb-[0.5vw] text-foreground">
+          <div class="text-2xl sm:text-4xl md:text-[70px] lg:text-[100px] leading-none font-bold tracking-tight flex shrink-0">
+            <span v-for="(char, i) in splitText('un réseau')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform text-black">{{ char }}</span>
+          </div>
+          <div class="text-2xl sm:text-4xl md:text-[70px] lg:text-[100px] leading-none font-bold tracking-tight flex shrink-0">
+            <span v-for="(char, i) in splitText('exclusif')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform text-black">{{ char }}</span>
+          </div>
+          <div class="text-2xl sm:text-4xl md:text-[70px] lg:text-[100px] leading-none font-bold tracking-tight flex shrink-0">
+            <span v-for="(char, i) in splitText('pour')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform text-black">{{ char }}</span>
+          </div>
+        </div>
+
+        <!-- Line 2: Grey "investisseurs qualifiés." -->
+        <div class="flex flex-nowrap items-center gap-[2.5vw] text-[#979797]">
+           <div class="text-2xl sm:text-4xl md:text-[70px] lg:text-[100px] leading-none font-bold tracking-tight flex shrink-0">
+              <span v-for="(char, i) in splitText('investisseurs qualifiés.')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform">{{ char }}</span>
+           </div>
+        </div>
+      </div>
+
+      <!-- === STYLISH SEPARATOR LINE === -->
+      <div class="hero-separator w-full h-[2px] bg-[#333333] mb-12 origin-left opacity-80"></div>
+
+      <!-- === BOTTOM SECTION (Text Left, Logo Right) === -->
+      <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-12 md:gap-24">
+        
+        <!-- Left: Text Content -->
+        <div class="flex-1 max-w-3xl">
+          <div class="overflow-hidden">
+            <p class="hero-desc-line text-xl md:text-3xl font-semibold leading-[1.3] text-black">
+              notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide :
+            </p>
+          </div>
+          <!-- Vertical Line Section -->
+          <div class="flex items-stretch gap-6 mt-6 md:mt-8">
+             <div class="hero-small-line w-[2px] bg-[#333333] mt-1 shrink-0 opacity-80"></div>
+             <div class="overflow-hidden py-1">
+                <p class="hero-desc-line text-base md:text-2xl text-muted-foreground font-medium leading-relaxed text-balance">
+                  chaque annonce est validée, chaque investisseur est filtré, chaque transaction est directe.
+                </p>
+             </div>
+          </div>
+        </div>
+
+        <!-- Right: Logo (Oscillating) - Resized Smaller -->
+        <div 
+          ref="logo" 
+          class="shrink-0 w-40 h-40 md:w-56 md:h-56 flex items-center justify-center relative"
+        >
+          <!-- New Logo SVG -->
+          <svg 
+            viewBox="0 0 325 325" 
+            fill="none" 
+            class="w-full h-full drop-shadow-2xl will-change-transform" 
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path d="M276.624 0H48.0486C21.5121 0 0 21.5121 0 48.0486V276.624C0 303.16 21.5121 324.672 48.0486 324.672H276.624C303.16 324.672 324.672 303.16 324.672 276.624V48.0486C324.672 21.5121 303.16 0 276.624 0Z" fill="url(#paint0_linear_5643_1611)"/>
+            <path d="M145.287 231.052L82.6388 158.704L144.032 92.3652H115.932L60.1162 153.098V92.3652H38.207V232.305H60.1162V165.759L116.978 231.052H145.287Z" fill="white"/>
+            <path d="M286.462 231.629L231.938 93.3496H211.002L155.691 231.629H180.182L222.295 123.99L261.969 231.629H286.462Z" fill="white"/>
+            <defs>
+              <linearGradient id="paint0_linear_5643_1611" x1="162.336" y1="324.672" x2="162.336" y2="0" gradientUnits="userSpaceOnUse">
+                <stop stopColor="#333333"/>
+                <stop offset="1"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+</template>
+
+<script setup>
+import { ref, onMounted, onUnmounted } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+// --- REF DEFINITIONS ---
+const heroContainer = ref(null);
+const logo = ref(null);
+
+const splitText = (text) => {
+  return text.split("");
+};
+
+let ctx;
+
+onMounted(() => {
+  gsap.registerPlugin(ScrollTrigger);
+
+  ctx = gsap.context(() => {
+    // ========================
+    // HERO ANIMATIONS
+    // ========================
+    const tl = gsap.timeline();
+
+    // 1. Initial State
+    gsap.set(".hero-char", { yPercent: 110, opacity: 0 }); 
+    gsap.set(logo.value, { scale: 0.8, opacity: 0, rotation: -55 }); 
+    gsap.set(".hero-desc-line", { y: 30, opacity: 0 });
+    gsap.set(".hero-separator", { scaleX: 0 });
+    gsap.set(".hero-small-line", { scaleY: 0, transformOrigin: "top" });
+
+    // 2. Premium Entrance Sequence
+    
+    // Step A: Title Reveal
+    tl.to(".hero-char", {
+      yPercent: 0,
+      opacity: 1,
+      duration: 0.8,
+      ease: "power4.out",
+      stagger: 0.02, 
+    })
+    
+    // Step B: Stylish Line Expand (Left to Right)
+    .to(".hero-separator", {
+      scaleX: 1,
+      duration: 1.2,
+      ease: "expo.out",
+      transformOrigin: "left center"
+    }, "-=0.4")
+
+    // Step C: Content & Logo Reveal
+    .to([".hero-desc-line", logo.value], {
+      y: 0,
+      opacity: 1,
+      scale: 1, 
+      duration: 0.8,
+      stagger: 0.1,
+      ease: "power2.out",
+    }, "-=0.8")
+    
+    // Step D: Vertical Small Line Expand
+    .to(".hero-small-line", {
+      scaleY: 1,
+      duration: 0.6,
+      ease: "power2.out"
+    }, "-=0.6");
+
+    // 3. Oblique Rotation (Oscillating -55 to +55)
+    gsap.to(logo.value, {
+      rotation: 55,
+      duration: 4, 
+      repeat: -1,
+      yoyo: true, 
+      ease: "sine.inOut", 
+      delay: 0
+    });
+
+    // 4. Scroll Pinning (Momentary Hold)
+    ScrollTrigger.create({
+      trigger: heroContainer.value,
+      start: "top top",
+      end: "+=70%", // Block allows user to absorb the section
+      pin: true,
+      scrub: true,
+      anticipatePin: 1
+    });
+  }, heroContainer.value);
+});
+
+onUnmounted(() => {
+  if (ctx) ctx.revert();
+});
+</script>
+
+<style scoped>
+/* Concrete Texture */
+.concrete-texture {
+  background-color: #e6e6e4;
+  position: relative;
+}
+.concrete-texture::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.4;
+  pointer-events: none;
+  filter: contrast(120%) brightness(100%);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter2)' opacity='0.5'/%3E%3C/svg%3E");
+}
+</style>

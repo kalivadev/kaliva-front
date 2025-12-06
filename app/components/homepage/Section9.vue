@@ -1,103 +1,130 @@
 <template>
-  <section ref="sectionRef" class="w-full hidden md:block h-screen rounded-[32px] flex items-center justify-center overflow-hidden bg-[#333333] relative z-10">
-    <!-- Mask Container -->
-    <div ref="maskRef" class="relative w-full h-full flex items-center justify-center overflow-hidden clip-init">
+  <div ref="containerRef" class="relative h-[300vh] w-full bg-stone-900">
+    <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
       
-      <!-- The Image -->
-      <img 
-        ref="imageRef"
-        src="/properties/7.png" 
-        class="w-full h-full object-cover origin-center will-change-transform" 
-        alt="property"
-      >
+      <!-- Layer 0: Blur Background (Context for the Text phase) -->
+      <div class="absolute inset-0 z-0">
+        <img 
+          src="/properties/7.png" 
+          alt="Blur Base" 
+          class="w-full h-full object-cover blur-2xl opacity-40 grayscale"
+        />
+        <div class="absolute inset-0 bg-black/50" />
+      </div>
 
-      <!-- Light Sweep Effect -->
+      <!-- Layer 1: The Final Image (Revealed in Phase 2) -->
       <div 
-        ref="shineRef"
-        class="absolute top-0 left-0 w-[200%] h-full bg-gradient-to-r from-transparent via-[#333333]/20 to-transparent -skew-x-12 pointer-events-none z-20"
-        style="transform: translateX(-100%)"
-      ></div>
+        ref="finalImageRef"
+        class="absolute inset-0 z-10 opacity-0"
+        style="transform: scale(1.5)"
+      >
+        <img 
+           src="/properties/7.png" 
+           alt="Final Reveal" 
+           class="w-full h-full object-cover"
+        />
+      </div>
 
-      <!-- Vignette Overlay for Depth -->
-      <div class="absolute inset-0 bg-radial-gradient from-transparent to-[#333333]/30 pointer-events-none z-10"></div>
+      <!-- Layer 2: The Text Mask (Phase 1) -->
+      <div 
+        ref="textMaskRef"
+        class="relative z-20 flex flex-col items-center justify-center pointer-events-none"
+      >
+        <h1 
+          class="font-black text-[18vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-dancuq"
+          :style="{ 
+            backgroundImage: `url('/properties/7.png')`,
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }"
+        >
+          KALIVA
+        </h1>
+        
+        <!-- Subtitle inside the mask to share scale animation -->
+        <div class="font-black text-[4.7vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-dancuq"
+          :style="{ 
+            backgroundImage: `url('/properties/7.png')`,
+            WebkitBackgroundClip: 'text',
+            backgroundClip: 'text',
+            WebkitTextFillColor: 'transparent',
+          }">
+          L'IMMOBILIER AUTREMENT
+        </div>
+      </div>
+
     </div>
-  </section>
+  </div>
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const sectionRef = ref<HTMLElement | null>(null);
-const imageRef = ref<HTMLElement | null>(null);
-const maskRef = ref<HTMLElement | null>(null);
-const shineRef = ref<HTMLElement | null>(null);
+const containerRef = ref<HTMLElement | null>(null);
+const textMaskRef = ref<HTMLElement | null>(null);
+const finalImageRef = ref<HTMLElement | null>(null);
+
+let ctx: gsap.Context;
 
 onMounted(() => {
-  if (!sectionRef.value || !imageRef.value || !maskRef.value || !shineRef.value) return;
+  ctx = gsap.context(() => {
+    if (!containerRef.value || !textMaskRef.value || !finalImageRef.value) return;
 
-  const tl = gsap.timeline({
-    scrollTrigger: {
-      trigger: sectionRef.value,
-      start: "top 80%", // Start a bit earlier
-      end: "bottom top",
-      toggleActions: "play none none reverse"
-    }
-  });
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.value,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: true,
+      }
+    });
 
-  // Initial State
-  gsap.set(maskRef.value, { 
-    clipPath: 'inset(45% 10% 45% 10% round 10px)', // Small strip in center
-    autoAlpha: 1
-  });
-  gsap.set(imageRef.value, { 
-    scale: 1.6,
-    filter: 'blur(20px) brightness(0.5) grayscale(100%)'
-  });
-  gsap.set(shineRef.value, { x: '-100%' });
+    // Phase 1: Text Zoom In
+    // Scale goes from 1 to 80 (massive)
+    // Range: [0, 0.6]
+    tl.to(textMaskRef.value, {
+      scale: 80,
+      duration: 0.6,
+      ease: "none"
+    }, 0);
 
-  // The "Legendary" Reveal Sequence
-  tl
-    // 1. The "Explosion" / Open Up
-    .to(maskRef.value, {
-      clipPath: 'inset(0% 0% 0% 0% round 32px)',
-      duration: 1.8,
-      ease: "expo.inOut",
-    })
-    // 2. The Image Focus (starts slightly before mask finishes)
-    .to(imageRef.value, {
-      scale: 1,
-      filter: 'blur(0px) brightness(1) grayscale(0%)',
-      duration: 2,
-      ease: "power3.out",
-    }, "-=1.4")
-    // 3. The Light Sweep (The "Sheen")
-    .to(shineRef.value, {
-      x: '50%', // Move across
-      duration: 1.5,
-      ease: "power2.inOut",
-      opacity: 0
-    }, "-=1.5");
+    // Text Opacity
+    // Range: [0.5, 0.6] -> 1 to 0
+    tl.to(textMaskRef.value, {
+      opacity: 0,
+      duration: 0.1, // 0.6 - 0.5
+      ease: "none"
+    }, 0.5);
 
-  // Parallax Effect (Separate Trigger)
-  gsap.to(imageRef.value, {
-    y: '10%', // Subtle movement
-    ease: "none",
-    scrollTrigger: {
-      trigger: sectionRef.value,
-      start: "top bottom",
-      end: "bottom top",
-      scrub: true
-    }
-  });
+    // Phase 2: Image Opacity (The "Landing")
+    // Range: [0.55, 0.6] -> 0 to 1
+    tl.fromTo(finalImageRef.value, 
+      { opacity: 0 },
+      { opacity: 1, duration: 0.05, ease: "none" }, 
+      0.55
+    );
+
+    // Image Scale
+    // Range: [0.6, 1] -> 1.5 to 1
+    tl.fromTo(finalImageRef.value,
+      { scale: 1.5 },
+      { scale: 1, duration: 0.4, ease: "none" },
+      0.6
+    );
+
+  }, containerRef.value);
+});
+
+onUnmounted(() => {
+  ctx?.revert();
 });
 </script>
 
 <style scoped>
-.bg-radial-gradient {
-  background: radial-gradient(circle, transparent 40%, rgba(51,51,51,0.6) 100%);
-}
+/* Ensure the text stroke/clip works if needed, standard properties used inline */
 </style>

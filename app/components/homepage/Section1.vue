@@ -30,7 +30,7 @@
         class="relative z-10 px-6 md:px-20 text-center max-w-7xl mx-auto will-change-transform"
       >
         <!-- Line 1 -->
-        <div ref="titleLine1Ref" class="flex flex-wrap justify-center gap-[0.05em] text-3xl md:text-6xl tracking-tight leading-none mb-4 md:mb-6 text-white/90 lowercase font-light">
+        <div ref="titleLine1Ref" class="flex flex-wrap justify-center gap-[0.05em] text-3xl md:text-7xl tracking-tight leading-none mb-4 md:mb-6 text-white/90 lowercase font-light">
           <span v-for="(char, i) in 'les meilleures opportunités'.split('')" :key="i" class="inline-block overflow-hidden py-4">
             <span class="char-reveal block transform-gpu will-change-transform min-w-[0.2em]">{{ char === ' ' ? '\u00A0' : char }}</span>
           </span>
@@ -98,7 +98,7 @@
             </div>
 
             <!-- Rest of the sentence -->
-             <span v-for="(word, i) in 'est le cercle privé qui vous donne accès au marché immobilier caché.'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.25em] py-2">
+             <span v-for="(word, i) in 'est le cercle privé qui vous donne accès au marché immobilier caché.'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.5em] py-2">
                 <span v-for="(char, j) in word.split('')" :key="j" class="inline-block overflow-hidden align-bottom">
                    <span class="char-reveal-2 block transform-gpu will-change-transform text-2xl md:text-5xl text-neutral-800">
                      {{ char }}

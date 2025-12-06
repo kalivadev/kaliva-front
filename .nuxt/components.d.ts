@@ -87,6 +87,7 @@ export const Section12: typeof import("../app/components/homepage/Section12.vue"
 export const Section2: typeof import("../app/components/homepage/Section2.vue")['default']
 export const Section3: typeof import("../app/components/homepage/Section3.vue")['default']
 export const Section4: typeof import("../app/components/homepage/Section4.vue")['default']
+export const Section4Hero: typeof import("../app/components/homepage/Section4Hero.vue")['default']
 export const Section4Mission: typeof import("../app/components/homepage/Section4Mission.vue")['default']
 export const Section5: typeof import("../app/components/homepage/Section5.vue")['default']
 export const Section6: typeof import("../app/components/homepage/Section6.vue")['default']
@@ -114,6 +115,7 @@ export const CountUp: typeof import("../app/components/CountUp/CountUp.vue")['de
 export const DarkVeil: typeof import("../app/components/DarkVeil/DarkVeil.vue")['default']
 export const DecryptedText: typeof import("../app/components/DecryptedText/DecryptedText.vue")['default']
 export const FadeContent: typeof import("../app/components/FadeContent/FadeContent.vue")['default']
+export const FlowingMenu: typeof import("../app/components/FlowingMenu/FlowingMenu.vue")['default']
 export const GlareHover: typeof import("../app/components/GlareHover/GlareHover.vue")['default']
 export const GlassSurface: typeof import("../app/components/GlassSurface/GlassSurface.vue")['default']
 export const GlitchText: typeof import("../app/components/GlitchText/GlitchText.vue")['default']
@@ -134,6 +136,7 @@ export const ShinyText: typeof import("../app/components/ShinyText/ShinyText.vue
 export const SplashCursor: typeof import("../app/components/SplashCursor/SplashCursor.vue")['default']
 export const SplitText: typeof import("../app/components/SplitText/SplitText.vue")['default']
 export const SpotlightCard: typeof import("../app/components/SpotlightCard/SpotlightCard.vue")['default']
+export const StaggeredMenu: typeof import("../app/components/StaggeredMenu/StaggeredMenu.vue")['default']
 export const TargetCursor: typeof import("../app/components/TargetCursor/TargetCursor.vue")['default']
 export const TextTrail: typeof import("../app/components/TextTrail/TextTrail.vue")['default']
 export const TextType: typeof import("../app/components/TextType/TextType.vue")['default']
@@ -289,6 +292,7 @@ export const LazySection12: LazyComponent<typeof import("../app/components/homep
 export const LazySection2: LazyComponent<typeof import("../app/components/homepage/Section2.vue")['default']>
 export const LazySection3: LazyComponent<typeof import("../app/components/homepage/Section3.vue")['default']>
 export const LazySection4: LazyComponent<typeof import("../app/components/homepage/Section4.vue")['default']>
+export const LazySection4Hero: LazyComponent<typeof import("../app/components/homepage/Section4Hero.vue")['default']>
 export const LazySection4Mission: LazyComponent<typeof import("../app/components/homepage/Section4Mission.vue")['default']>
 export const LazySection5: LazyComponent<typeof import("../app/components/homepage/Section5.vue")['default']>
 export const LazySection6: LazyComponent<typeof import("../app/components/homepage/Section6.vue")['default']>
@@ -316,6 +320,7 @@ export const LazyCountUp: LazyComponent<typeof import("../app/components/CountUp
 export const LazyDarkVeil: LazyComponent<typeof import("../app/components/DarkVeil/DarkVeil.vue")['default']>
 export const LazyDecryptedText: LazyComponent<typeof import("../app/components/DecryptedText/DecryptedText.vue")['default']>
 export const LazyFadeContent: LazyComponent<typeof import("../app/components/FadeContent/FadeContent.vue")['default']>
+export const LazyFlowingMenu: LazyComponent<typeof import("../app/components/FlowingMenu/FlowingMenu.vue")['default']>
 export const LazyGlareHover: LazyComponent<typeof import("../app/components/GlareHover/GlareHover.vue")['default']>
 export const LazyGlassSurface: LazyComponent<typeof import("../app/components/GlassSurface/GlassSurface.vue")['default']>
 export const LazyGlitchText: LazyComponent<typeof import("../app/components/GlitchText/GlitchText.vue")['default']>
@@ -336,6 +341,7 @@ export const LazyShinyText: LazyComponent<typeof import("../app/components/Shiny
 export const LazySplashCursor: LazyComponent<typeof import("../app/components/SplashCursor/SplashCursor.vue")['default']>
 export const LazySplitText: LazyComponent<typeof import("../app/components/SplitText/SplitText.vue")['default']>
 export const LazySpotlightCard: LazyComponent<typeof import("../app/components/SpotlightCard/SpotlightCard.vue")['default']>
+export const LazyStaggeredMenu: LazyComponent<typeof import("../app/components/StaggeredMenu/StaggeredMenu.vue")['default']>
 export const LazyTargetCursor: LazyComponent<typeof import("../app/components/TargetCursor/TargetCursor.vue")['default']>
 export const LazyTextTrail: LazyComponent<typeof import("../app/components/TextTrail/TextTrail.vue")['default']>
 export const LazyTextType: LazyComponent<typeof import("../app/components/TextType/TextType.vue")['default']>

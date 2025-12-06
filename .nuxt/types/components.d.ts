@@ -87,6 +87,7 @@ interface _GlobalComponents {
     'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
     'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
     'Section4': typeof import("../../app/components/homepage/Section4.vue")['default']
+    'Section4Hero': typeof import("../../app/components/homepage/Section4Hero.vue")['default']
     'Section4Mission': typeof import("../../app/components/homepage/Section4Mission.vue")['default']
     'Section5': typeof import("../../app/components/homepage/Section5.vue")['default']
     'Section6': typeof import("../../app/components/homepage/Section6.vue")['default']
@@ -114,6 +115,7 @@ interface _GlobalComponents {
     'DarkVeil': typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']
     'DecryptedText': typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']
     'FadeContent': typeof import("../../app/components/FadeContent/FadeContent.vue")['default']
+    'FlowingMenu': typeof import("../../app/components/FlowingMenu/FlowingMenu.vue")['default']
     'GlareHover': typeof import("../../app/components/GlareHover/GlareHover.vue")['default']
     'GlassSurface': typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']
     'GlitchText': typeof import("../../app/components/GlitchText/GlitchText.vue")['default']
@@ -134,6 +136,7 @@ interface _GlobalComponents {
     'SplashCursor': typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']
     'SplitText': typeof import("../../app/components/SplitText/SplitText.vue")['default']
     'SpotlightCard': typeof import("../../app/components/SpotlightCard/SpotlightCard.vue")['default']
+    'StaggeredMenu': typeof import("../../app/components/StaggeredMenu/StaggeredMenu.vue")['default']
     'TargetCursor': typeof import("../../app/components/TargetCursor/TargetCursor.vue")['default']
     'TextTrail': typeof import("../../app/components/TextTrail/TextTrail.vue")['default']
     'TextType': typeof import("../../app/components/TextType/TextType.vue")['default']
@@ -289,6 +292,7 @@ interface _GlobalComponents {
     'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
     'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
     'LazySection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
+    'LazySection4Hero': LazyComponent<typeof import("../../app/components/homepage/Section4Hero.vue")['default']>
     'LazySection4Mission': LazyComponent<typeof import("../../app/components/homepage/Section4Mission.vue")['default']>
     'LazySection5': LazyComponent<typeof import("../../app/components/homepage/Section5.vue")['default']>
     'LazySection6': LazyComponent<typeof import("../../app/components/homepage/Section6.vue")['default']>
@@ -316,6 +320,7 @@ interface _GlobalComponents {
     'LazyDarkVeil': LazyComponent<typeof import("../../app/components/DarkVeil/DarkVeil.vue")['default']>
     'LazyDecryptedText': LazyComponent<typeof import("../../app/components/DecryptedText/DecryptedText.vue")['default']>
     'LazyFadeContent': LazyComponent<typeof import("../../app/components/FadeContent/FadeContent.vue")['default']>
+    'LazyFlowingMenu': LazyComponent<typeof import("../../app/components/FlowingMenu/FlowingMenu.vue")['default']>
     'LazyGlareHover': LazyComponent<typeof import("../../app/components/GlareHover/GlareHover.vue")['default']>
     'LazyGlassSurface': LazyComponent<typeof import("../../app/components/GlassSurface/GlassSurface.vue")['default']>
     'LazyGlitchText': LazyComponent<typeof import("../../app/components/GlitchText/GlitchText.vue")['default']>
@@ -336,6 +341,7 @@ interface _GlobalComponents {
     'LazySplashCursor': LazyComponent<typeof import("../../app/components/SplashCursor/SplashCursor.vue")['default']>
     'LazySplitText': LazyComponent<typeof import("../../app/components/SplitText/SplitText.vue")['default']>
     'LazySpotlightCard': LazyComponent<typeof import("../../app/components/SpotlightCard/SpotlightCard.vue")['default']>
+    'LazyStaggeredMenu': LazyComponent<typeof import("../../app/components/StaggeredMenu/StaggeredMenu.vue")['default']>
     'LazyTargetCursor': LazyComponent<typeof import("../../app/components/TargetCursor/TargetCursor.vue")['default']>
     'LazyTextTrail': LazyComponent<typeof import("../../app/components/TextTrail/TextTrail.vue")['default']>
     'LazyTextType': LazyComponent<typeof import("../../app/components/TextType/TextType.vue")['default']>

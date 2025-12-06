@@ -4,7 +4,7 @@
     class="relative w-full min-h-screen bg-black text-white antialiased selection:bg-white selection:text-black"
   >
     <NoiseOverlay />
-    <CustomCursor />
+    <!-- <CustomCursor /> -->
 
     <main class="w-full">
       <!-- HERO SECTION -->

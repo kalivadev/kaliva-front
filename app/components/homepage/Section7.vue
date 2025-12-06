@@ -6,7 +6,7 @@
       ref="bgTextRef"
       class="hidden md:block absolute top-1/2 left-0 -translate-y-1/2 w-[200vw] pointer-events-none select-none z-0 whitespace-nowrap"
     >
-      <span class="font-display font-black text-[35vh] leading-none text-white mix-blend-overlay opacity-50">
+      <span class="font-display font-black text-[35vh] leading-none text-white mix-blend-overlay opacity-50 font-dancuq">
         KALIVA
       </span>
     </div>
@@ -23,7 +23,7 @@
       
       <!-- Intro Card / Text Block -->
       <div class="w-full md:w-[30vw] flex-shrink-0 md:pr-10 mb-8 md:mb-0">
-          <h2 class="md:hidden text-sm font-bold font-display uppercase tracking-widest text-gray-400 mb-4">le modèle</h2>
+          <h2 class="md:hidden text-sm font-bold font-display tracking-widest text-gray-400 mb-4">le modèle</h2>
           
           <h3 class="font-display font-bold text-4xl md:text-7xl mb-6 leading-[0.95] text-kaliva-black">
               <div class="overflow-hidden">
@@ -44,13 +44,13 @@
                <svg class="w-full h-full p-2" viewBox="0 0 100 100">
                   <path id="curve" d="M 50 50 m -37 0 a 37 37 0 1 1 74 0 a 37 37 0 1 1 -74 0" fill="transparent"/>
                   <text fontSize="14">
-                      <textPath href="#curve" class="uppercase font-bold tracking-widest">
+                      <textPath href="#curve" class= font-bold tracking-widest">
                           glissez pour explorer •
                       </textPath>
                   </text>
                </svg>
              </div>
-             <span class="text-xs font-bold uppercase tracking-widest">glissez</span>
+             <span class="text-xs font-bold tracking-widest">glissez</span>
           </div> -->
       </div>
 
@@ -286,10 +286,10 @@ onUnmounted(() => {
       }
       
       /* Hide scrollbar but keep functionality */
-      ::-webkit-scrollbar {
+      /* ::-webkit-scrollbar {
         width: 0px;
         background: transparent;
-      }
+      } */
       
       .grain-overlay {
         position: fixed;

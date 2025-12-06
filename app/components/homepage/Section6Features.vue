@@ -346,7 +346,7 @@ onUnmounted(() => {
       <!-- HERO -->
       <div ref="heroRef" class="absolute inset-0 flex flex-col items-center justify-center z-20 pointer-events-none text-center">
          <div class="relative">
-            <h5 class="font-display font-bold text-6xl md:text-9xl text-black tracking-tighter mb-4 mix-blend-multiply opacity-90">
+            <h5 class="font-display font-bold text-6xl md:text-7xl text-black tracking-tighter mb-4 mix-blend-multiply opacity-90">
               pourquoi rejoindre <span class="font-dancuq">KALIVA</span> ?
             </h5>
          </div>
@@ -402,11 +402,11 @@ onUnmounted(() => {
               </GsapButton>
             </NuxtLink>
             
-            <div class="mt-8 text-center">
+            <!-- <div class="mt-8 text-center">
                <p class="text-[15px] font-mono tracking-[0.3em] text-black">
                  <span class="font-dancuq font-bold">KALIVA</span> l'immobilier autrement.
                </p>
-            </div>
+            </div> -->
          </div>
       </div>
 
