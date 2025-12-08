@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="mt-40 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
+  <section ref="section" class="mt-20 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
     <div class="md:container px-4">
       <div ref="faqRow" class="md:flex gap-8 md:opacity-0">
         <h1 ref="faqTitle"
@@ -139,7 +139,7 @@ onMounted(() => {
       scrollTrigger: {
         trigger: section.value,
         start: "top top",
-        end: "+=2500",
+        end: "+=5",
         scrub: true,
         pin: true,
       },

@@ -82,10 +82,12 @@ interface _GlobalComponents {
     'Section1': typeof import("../../app/components/homepage/Section1.vue")['default']
     'Section10': typeof import("../../app/components/homepage/Section10.vue")['default']
     'Section11': typeof import("../../app/components/homepage/Section11.vue")['default']
+    'Section11Final': typeof import("../../app/components/homepage/Section11Final.vue")['default']
     'Section11Item': typeof import("../../app/components/homepage/Section11Item.vue")['default']
     'Section12': typeof import("../../app/components/homepage/Section12.vue")['default']
     'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
     'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
+    'Section3Headline': typeof import("../../app/components/homepage/Section3Headline.vue")['default']
     'Section4': typeof import("../../app/components/homepage/Section4.vue")['default']
     'Section4Hero': typeof import("../../app/components/homepage/Section4Hero.vue")['default']
     'Section4Mission': typeof import("../../app/components/homepage/Section4Mission.vue")['default']
@@ -142,6 +144,10 @@ interface _GlobalComponents {
     'TextType': typeof import("../../app/components/TextType/TextType.vue")['default']
     'ThePreloader': typeof import("../../app/components/ThePreloader.vue")['default']
     'TiltedCard': typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']
+    'ButtonsCapsuleTokenButton': typeof import("../../app/components/buttons/CapsuleTokenButton.vue")['default']
+    'ButtonsCyberBlade': typeof import("../../app/components/buttons/CyberBlade.vue")['default']
+    'ButtonsDimensionalRift': typeof import("../../app/components/buttons/DimensionalRift.vue")['default']
+    'ButtonsEventHorizon': typeof import("../../app/components/buttons/EventHorizon.vue")['default']
     'CommonCursor': typeof import("../../app/components/common/Cursor.vue")['default']
     'CommonGsapButton': typeof import("../../app/components/common/GsapButton.vue")['default']
     'CommonMagneticButton': typeof import("../../app/components/common/MagneticButton.vue")['default']
@@ -287,10 +293,12 @@ interface _GlobalComponents {
     'LazySection1': LazyComponent<typeof import("../../app/components/homepage/Section1.vue")['default']>
     'LazySection10': LazyComponent<typeof import("../../app/components/homepage/Section10.vue")['default']>
     'LazySection11': LazyComponent<typeof import("../../app/components/homepage/Section11.vue")['default']>
+    'LazySection11Final': LazyComponent<typeof import("../../app/components/homepage/Section11Final.vue")['default']>
     'LazySection11Item': LazyComponent<typeof import("../../app/components/homepage/Section11Item.vue")['default']>
     'LazySection12': LazyComponent<typeof import("../../app/components/homepage/Section12.vue")['default']>
     'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
     'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
+    'LazySection3Headline': LazyComponent<typeof import("../../app/components/homepage/Section3Headline.vue")['default']>
     'LazySection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
     'LazySection4Hero': LazyComponent<typeof import("../../app/components/homepage/Section4Hero.vue")['default']>
     'LazySection4Mission': LazyComponent<typeof import("../../app/components/homepage/Section4Mission.vue")['default']>
@@ -347,6 +355,10 @@ interface _GlobalComponents {
     'LazyTextType': LazyComponent<typeof import("../../app/components/TextType/TextType.vue")['default']>
     'LazyThePreloader': LazyComponent<typeof import("../../app/components/ThePreloader.vue")['default']>
     'LazyTiltedCard': LazyComponent<typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']>
+    'LazyButtonsCapsuleTokenButton': LazyComponent<typeof import("../../app/components/buttons/CapsuleTokenButton.vue")['default']>
+    'LazyButtonsCyberBlade': LazyComponent<typeof import("../../app/components/buttons/CyberBlade.vue")['default']>
+    'LazyButtonsDimensionalRift': LazyComponent<typeof import("../../app/components/buttons/DimensionalRift.vue")['default']>
+    'LazyButtonsEventHorizon': LazyComponent<typeof import("../../app/components/buttons/EventHorizon.vue")['default']>
     'LazyCommonCursor': LazyComponent<typeof import("../../app/components/common/Cursor.vue")['default']>
     'LazyCommonGsapButton': LazyComponent<typeof import("../../app/components/common/GsapButton.vue")['default']>
     'LazyCommonMagneticButton': LazyComponent<typeof import("../../app/components/common/MagneticButton.vue")['default']>

@@ -2,14 +2,14 @@
   <div ref="root" class="bg-foreground text-background min-h-screen">
     <!-- page loader-->
     <div v-if="isPageLoading" class="fixed inset-0 z-[9999] flex items-center justify-center bg-foreground">
-      <Logo v-show="showLogo" ref="animatedLogo" class="cursor-target" />
+      <FullLogo v-show="showLogo" ref="animatedLogo" class="cursor-target" />
     </div>
     <!--page loader ends-->
     <!--HeroSection -->
     <section class="flex flex-col md:flex-row h-[100svh] md:h-auto md:min-h-screen relative hero-section">
       <aside class="px-4 py-5 w-full md:w-[190px] flex flex-col justify-between">
 
-        <Logo class="cursor-target cursor-pointer" ref="headerLogo" />
+        <Logo class="cursor-target cursor-pointer h-[40px] w-[155px]" ref="headerLogo" />
 
 
 
@@ -27,17 +27,18 @@
             </h1>
             <div class="anime-elements">
               <NuxtLink href="https://app.kaliva.ch/register">
-                <GsapButton variant="outlined"
-                  class="!rounded !border border-black bg-gradient-to-b from-black to-[#333] w-full mt-6 hover:text-black"
-                  type="submit">
-                  rejoindre KΛLIVΛ
-                </GsapButton>
+                <!-- <EventHorizon class="mt-6" /> -->
+                 <GsapButton variant="outlined"
+                        class="!rounded-full h-10 px-10 !text-[14px] mt-6 !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black font-dancuq"
+                        type="submit">
+              rejoindre KALIVA
+            </GsapButton>
               </NuxtLink>
             </div>
 
             <div class="anime-elements">
               <NuxtLink href="https://app.kaliva.ch/login">
-                <GsapButton variant="filled" class="!rounded w-full mt-2" flair-class="bg-black" type="submit">
+                <GsapButton variant="filled" class="!rounded-full h-10 px-10 !text-[14px] !border border-black w-full hover:text-white font-dancuq mt-2" flair-class="bg-black" type="submit">
                   se connecter
                 </GsapButton>
               </NuxtLink>
@@ -145,6 +146,8 @@
 
 <script setup>
 import Logo from '~/components/icons/Logo.vue'
+import FullLogo from '~/components/icons/FullLogo.vue'
+import EventHorizon from '~/components/buttons/EventHorizon.vue'
 import gsap from 'gsap'
 import HeroDescription from '~/components/icons/HeroDescription.vue'
 import EyeLock from '~/components/icons/EyeLock.vue'
@@ -254,14 +257,21 @@ const startLoadingAnimation = async () => {
               const fromRect = animatedEl.getBoundingClientRect()
               const toRect = headerEl.getBoundingClientRect()
 
-              const deltaX = toRect.left - fromRect.left
-              const deltaY = toRect.top - fromRect.top
-              const scale = toRect.width / fromRect.width
+              // Calculate centers to ensure precise alignment
+              const fromCX = fromRect.left + fromRect.width / 2
+              const fromCY = fromRect.top + fromRect.height / 2
+              const toCX = toRect.left + toRect.width / 2
+              const toCY = toRect.top + toRect.height / 2
+
+              const deltaX = toCX - fromCX
+              const deltaY = toCY - fromCY
 
               gsap.to(animatedEl, {
                 x: deltaX,
                 y: deltaY,
-                scale,
+                width: toRect.width,
+                height: toRect.height,
+                scale: 1, // Ensure scale is reset or explicitly handled if needed, though width/height handles resizing
                 duration: 1,
                 ease: 'power2.inOut',
                 onComplete: async () => {

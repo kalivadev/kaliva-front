@@ -53,7 +53,7 @@
       class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden shadow-[0_-50px_100px_rgba(0,0,0,0.8)] origin-bottom will-change-transform"
     >
       <!-- Card Internals Container -->
-      <div ref="cardRef" class="relative w-full h-full overflow-hidden">
+      <div ref="cardRef" class="relative w-full h-full overflow-hidden concrete-texture">
         
         <!-- Noise Texture -->
         <div 
@@ -64,21 +64,23 @@
 
 
         <!-- Grid Decor -->
-        <div class="absolute inset-0 flex justify-between px-[15%] pointer-events-none opacity-[0.03] z-0">
+        <!-- <div class="absolute inset-0 flex justify-between px-[15%] pointer-events-none opacity-[0.5] z-0">
            <div class="w-[1px] h-full bg-black" />
            <div class="w-[1px] h-full bg-black" />
-        </div>
+        </div> -->
 
         <!-- Content Wrapper -->
         <div class="relative z-20 h-full flex flex-col items-center justify-center text-center px-6 md:px-12">
           
           <!-- Top Label -->
-          <div ref="labelRef" class="mb-12 flex flex-col items-center gap-4 opacity-0 will-change-transform">
+          <div ref="labelRef" class="mb-10 flex flex-col items-center gap-4 opacity-0 will-change-transform">
             <span class="text-xs tracking-[0.3em] font-semibold text-neutral-500 lowercase">
               cercle privé
             </span>
-            <div class="w-[1px] h-12 bg-neutral-200"></div>
+            
           </div>
+
+          <div class="w-[2px] h-24 bg-gradient-to-b from-black/20 to-black/0 rounded-full mb-10"></div>
 
           <!-- The Explanation - Char by Char Splitting Logic -->
           <div ref="brandTextContainerRef" class="max-w-5xl mx-auto mb-20 flex flex-wrap justify-center leading-[1.1]">
@@ -109,12 +111,11 @@
 
           <!-- CTA -->
           <div ref="ctaRef" class="relative z-30 opacity-0 will-change-transform">
-             <MagneticButton 
-               variant="solid" 
-               class="md:scale-110 !bg-gradient-to-b !from-[#333333] !to-black !text-white !border !border-white/10 hover:!opacity-95 shadow-2xl !font-bold !tracking-widest lowercase"
-             >
-                rejoindre kaliva
-             </MagneticButton>
+             <CapsuleTokenButton 
+               class="md:scale-110"
+               text="rejoindre KALIVA"
+               subtext="accès privé"
+             />
           </div>
 
         </div>
@@ -128,7 +129,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import MagneticButton from './MagneticButton.vue';
+import CapsuleTokenButton from '../buttons/CapsuleTokenButton.vue';
 import LightRays from '../LightRays/LightRays.vue';
 
 gsap.registerPlugin(ScrollTrigger);

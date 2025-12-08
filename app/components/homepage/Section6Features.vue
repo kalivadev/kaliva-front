@@ -5,6 +5,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import * as THREE from 'three';
 import { ArrowRight } from 'lucide-vue-next';
 import GsapButton from '~/components/common/GsapButton.vue';
+import CyberBlade from '~/components/buttons/CyberBlade.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -392,7 +393,7 @@ onUnmounted(() => {
          <div class="group cursor-pointer relative">
             <div class="absolute -inset-4 bg-black/5 blur-2xl rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
             
-            <NuxtLink to="/signup">
+            <!-- <NuxtLink to="/signup">
               <GsapButton
                 variant="outlined"
                 class="!rounded-full md:h-16 px-10 md:!text-3xl !border border-black bg-black text-white hover:bg-transparent hover:text-black transition-colors duration-300"
@@ -400,7 +401,9 @@ onUnmounted(() => {
               >
                 rejoindre <span class="font-dancuq">KALIVA</span>
               </GsapButton>
-            </NuxtLink>
+            </NuxtLink> -->
+
+            <CyberBlade class="mt-6" />
             
             <!-- <div class="mt-8 text-center">
                <p class="text-[15px] font-mono tracking-[0.3em] text-black">

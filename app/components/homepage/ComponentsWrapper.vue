@@ -1,6 +1,7 @@
 <template>
   <Section1/>
   <!-- <Section2/> -->
+  <Section3Headline/>
   <Section3/>
   <Section4Hero/>
   <Section4/>
@@ -14,6 +15,7 @@
   <Section9/>
   <Section10/>
   <Section11/>
+  <Section11Final/>
   <Section12/>
 </template>
 

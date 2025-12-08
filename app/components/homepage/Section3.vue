@@ -2,12 +2,9 @@
   <div class="mt-20 md:mt-20 w-full bg-[#F5F5F5]">
   <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
 
-    <h1 ref="headline"
-      class="text-3xl md:text-[70px] font-bold text-center mx-auto md:leading-[80px] mt-20 md:mt-60 md:opacity-0 md:translate-y-10 min-h-[160px]">
-      <p v-if="width > 768 ? showHeadline : true" ref="blurTextRef" class="flex flex-wrap justify-center"></p>
-    </h1>
 
-    <div class="w-full flex-1 relative min-h-[800px] mt-10 md:-mt-20">
+
+    <div class="w-full flex-1 relative h-full flex items-center justify-center">
       <ScrollStack ref="scrollStackRef" :controlled="true" :item-distance="80" :item-scale="0.05" :item-stack-distance="10">
         <ScrollStackItem v-for="(card, index) in cards" :key="index"
           :item-class-name="`flex flex-col justify-center items-center !h-[400px] shadow-lg transition-colors duration-500 ${index % 2 !== 0 ? 'bg-[#111] border border-white/10' : 'bg-white border border-black/10'}`">
@@ -95,13 +92,11 @@ if (process.client) {
 
 const section = ref(null);
 const badge = ref(null);
-const headline = ref(null);
 const bgSection = ref(null);
 const aboutWrapper = ref(null);
 const aboutTextRef = ref(null);
 const scrollStackRef = ref(null);
-const blurTextRef = ref(null);
-const showHeadline = ref(false)
+
 const { width, height } = useWindowSize()
 
 const cards = ref([
@@ -110,60 +105,7 @@ const cards = ref([
   "qu'une simple vitrine digitale sans sélection.",
 ]);
 
-// Create blur text animation manually with support for styled words
-const createBlurText = () => {
-  if (!blurTextRef.value || !showHeadline.value) return;
-  
-  const text = "chez KALIVA, nous pensons que l'immobilier mérite mieux.";
-  const words = text.split(" ");
-  
-  // Clear existing content
-  blurTextRef.value.innerHTML = "";
-  
-  // Create word elements with animation
-  words.forEach((word, index) => {
-    const span = document.createElement("span");
-    span.style.display = "inline-block";
-    span.style.willChange = "transform, filter, opacity";
-    span.style.filter = "blur(10px)";
-    span.style.opacity = "0";
-    span.style.transform = "translateY(-50px)";
-    
-    // Add font-dancuq class to KALIVA
-    if (word.includes("KALIVA")) {
-      span.classList.add("font-dancuq");
-    }
-    
-    span.textContent = word;
-    blurTextRef.value.appendChild(span);
-    
-    // Add space after word (except last)
-    if (index < words.length - 1) {
-      const space = document.createTextNode("\u00A0");
-      blurTextRef.value.appendChild(space);
-    }
-    
-    // Animate each word
-    setTimeout(() => {
-      gsap.to(span, {
-        filter: "blur(5px)",
-        opacity: 0.5,
-        y: 5,
-        duration: 0.175,
-        ease: "power2.out",
-        onComplete: () => {
-          gsap.to(span, {
-            filter: "blur(0px)",
-            opacity: 1,
-            y: 0,
-            duration: 0.175,
-            ease: "power2.out",
-          });
-        }
-      });
-    }, index * 200);
-  });
-};
+
 
 onMounted(() => {
   // Main section animation
@@ -189,7 +131,7 @@ onMounted(() => {
       },
     });
 
-    // Separate animation for Badge and Headline (No Scrub)
+    // Separate animation for Badge (No Scrub)
     const introTl = gsap.timeline({
       scrollTrigger: {
         trigger: section.value,
@@ -203,23 +145,7 @@ onMounted(() => {
       opacity: 1,
       duration: 0.6,
       ease: "power2.out",
-    })
-    .to(
-      headline.value,
-      {
-        y: 0, opacity: 1, duration: 0.6, ease: "power2.out", onStart: () => {
-          showHeadline.value = true;
-          setTimeout(createBlurText, 50);
-        },
-        onReverseComplete: () => {
-          showHeadline.value = false;
-          if (blurTextRef.value) {
-            blurTextRef.value.innerHTML = "";
-          }
-        },
-      },
-      "-=0.4"
-    );
+    });
 
 
     // === Text split + letter animation for aboutTextRef ===
@@ -275,10 +201,6 @@ onMounted(() => {
 
   })
   
-  // Mobile: Create blur text immediately
-  if (width.value <= 768) {
-    showHeadline.value = true;
-    setTimeout(createBlurText, 50);
-  }
+
 });
 </script>

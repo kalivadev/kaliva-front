@@ -25,6 +25,9 @@ export default defineNuxtConfig({
   },
     vite: {
         plugins: [tailwindcss(),],
+        server: {
+            allowedHosts: ['georgianna-lowerable-laurene.ngrok-free.dev'],
+        },
     },
     shadcn: {
         prefix: '',

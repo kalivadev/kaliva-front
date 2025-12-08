@@ -1,5 +1,7 @@
 <!--
 	Installed from https://vue-bits.dev/ui/
+
+  FadeContent.vue
 -->
 
 <template>

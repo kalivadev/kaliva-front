@@ -1,6 +1,6 @@
 <template>
-  <section ref="section" class="container py-20 font-secondary min-h-screen flex flex-col justify-center">
-    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10">
+  <section ref="section" class="font-secondary flex flex-col justify-center concrete-texture">
+    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10 container mt-20 mb-20">
       <div class="space-y-10 md:space-y-6">
         <div class=" md:opacity-0 md:translate-y-10" v-for="(block, i) in missionBlocks" :key="i"
              :ref="el => missionRefs[i] = el">

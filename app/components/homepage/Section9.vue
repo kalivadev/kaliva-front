@@ -43,15 +43,15 @@
         </h1>
         
         <!-- Subtitle inside the mask to share scale animation -->
-        <div class="font-black text-[4.7vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-dancuq"
+        <!-- <div class="font-black text-[2.8vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-syne uppercase"
           :style="{ 
             backgroundImage: `url('/properties/7.png')`,
             WebkitBackgroundClip: 'text',
             backgroundClip: 'text',
             WebkitTextFillColor: 'transparent',
           }">
-          L'IMMOBILIER AUTREMENT
-        </div>
+          L'immobilier, approché différemment.
+        </div> -->
       </div>
 
     </div>

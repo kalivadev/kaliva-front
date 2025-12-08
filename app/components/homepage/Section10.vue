@@ -48,12 +48,12 @@
           </div>
         </div>
 
-        <div
+        <!-- <div
           class="s10-scroll-indicator absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 mix-blend-difference"
         >
           <span class="text-[10px] md:text-xs tracking-[0.3em]">scroll</span>
           <ArrowDown class="animate-bounce" :size="20" />
-        </div>
+        </div> -->
       </section>
 
       <!-- MANIFESTO SECTION -->

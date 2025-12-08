@@ -6,7 +6,7 @@
 
     <!-- Top Right Header -->
     <div class="absolute top-0 right-0 p-6 md:p-8 lg:p-12 z-30">
-      <h1 class="text-2xl md:text-4xl lg:text-5xl italic text-black tracking-tight leading-none opacity-90">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl text-black tracking-tight leading-none opacity-90">
         Comment ça marche.
       </h1>
     </div>
@@ -41,7 +41,7 @@
           <Transition mode="out-in" @enter="enterContent" @leave="leaveContent">
             <div :key="activeIndex" class="flex flex-col relative w-full">
               <h3
-                class="text-3xl md:text-5xl lg:text-7xl italic font-bold mb-3 md:mb-6 text-neutral-900 leading-[0.95] md:leading-[0.9]">
+                class="text-3xl md:text-5xl lg:text-7xl font-bold mb-3 md:mb-6 text-neutral-900 leading-[0.95] md:leading-[0.9]">
                 {{ activeStep.title }}
               </h3>
 

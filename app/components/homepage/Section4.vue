@@ -32,10 +32,13 @@
                 <h2 class="text-6xl md:text-9xl font-bold text-white tracking-tighter mb-10 leading-[0.85]">
                   rejoindre <br/> le cercle.
                 </h2>
-                <button class="group relative px-10 py-5 rounded-full bg-white text-black overflow-hidden transition-all hover:scale-105">
-                  <span class="relative z-10 text-xl font-bold lowercase tracking-tight">apply for access</span>
+                <NuxtLink to="https://app.kaliva.ch/register">
+                  <button class="group relative px-10 py-5 rounded-full bg-white text-black overflow-hidden transition-all hover:scale-105">
+                  <span class="relative z-10 text-xl font-bold tracking-tight">rejoindre <span class="font-dancuq">KALIVA</span></span>
                   <div class="absolute inset-0 bg-neutral-200 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
                 </button>
+                </NuxtLink>
+        
              </div>
           </div>
 
@@ -77,12 +80,12 @@
         </div>
 
         <!-- Scroll Hint -->
-        <div class="absolute bottom-12 right-12 z-50 mix-blend-difference pointer-events-none">
+        <!-- <div class="absolute bottom-12 right-12 z-50 mix-blend-difference pointer-events-none">
            <div class="text-white text-xs font-bold tracking-[0.2em] uppercase opacity-40 flex items-center gap-4 animate-pulse">
             
             <span class="block w-16 h-[1px] bg-white"></span>
           </div>
-        </div>
+        </div> -->
 
       </div>
     </div>

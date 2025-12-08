@@ -105,50 +105,56 @@ onMounted(() => {
     // ========================
     // HERO ANIMATIONS
     // ========================
-    const tl = gsap.timeline();
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: heroContainer.value,
+        start: "top 60%", // Starts when the top of the section hits 60% of the viewport height
+        toggleActions: "play reverse play reverse", // Replays on scroll up/down
+      }
+    });
 
     // 1. Initial State
-    gsap.set(".hero-char", { yPercent: 110, opacity: 0 }); 
-    gsap.set(logo.value, { scale: 0.8, opacity: 0, rotation: -55 }); 
-    gsap.set(".hero-desc-line", { y: 30, opacity: 0 });
-    gsap.set(".hero-separator", { scaleX: 0 });
-    gsap.set(".hero-small-line", { scaleY: 0, transformOrigin: "top" });
+    // 2. Premium Entrance Sequence (Updated with User's Reveal Animation)
+    
+    // A. Label/Container Animation (Optional/Adapted if needed, skipping for strictly big text to avoid layout break, or applying just y/opacity if needed)
+    // For now we focus on the char reveal as per instructions.
 
-    // 2. Premium Entrance Sequence
-    
-    // Step A: Title Reveal
-    tl.to(".hero-char", {
-      yPercent: 0,
-      opacity: 1,
-      duration: 0.8,
-      ease: "power4.out",
-      stagger: 0.02, 
-    })
-    
-    // Step B: Stylish Line Expand (Left to Right)
-    .to(".hero-separator", {
-      scaleX: 1,
-      duration: 1.2,
-      ease: "expo.out",
-      transformOrigin: "left center"
-    }, "-=0.4")
+    // B. Character Reveal (Original: charElements2)
+    tl.fromTo(".hero-char",
+      { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+      { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.02, duration: 1.2, ease: "power4.out" }
+    );
 
-    // Step C: Content & Logo Reveal
-    .to([".hero-desc-line", logo.value], {
-      y: 0,
-      opacity: 1,
-      scale: 1, 
-      duration: 0.8,
-      stagger: 0.1,
-      ease: "power2.out",
-    }, "-=0.8")
+    // C. Underline/Separator Reveal (Original: underlineRef)
+    tl.fromTo(".hero-separator",
+      { scaleX: 0, opacity: 0 },
+      { scaleX: 1, opacity: 1, duration: 1.2, ease: "power3.out" },
+      "-=1.0"
+    );
+
+    // D. CTA/Description Reveal (Original: ctaRef)
+    // We also include the logo reveal here to maintain the section's flow
+    // D. Description Lines Reveal (Updated to match charElements2 style)
+    tl.fromTo(".hero-desc-line",
+      { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+      { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.1, duration: 1.2, ease: "power4.out" },
+      "-=0.8"
+    );
+
+    // E. Small Vertical Line Reveal
+    tl.fromTo(".hero-small-line",
+        { scaleY: 0, opacity: 0, transformOrigin: "top" }, 
+        { scaleY: 1, opacity: 1, duration: 1, ease: "power3.out" },
+        "-=1.0"
+    );
     
-    // Step D: Vertical Small Line Expand
-    .to(".hero-small-line", {
-      scaleY: 1,
-      duration: 0.6,
-      ease: "power2.out"
-    }, "-=0.6");
+    // Ensure Logo enters nicely too (matching the style or parallel)
+    // Using a compatible reveal for the logo
+    tl.fromTo(logo.value, 
+      { scale: 0.8, opacity: 0, y: 20, rotation: -55 },
+      { scale: 1, opacity: 1, y: 0, rotation: -55, duration: 1, ease: "elastic.out(1, 0.75)" },
+      "<" // Start with the description/CTA
+    );
 
     // 3. Oblique Rotation (Oscillating -55 to +55)
     gsap.to(logo.value, {
