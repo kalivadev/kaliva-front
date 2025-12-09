@@ -50,7 +50,12 @@
             <span v-for="(char, k) in splitText(step.num)" :key="'num'+k" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
           </h1>
           <h6 class="md:text-6xl text-4xl text-center md:text-start">
-            <span v-for="(char, k) in splitText(step.title)" :key="'title'+k" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
+            <template v-for="(word, w) in splitTextWords(step.title)" :key="'title-w'+w">
+              <span class="inline-block whitespace-nowrap">
+                <span v-for="(char, k) in splitText(word)" :key="'title-c'+w+k" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
+              </span>
+              <span v-if="w < splitTextWords(step.title).length - 1" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ ' ' }}</span>
+            </template>
           </h6>
 
 
@@ -97,6 +102,10 @@ const steps = [
 
 const splitText = (text) => {
   return text.split("");
+};
+
+const splitTextWords = (text) => {
+  return text.split(" ");
 };
 
 onMounted(async () => {

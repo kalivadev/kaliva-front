@@ -7,55 +7,6 @@
     <!-- <CustomCursor /> -->
 
     <main class="w-full">
-      <!-- HERO SECTION -->
-      <section
-        ref="heroContainerRef"
-        class="relative min-h-screen w-full flex flex-col items-center justify-center bg-black text-white px-6 md:px-12 overflow-hidden"
-      >
-        <div class="max-w-7xl mx-auto text-center z-10 flex flex-col gap-8 md:gap-12">
-          <h1 class="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">
-            <span
-              v-for="(word, wi) in splitText(title)"
-              :key="wi"
-              class="inline-block whitespace-nowrap mr-[0.25em] overflow-hidden align-top"
-            >
-              <span
-                v-for="(char, ci) in word.chars"
-                :key="ci"
-                class="hero-char inline-block leading-[1.1] will-change-transform"
-              >
-                {{ char }}
-              </span>
-            </span>
-          </h1>
-
-          <div class="overflow-hidden">
-            <h2 class="text-sm md:text-xl lg:text-2xl font-medium tracking-widest text-gray-400">
-              <span
-                v-for="(word, wi) in splitText(subtitle)"
-                :key="wi"
-                class="inline-block whitespace-nowrap mr-[0.25em] overflow-hidden align-top"
-              >
-                <span
-                  v-for="(char, ci) in word.chars"
-                  :key="ci"
-                  class="hero-sub-char inline-block leading-[1.1] will-change-transform"
-                >
-                  {{ char }}
-                </span>
-              </span>
-            </h2>
-          </div>
-        </div>
-
-        <!-- <div
-          class="s10-scroll-indicator absolute bottom-12 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-50 mix-blend-difference"
-        >
-          <span class="text-[10px] md:text-xs tracking-[0.3em]">scroll</span>
-          <ArrowDown class="animate-bounce" :size="20" />
-        </div> -->
-      </section>
-
       <!-- MANIFESTO SECTION -->
       <section ref="manifestoSectionRef" class="bg-[#111] text-white relative z-40">
         <div ref="manifestoTriggerRef" class="h-screen w-[400%] flex flex-nowrap overflow-hidden">
@@ -118,10 +69,6 @@ const splitText = (text: string) => {
   }));
 };
 
-// --- HERO DATA ---
-const title = "vendre un bien immobilier ne devrait pas être complexe, long ou coûteux.";
-const subtitle = "chez kaliva, nous vous redonnons le contrôle.";
-
 // --- MANIFESTO DATA ---
 const manifestoItems = [
   {
@@ -140,11 +87,10 @@ const manifestoItems = [
     title: "prix de réserve",
     desc: "un prix de réserve est fixé entre vous et kaliva. si atteint, la vente se réalise. sinon, vous décidez d'accepter ou non.",
   },
-];
+  ];
 
 // --- REFS ---
 const rootRef = ref<HTMLElement | null>(null);
-const heroContainerRef = ref<HTMLElement | null>(null);
 const manifestoSectionRef = ref<HTMLElement | null>(null);
 const manifestoTriggerRef = ref<HTMLElement | null>(null);
 
@@ -165,30 +111,6 @@ onMounted(async () => {
   // ✅ Scope strict -> aucune collision avec Section11 (ou autre)
   ctx = gsap.context(() => {
     const q = gsap.utils.selector(rootRef.value!);
-
-    gsap.from(q('.hero-char'), {
-      yPercent: 130,
-      stagger: 0.015,
-      duration: 1.2,
-      ease: 'power4.out',
-      delay: 0.2,
-    });
-
-    gsap.from(q('.hero-sub-char'), {
-      yPercent: 130,
-      stagger: 0.01,
-      duration: 1,
-      ease: 'power4.out',
-      delay: 0.8,
-    });
-
-    gsap.from(q('.s10-scroll-indicator'), {
-      opacity: 0,
-      y: 20,
-      duration: 1,
-      delay: 1.5,
-      ease: 'power2.out',
-    });
 
     const slides = Array.from(q('.s10-manifesto-slide')) as HTMLElement[];
 

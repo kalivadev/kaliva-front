@@ -857,20 +857,18 @@ const resetOfferForm = () => {
   offerSuccessMessage.value = ''
 }
 
+// const API_BASE = 'http://kaliva.test/api/v1'
+
 const submitOffer = async () => {
-  // Reset des états
   offerErrors.value = {}
   offerSuccessMessage.value = ''
-  
+
   const listingUuid = getActiveListingUuid()
-  
-  // Sécurité basique
   if (!listingUuid) {
-    offerErrors.value.amount = "Erreur technique : listing introuvable."
+    offerErrors.value.amount = "Ce bien n'accepte pas d'offres pour le moment."
     return
   }
 
-  // Validation frontend
   if (!offerAmount.value || Number(offerAmount.value) <= 0) {
     offerErrors.value.amount = 'Merci de renseigner un montant d’offre valide.'
   }
@@ -884,25 +882,22 @@ const submitOffer = async () => {
   offerLoading.value = true
 
   try {
-    // --- ETAPE 1 : Initialiser le CSRF ---
-    // On s'assure que le cookie est bien posé sur le domaine principal (.kaliva.ch)
-    await fetch('https://app.kaliva.ch/sanctum/csrf-cookie', {
+    // 1) Récupérer / rafraîchir le cookie CSRF de Sanctum
+    await fetch('http://kaliva.test/sanctum/csrf-cookie', {
       method: 'GET',
-      credentials: 'include', // Obligatoire
+      credentials: 'include',
+      mode: 'cors',
     })
 
-    // --- ETAPE 2 : Récupérer le Token XSRF ---
-    // Fonction utilitaire pour lire le cookie (Laravel le rend lisible par JS par défaut)
+    // 2) Lire le cookie XSRF-TOKEN posé par Laravel
     const getXsrfTokenFromCookie = () => {
-      const match = document.cookie.match(new RegExp('(^| )XSRF-TOKEN=([^;]+)'))
-      return match ? decodeURIComponent(match[2]) : null
+      const match = document.cookie.match(/XSRF-TOKEN=([^;]+)/)
+      return match ? decodeURIComponent(match[1]) : ''
     }
 
     const xsrfToken = getXsrfTokenFromCookie()
-
-    // Petite sécurité : si pas de token, le POST va échouer de toute façon
     if (!xsrfToken) {
-      throw new Error('Échec de l\'initialisation de sécurité (CSRF Missing).')
+      console.error('XSRF-TOKEN cookie introuvable après /sanctum/csrf-cookie')
     }
 
     const payload = {
@@ -911,68 +906,118 @@ const submitOffer = async () => {
       validity_days: offerValidityDays.value,
     }
 
-    // --- ETAPE 3 : Soumission ---
-    // Assure-toi que API_BASE pointe bien vers 'https://app.kaliva.ch/api'
+    // 3) Appel à l’API protégée, AVEC X-XSRF-TOKEN et les cookies
     const res = await fetch(`${API_BASE}/listings/${listingUuid}/offers`, {
       method: 'POST',
       headers: {
-        'Accept': 'application/json',
+        Accept: 'application/json',
         'Content-Type': 'application/json',
-        'X-XSRF-TOKEN': xsrfToken, // Le header magique pour Sanctum
+        'X-XSRF-TOKEN': xsrfToken, // 👈 ESSENTIEL pour passer le CSRF
       },
-      credentials: 'include', // Envoie le cookie de session Laravel
+      credentials: 'include', // 👈 envoie les cookies de session + XSRF
       mode: 'cors',
       body: JSON.stringify(payload),
     })
 
     const json = await res.json()
 
-    // --- GESTION DES ERREURS HTTP ---
     if (!res.ok) {
-      
-      // CAS 1 : Non authentifié (Session expirée ou jamais connecté)
-      if (res.status === 401) {
-         // On redirige l'utilisateur vers le login du Dashboard
-         // On ajoute l'URL actuelle en paramètre pour qu'il revienne ici après login
-         const currentUrl = window.location.href
-         window.location.href = `https://app.kaliva.ch/login?redirect_url=${encodeURIComponent(currentUrl)}`
-         return
-      }
-
-      // CAS 2 : Erreur de validation (422)
       if (res.status === 422 && json?.errors) {
-        offerErrors.value.amount = json.errors.amount?.[0] 
-        offerErrors.value.message = json.errors.message?.[0]
-        // S'il y a une erreur globale
-        if (!offerErrors.value.amount && !offerErrors.value.message) {
-             offerErrors.value.amount = json.message
-        }
-      } 
-      // CAS 3 : Règle métier (ex: Listing fermé) ou autre erreur backend
-      else if (json?.message) {
+        offerErrors.value.amount = json.errors.amount?.[0] ?? offerErrors.value.amount
+        offerErrors.value.message = json.errors.message?.[0] ?? offerErrors.value.message
+      } else if (json?.message) {
         offerErrors.value.amount = json.message
-      } 
-      // CAS 4 : Fallback
-      else {
-        offerErrors.value.amount = 'Une erreur inconnue est survenue.'
+      } else {
+        offerErrors.value.amount = 'Une erreur est survenue lors de l’envoi de votre offre.'
       }
       return
     }
 
-    // --- SUCCES ---
-    offerSuccessMessage.value = 'Votre offre a bien été envoyée !'
+    offerSuccessMessage.value =
+      'Votre offre a bien été envoyée. Vous recevrez une notification si elle est retenue.'
 
     setTimeout(() => {
       offerDialog.value = false
       resetOfferForm()
     }, 2000)
-
   } catch (e) {
-    console.error('Erreur soumission:', e)
-    // On affiche une erreur générique sauf si c'est nous qui l'avons levée
-    offerErrors.value.amount = e.message || 'Impossible de contacter le serveur.'
+    console.error('submitOffer error', e)
+    offerErrors.value.amount = 'Impossible de soumettre votre offre pour le moment.'
   } finally {
     offerLoading.value = false
   }
 }
+
+// const submitOffer = async () => {
+//   offerErrors.value = {}
+//   offerSuccessMessage.value = ''
+
+//   const listingUuid = getActiveListingUuid()
+//   if (!listingUuid) {
+//     offerErrors.value.amount = "Ce bien n'accepte pas d'offres pour le moment."
+//     return
+//   }
+
+//   if (!offerAmount.value || Number(offerAmount.value) <= 0) {
+//     offerErrors.value.amount = 'Merci de renseigner un montant d’offre valide.'
+//   }
+
+//   if (!offerAcceptTerms.value) {
+//     offerErrors.value.accept = 'Vous devez accepter la transmission de votre offre.'
+//   }
+
+//   if (Object.keys(offerErrors.value).length > 0) {
+//     return
+//   }
+
+//   offerLoading.value = true
+
+//   try {
+//     const payload = {
+//       amount: Number(offerAmount.value),
+//       message: offerMessage.value || null,
+//       validity_days: offerValidityDays.value,
+//     }
+
+//     const res = await fetch(api(`/listings/${listingUuid}/offers`), {
+//       method: 'POST',
+//       headers: {
+//         Accept: 'application/json',
+//         'Content-Type': 'application/json',
+//       },
+//       // IMPORTANT : pour Sanctum (kaliva.ch <-> app.kaliva.ch)
+//       credentials: 'include',
+//       mode: 'cors',
+//       body: JSON.stringify(payload),
+//     })
+
+//     const json = await res.json()
+
+//     if (!res.ok) {
+//       if (res.status === 422 && json?.errors) {
+//         // Validation backend
+//         offerErrors.value.amount = json.errors.amount?.[0] ?? offerErrors.value.amount
+//         offerErrors.value.message = json.errors.message?.[0] ?? offerErrors.value.message
+//       } else if (json?.message) {
+//         offerErrors.value.amount = json.message
+//       } else {
+//         offerErrors.value.amount = 'Une erreur est survenue lors de l’envoi de votre offre.'
+//       }
+//       return
+//     }
+
+//     // Succès
+//     offerSuccessMessage.value = 'Votre offre a bien été envoyée. Vous recevrez une notification si elle est retenue.'
+//     // Tu peux éventuellement fermer le dialog après un petit délai
+//     setTimeout(() => {
+//       offerDialog.value = false
+//       resetOfferForm()
+//     }, 2000)
+//   } catch (e) {
+//     console.error('submitOffer error', e)
+//     offerErrors.value.amount = 'Impossible de soumettre votre offre pour le moment.'
+//   } finally {
+//     offerLoading.value = false
+//   }
+// }
 </script>

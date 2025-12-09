@@ -1,5 +1,5 @@
 <template>
-  <section ref="section" class="mt-20 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
+  <section id="section12" ref="section" class="mt-20 pt-20 font-secondary bg-gradient-to-r from-black to-[#333] text-white">
     <div class="md:container px-4">
       <div ref="faqRow" class="md:flex gap-8 md:opacity-0">
         <h1 ref="faqTitle"

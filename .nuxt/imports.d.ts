@@ -33,6 +33,7 @@ export { definePageMeta } from '../node_modules/nuxt/dist/pages/runtime/composab
 export { defineLazyHydrationComponent } from '#app/composables/lazy-hydration';
 export { useGsap, waitForRefs } from '../app/composables/animations';
 export { useTransitionComposable } from '../app/composables/transition-composable';
+export { useCursor, CursorVariant } from '../app/composables/useCursor';
 export { verticalLoop, horizontalLoop } from '../app/utils/gsapHelpers';
 export { useImage } from '../node_modules/@nuxt/image/dist/runtime/composables';
 export { autocompleteUtil as tw } from '../node_modules/@nuxtjs/tailwindcss/dist/runtime/utils';

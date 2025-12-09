@@ -2,10 +2,7 @@
   <div class="relative concrete-texture selection:bg-kaliva-gold/30">
     
     <!-- Intro Indicator -->
-    <div class="fixed bottom-8 right-8 z-50 flex flex-col items-center gap-2">
-      <span class="text-[10px] tracking-widest uppercase text-black writing-vertical-rl">Scroll</span>
-      <div class="w-[1px] h-12 bg-black/50 animate-pulse"></div>
-    </div>
+    <!-- <ScrollIndicator /> -->
 
     <!-- Main Section -->
     <section ref="triggerRef" class="h-screen w-full relative overflow-hidden flex items-center">
@@ -74,6 +71,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import ScrollIndicator from '@/components/common/ScrollIndicator.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
