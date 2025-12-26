@@ -1,71 +1,62 @@
 <template>
-  <section ref="section" class="md:container md:mt-20 py-20 font-secondary">
-    <div class="grid md:grid-cols-2 max-w-7xl mx-auto">
+  <section ref="sectionRef" class="w-full md:mt-20 py-20 bg-[#111111] overflow-hidden">
+    <div class="grid md:grid-cols-2 max-w-7xl mx-auto px-4 md:px-0">
       <!-- LEFT (Pinned) -->
       <div
-          ref="leftPanel"
-          class="border-8 md:border-r-0 border-[#e3e3e3] rounded-4xl md:rounded-tr-none md:rounded-br-none p-10 h-[560px] flex flex-col justify-between bg-white"
+        ref="leftPanelRef"
+        class="border-8 md:border-r-0 border-[#e3e3e3] rounded-4xl md:rounded-tr-none md:rounded-br-none p-10 h-[560px] flex flex-col justify-between bg-[#111111] text-white"
       >
-        <h1 class="text-4xl text-reveal-container">
-          <span class="inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText('investir,')" :key="'l1'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-          </span>
-          <br/>
-          <span class="inline-block whitespace-nowrap">
-            <span v-for="(char, i) in splitText(`ce n'est pas négocier !`)" :key="'l2'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-          </span>
-          <br/>
-          <span class="font-bold inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText(`c'est décider.`)" :key="'l3'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-          </span>
-        </h1>
-        <h5 class="text-[20px] text-reveal-container">
-           <span class="inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText('avec ')" :key="'l4'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-           </span>
-           <span class="font-dancuq inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText('KALIVA,')" :key="'l5'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-           </span>
-           <br/>
-           <span class="inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText('concentrez-vous sur')" :key="'l6'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-           </span>
-           <br/>
-           <span class="inline-block whitespace-nowrap">
-             <span v-for="(char, i) in splitText('ce qui compte :')" :key="'l7'+i" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-           </span>
-        </h5>
+        <div>
+          <TextReveal 
+            text="investir," 
+            className="text-4xl" 
+          />
+          <TextReveal 
+            text="ce n'est pas négocier !" 
+            className="text-4xl" 
+          />
+          <TextReveal 
+            text="c'est décider." 
+            className="text-4xl font-bold" 
+          />
+        </div>
+
+        <div class="mt-auto">
+          <div class="flex items-center gap-2">
+             <TextReveal text="avec" className="text-[20px]" />
+             <TextReveal text="KALIVA," className="text-[20px] font-dancuq" />
+          </div>
+          <TextReveal text="concentrez-vous sur" className="text-[20px]" />
+          <TextReveal text="ce qui compte :" className="text-[20px]" />
+        </div>
       </div>
 
       <!-- RIGHT (Scroll content) -->
-      <div ref="rightPanel">
+      <div ref="rightPanelRef">
         <div
-            v-for="(step, i) in steps"
-            :key="i"
-            class="border-8 border-[#e3e3e3] rounded-4xl md:rounded-tl-none md:rounded-bl-none p-10 h-[560px] flex flex-col justify-between bg-white mt-10 md:mt-0 "
+          v-for="(step, i) in steps"
+          :key="i"
+          class="border-8 border-[#e3e3e3] rounded-4xl md:rounded-tl-none md:rounded-bl-none p-10 h-[560px] flex flex-col justify-center items-start gap-4 bg-[#111111] text-white mt-10 md:mt-0"
         >
-          <h1
-              class="text-[150px] leading-[150px] text-[#E5E7EB] font-tertiray text-center md:text-start"
-          >
-            <span v-for="(char, k) in splitText(step.num)" :key="'num'+k" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-          </h1>
-          <h6 class="md:text-6xl text-4xl text-center md:text-start">
-            <template v-for="(word, w) in splitTextWords(step.title)" :key="'title-w'+w">
-              <span class="inline-block whitespace-nowrap">
-                <span v-for="(char, k) in splitText(word)" :key="'title-c'+w+k" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ char }}</span>
-              </span>
-              <span v-if="w < splitTextWords(step.title).length - 1" class="char-reveal-2 inline-block whitespace-pre will-change-transform">{{ ' ' }}</span>
-            </template>
-          </h6>
+          <TextReveal 
+            :text="step.num" 
+            className="text-[120px] md:text-[150px] leading-[0.8] text-[#222222] font-black tracking-tighter"
+          />
+          
+          <TextReveal 
+            :text="step.title" 
+            className="md:text-6xl text-4xl font-bold text-start"
+          />
 
-
-          <NuxtLink to="/signup" v-if="i === 2">
-            <GsapButton variant="outlined"
-                        :ref="(el) => updateCtaRef(el)"
-                        class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] hover:text-black"
-                        type="submit">
-              rejoindre <span class="font-dancuq">KALIVA</span>
-            </GsapButton>
+          <NuxtLink to="https://app.kaliva.ch/register" v-if="i === 2" target="_blank" class="mt-6">
+            <CapsuleTokenButton
+              :ref="(el) => updateCtaRef(el)"
+              subtext="accès privé"
+            >
+              <template #text>
+                rejoindre <span class="font-dancuq">KALIVA</span>
+              </template>
+            </CapsuleTokenButton>
           </NuxtLink>
         </div>
       </div>
@@ -74,95 +65,107 @@
 </template>
 
 <script setup>
-import gsap from "gsap";
-import ScrollTrigger from "gsap/ScrollTrigger";
-import GsapButton from '@/components/common/GsapButton.vue'
+import { ref, onMounted, onUnmounted } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import TextReveal from './TextReveal.vue';
+import CapsuleTokenButton from '@/components/buttons/CapsuleTokenButton.vue';
 
-
-// ✅ Register plugins (CSSPlugin + ScrollTrigger)
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
-const section = ref(null);
-const leftPanel = ref(null);
-const rightPanel = ref(null);
+const steps = [
+  { num: "01", title: "détectez la bonne opportunité" },
+  { num: "02", title: "décidez avec toutes les cartes en mains" },
+  { num: "03", title: "optimisez vos rendements" },
+];
+
+const sectionRef = ref(null);
+const leftPanelRef = ref(null);
+const rightPanelRef = ref(null);
 const ctaRef = ref(null);
 
-// Helper for ref update in v-for
 const updateCtaRef = (el) => {
   if (el) ctaRef.value = el.$el || el;
 };
 
-const steps = [
-  {num: "01", title: "détectez la bonne opportunité"},
-  {num: "02", title: "décidez avec toutes les cartes en mains"},
-  {num: "03", title: "optimisez vos rendements"},
-];
-
-const splitText = (text) => {
-  return text.split("");
+const scrollToAdvisor = () => {
+    const el = document.getElementById('advisor');
+    if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+    }
 };
 
-const splitTextWords = (text) => {
-  return text.split(" ");
-};
+let ctx;
 
-onMounted(async () => {
-  await nextTick();
+onMounted(() => {
+    ctx = gsap.context(() => {
+      // 1. Left Panel Initial Animations
+      const leftChars = leftPanelRef.value?.querySelectorAll('.char-reveal');
+      if (leftChars?.length) {
+        gsap.fromTo(leftChars,
+          { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+          { 
+            y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', 
+            stagger: 0.02, duration: 1.2, ease: "power4.out",
+            scrollTrigger: {
+              trigger: sectionRef.value,
+              start: "top 75%",
+              toggleActions: "play none none reverse"
+            }
+          }
+        );
+      }
 
-  const mm = gsap.matchMedia();
+      // 2. Right Panel Step Animations
+      const stepElements = Array.from(rightPanelRef.value?.children || []);
+      stepElements.forEach((stepEl, index) => {
+        const stepChars = stepEl.querySelectorAll('.char-reveal');
+        
+        if (stepChars.length > 0) {
+          const tl = gsap.timeline({
+            scrollTrigger: {
+              trigger: stepEl,
+              start: "top 65%",
+              toggleActions: "play none none reverse"
+            }
+          });
 
-  // --- REVEAL ANIMATION (Global for the section) ---
-  const charElements2 = section.value?.querySelectorAll('.char-reveal-2');
-  
-  if (charElements2 && charElements2.length > 0) {
-      const revealTl = gsap.timeline({ 
-        paused: true,
-        scrollTrigger: {
-            trigger: section.value,
-            start: "top 75%",
-            toggleActions: "play none none reverse" 
+          tl.fromTo(stepChars,
+            { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
+            { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.01, duration: 1.2, ease: "power4.out" }
+          );
+
+          // Animate CTA in final step
+          if (index === 2 && ctaRef.value) {
+            tl.fromTo(ctaRef.value,
+              { scale: 0.8, opacity: 0, y: 20 },
+              { scale: 1, opacity: 1, y: 0, duration: 1, ease: "elastic.out(1, 0.75)" },
+              "-=0.8"
+            );
+          }
         }
       });
-      // 2. REVEAL ANIMATION (Content inside Card - adapted for section)
-      
-      // Note: labelRef logic excluded as we use charElements2 for all text as requested "tous les textes"
-      
-      if (charElements2) {
-          revealTl.fromTo(charElements2,
-            { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
-            { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.02, duration: 1.2, ease: "power4.out" },
-            // Removed offset "-=0.6" as it's the start of the timeline
-          );
-      }
 
-      // underlineRef logic excluded as generic underlines not present/targeted explicitly
-      
-      if (ctaRef.value) {
-          revealTl.fromTo(ctaRef.value,
-            { scale: 0.8, opacity: 0, y: 20 },
-            { scale: 1, opacity: 1, y: 0, duration: 1, ease: "elastic.out(1, 0.75)" },
-            "-=0.8"
-          );
-      }
-  }
+      // 3. Pinning Logic
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px)", () => {
+        if (!sectionRef.value || !leftPanelRef.value || !rightPanelRef.value) return;
 
-  mm.add("(min-width: 768px)", () => {
+        ScrollTrigger.create({
+          trigger: sectionRef.value,
+          start: "top top",
+          end: () => `+=${rightPanelRef.value.scrollHeight - leftPanelRef.value.offsetHeight}`,
+          pin: leftPanelRef.value,
+          pinSpacing: false,
+          scrub: false,
+        });
+      });
+    }, sectionRef.value); // Scope to sectionRef
+});
 
-
-    if (!section.value || !leftPanel.value || !rightPanel.value) return;
-
-    // Pin left panel while right content scrolls
-    ScrollTrigger.create({
-      trigger: section.value,
-      start: "top top",
-      end: () =>
-          `+=${rightPanel.value.scrollHeight - leftPanel.value.offsetHeight}`,
-      pin: leftPanel.value,
-      pinSpacing: false,
-      scrub: false,
-    });
-  })
+onUnmounted(() => {
+    ctx && ctx.revert();
 });
 </script>

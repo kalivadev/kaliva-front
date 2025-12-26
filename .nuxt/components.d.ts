@@ -67,6 +67,7 @@ export const TabsContent: typeof import("../app/components/ui/tabs/index")['Tabs
 export const TabsList: typeof import("../app/components/ui/tabs/index")['TabsList']
 export const TabsTrigger: typeof import("../app/components/ui/tabs/index")['TabsTrigger']
 export const Textarea: typeof import("../app/components/ui/textarea/index")['Textarea']
+export const BackgroundPattern: typeof import("../app/components/homepage/BackgroundPattern.vue")['default']
 export const ComponentsWrapper: typeof import("../app/components/homepage/ComponentsWrapper.vue")['default']
 export const CounterAnimation: typeof import("../app/components/homepage/CounterAnimation.vue")['default']
 export const CustomCursor: typeof import("../app/components/homepage/CustomCursor.vue")['default']
@@ -89,6 +90,7 @@ export const Section11Item: typeof import("../app/components/homepage/Section11I
 export const Section12: typeof import("../app/components/homepage/Section12.vue")['default']
 export const Section2: typeof import("../app/components/homepage/Section2.vue")['default']
 export const Section3: typeof import("../app/components/homepage/Section3.vue")['default']
+export const Section3About: typeof import("../app/components/homepage/Section3About.vue")['default']
 export const Section3Headline: typeof import("../app/components/homepage/Section3Headline.vue")['default']
 export const Section4: typeof import("../app/components/homepage/Section4.vue")['default']
 export const Section4Hero: typeof import("../app/components/homepage/Section4Hero.vue")['default']
@@ -99,6 +101,7 @@ export const Section6Features: typeof import("../app/components/homepage/Section
 export const Section7: typeof import("../app/components/homepage/Section7.vue")['default']
 export const Section8: typeof import("../app/components/homepage/Section8.vue")['default']
 export const Section9: typeof import("../app/components/homepage/Section9.vue")['default']
+export const TextReveal: typeof import("../app/components/homepage/TextReveal.vue")['default']
 export const Counter: typeof import("../app/components/homepage/counter/Counter.vue")['default']
 export const CounterCustomCursor: typeof import("../app/components/homepage/counter/CustomCursor.vue")['default']
 export const CounterFooterMarquee: typeof import("../app/components/homepage/counter/FooterMarquee.vue")['default']
@@ -129,6 +132,7 @@ export const HeroMenu: typeof import("../app/components/HeroMenu.vue")['default'
 export const LightRays: typeof import("../app/components/LightRays/LightRays.vue")['default']
 export const LiquidEther: typeof import("../app/components/LiquidEther/LiquidEther.vue")['default']
 export const MagicBento: typeof import("../app/components/MagicBento/MagicBento.vue")['default']
+export const NotableBadge: typeof import("../app/components/NotableBadge.vue")['default']
 export const PixelTransition: typeof import("../app/components/PixelTransition/PixelTransition.vue")['default']
 export const PropertyCarousel: typeof import("../app/components/PropertyCarousel.vue")['default']
 export const PropertyDetailsDialog: typeof import("../app/components/PropertyDetailsDialog.vue")['default']
@@ -148,6 +152,7 @@ export const TextType: typeof import("../app/components/TextType/TextType.vue")[
 export const ThePreloader: typeof import("../app/components/ThePreloader.vue")['default']
 export const TiltedCard: typeof import("../app/components/TiltedCard/TiltedCard.vue")['default']
 export const ButtonsCapsuleTokenButton: typeof import("../app/components/buttons/CapsuleTokenButton.vue")['default']
+export const ButtonsCapsuleTokenButtonJoin: typeof import("../app/components/buttons/CapsuleTokenButtonJoin.vue")['default']
 export const ButtonsCyberBlade: typeof import("../app/components/buttons/CyberBlade.vue")['default']
 export const ButtonsDimensionalRift: typeof import("../app/components/buttons/DimensionalRift.vue")['default']
 export const ButtonsEventHorizon: typeof import("../app/components/buttons/EventHorizon.vue")['default']
@@ -156,6 +161,7 @@ export const CommonGsapButton: typeof import("../app/components/common/GsapButto
 export const CommonMagneticButton: typeof import("../app/components/common/MagneticButton.vue")['default']
 export const CommonScrollIndicator: typeof import("../app/components/common/ScrollIndicator.vue")['default']
 export const CommonSpinner: typeof import("../app/components/common/Spinner.vue")['default']
+export const CommonUniverseBackground: typeof import("../app/components/common/UniverseBackground.vue")['default']
 export const CommonFormCDatePicker: typeof import("../app/components/common/form/CDatePicker.vue")['default']
 export const CommonFormCField: typeof import("../app/components/common/form/CField.vue")['default']
 export const CommonFormCForm: typeof import("../app/components/common/form/CForm.vue")['default']
@@ -282,6 +288,7 @@ export const LazyTabsContent: LazyComponent<typeof import("../app/components/ui/
 export const LazyTabsList: LazyComponent<typeof import("../app/components/ui/tabs/index")['TabsList']>
 export const LazyTabsTrigger: LazyComponent<typeof import("../app/components/ui/tabs/index")['TabsTrigger']>
 export const LazyTextarea: LazyComponent<typeof import("../app/components/ui/textarea/index")['Textarea']>
+export const LazyBackgroundPattern: LazyComponent<typeof import("../app/components/homepage/BackgroundPattern.vue")['default']>
 export const LazyComponentsWrapper: LazyComponent<typeof import("../app/components/homepage/ComponentsWrapper.vue")['default']>
 export const LazyCounterAnimation: LazyComponent<typeof import("../app/components/homepage/CounterAnimation.vue")['default']>
 export const LazyCustomCursor: LazyComponent<typeof import("../app/components/homepage/CustomCursor.vue")['default']>
@@ -304,6 +311,7 @@ export const LazySection11Item: LazyComponent<typeof import("../app/components/h
 export const LazySection12: LazyComponent<typeof import("../app/components/homepage/Section12.vue")['default']>
 export const LazySection2: LazyComponent<typeof import("../app/components/homepage/Section2.vue")['default']>
 export const LazySection3: LazyComponent<typeof import("../app/components/homepage/Section3.vue")['default']>
+export const LazySection3About: LazyComponent<typeof import("../app/components/homepage/Section3About.vue")['default']>
 export const LazySection3Headline: LazyComponent<typeof import("../app/components/homepage/Section3Headline.vue")['default']>
 export const LazySection4: LazyComponent<typeof import("../app/components/homepage/Section4.vue")['default']>
 export const LazySection4Hero: LazyComponent<typeof import("../app/components/homepage/Section4Hero.vue")['default']>
@@ -314,6 +322,7 @@ export const LazySection6Features: LazyComponent<typeof import("../app/component
 export const LazySection7: LazyComponent<typeof import("../app/components/homepage/Section7.vue")['default']>
 export const LazySection8: LazyComponent<typeof import("../app/components/homepage/Section8.vue")['default']>
 export const LazySection9: LazyComponent<typeof import("../app/components/homepage/Section9.vue")['default']>
+export const LazyTextReveal: LazyComponent<typeof import("../app/components/homepage/TextReveal.vue")['default']>
 export const LazyCounter: LazyComponent<typeof import("../app/components/homepage/counter/Counter.vue")['default']>
 export const LazyCounterCustomCursor: LazyComponent<typeof import("../app/components/homepage/counter/CustomCursor.vue")['default']>
 export const LazyCounterFooterMarquee: LazyComponent<typeof import("../app/components/homepage/counter/FooterMarquee.vue")['default']>
@@ -344,6 +353,7 @@ export const LazyHeroMenu: LazyComponent<typeof import("../app/components/HeroMe
 export const LazyLightRays: LazyComponent<typeof import("../app/components/LightRays/LightRays.vue")['default']>
 export const LazyLiquidEther: LazyComponent<typeof import("../app/components/LiquidEther/LiquidEther.vue")['default']>
 export const LazyMagicBento: LazyComponent<typeof import("../app/components/MagicBento/MagicBento.vue")['default']>
+export const LazyNotableBadge: LazyComponent<typeof import("../app/components/NotableBadge.vue")['default']>
 export const LazyPixelTransition: LazyComponent<typeof import("../app/components/PixelTransition/PixelTransition.vue")['default']>
 export const LazyPropertyCarousel: LazyComponent<typeof import("../app/components/PropertyCarousel.vue")['default']>
 export const LazyPropertyDetailsDialog: LazyComponent<typeof import("../app/components/PropertyDetailsDialog.vue")['default']>
@@ -363,6 +373,7 @@ export const LazyTextType: LazyComponent<typeof import("../app/components/TextTy
 export const LazyThePreloader: LazyComponent<typeof import("../app/components/ThePreloader.vue")['default']>
 export const LazyTiltedCard: LazyComponent<typeof import("../app/components/TiltedCard/TiltedCard.vue")['default']>
 export const LazyButtonsCapsuleTokenButton: LazyComponent<typeof import("../app/components/buttons/CapsuleTokenButton.vue")['default']>
+export const LazyButtonsCapsuleTokenButtonJoin: LazyComponent<typeof import("../app/components/buttons/CapsuleTokenButtonJoin.vue")['default']>
 export const LazyButtonsCyberBlade: LazyComponent<typeof import("../app/components/buttons/CyberBlade.vue")['default']>
 export const LazyButtonsDimensionalRift: LazyComponent<typeof import("../app/components/buttons/DimensionalRift.vue")['default']>
 export const LazyButtonsEventHorizon: LazyComponent<typeof import("../app/components/buttons/EventHorizon.vue")['default']>
@@ -371,6 +382,7 @@ export const LazyCommonGsapButton: LazyComponent<typeof import("../app/component
 export const LazyCommonMagneticButton: LazyComponent<typeof import("../app/components/common/MagneticButton.vue")['default']>
 export const LazyCommonScrollIndicator: LazyComponent<typeof import("../app/components/common/ScrollIndicator.vue")['default']>
 export const LazyCommonSpinner: LazyComponent<typeof import("../app/components/common/Spinner.vue")['default']>
+export const LazyCommonUniverseBackground: LazyComponent<typeof import("../app/components/common/UniverseBackground.vue")['default']>
 export const LazyCommonFormCDatePicker: LazyComponent<typeof import("../app/components/common/form/CDatePicker.vue")['default']>
 export const LazyCommonFormCField: LazyComponent<typeof import("../app/components/common/form/CField.vue")['default']>
 export const LazyCommonFormCForm: LazyComponent<typeof import("../app/components/common/form/CForm.vue")['default']>

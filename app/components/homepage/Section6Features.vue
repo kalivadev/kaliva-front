@@ -315,7 +315,7 @@ onMounted(() => {
        tl.to(ctaRef.value, {
            autoAlpha: 1, x: 0, filter: "blur(0px)",
            duration: 0.15, ease: "power3.out"
-       }, 0.92);
+       }, 1.0);
     }
   });
 });
@@ -367,7 +367,7 @@ onUnmounted(() => {
       <!-- SECTION 2 -->
       <div ref="section2Ref" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none invisible text-center px-4">
           <h2 class="font-display text-5xl md:text-8xl text-black font-bold mb-6 tracking-tight leading-none">
-            zero<br/><span class="text-black/40">intermédiaire</span>
+            zéro<br/><span class="text-black/40">intermédiaire</span>
           </h2>
           <div class="w-16 h-[1px] bg-black/20 mb-8"></div>
           <p class="font-body text-black text-lg md:text-[32px] font-light leading-relaxed max-w-3xl">
@@ -378,7 +378,7 @@ onUnmounted(() => {
       <!-- SECTION 3 -->
       <div ref="section3Ref" class="absolute inset-0 flex flex-col items-center justify-center z-30 pointer-events-none invisible text-center px-4">
           <div class="inline-block border border-black/10 rounded-full px-4 py-1 mb-8 backdrop-blur-md">
-              <span class="text-[15px] font-mono tracking-widest text-black">vérification certifiée</span>
+              <span class="text-[15px] tracking-widest text-black">vérification certifiée</span>
           </div>
           <h2 class="font-display text-5xl md:text-8xl text-black font-bold mb-8 tracking-tight leading-none">
             gain de temps<br/><span class="text-black/40">et efficacité</span>
@@ -403,7 +403,7 @@ onUnmounted(() => {
               </GsapButton>
             </NuxtLink> -->
 
-            <CyberBlade class="mt-6" />
+            <!-- <CyberBlade class="mt-6" /> -->
             
             <!-- <div class="mt-8 text-center">
                <p class="text-[15px] font-mono tracking-[0.3em] text-black">

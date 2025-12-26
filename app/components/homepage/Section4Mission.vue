@@ -1,6 +1,8 @@
 <template>
-  <section ref="section" class="font-secondary flex flex-col justify-center">
-    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10 container mt-20 mb-20">
+  <section ref="section" class="font-secondary flex flex-col justify-center relative overflow-hidden bg-white">
+    <BackgroundPattern />
+    
+    <div ref="missionValues" class="md:grid md:grid-cols-2 gap-10 container mt-20 mb-20 relative z-10">
       <div class="space-y-10 md:space-y-6">
         <div class=" md:opacity-0 md:translate-y-10" v-for="(block, i) in missionBlocks" :key="i"
              :ref="el => missionRefs[i] = el">
@@ -13,7 +15,7 @@
           >
             <SpotlightCard class-name="!p-0 border-0" spotlight-color="rgba(51, 51, 51, 0.45)">
               <div
-                  class="border-8 border-muted-foreground/20 rounded-3xl p-10"
+                  class="border-8 border-muted-foreground/20 rounded-3xl p-10 bg-white"
               >
                 <div class="flex items-center gap-10 border-b pb-10 mb-10">
                   <div>
@@ -39,7 +41,7 @@
             :display-overlay-content="false"
         >
           <SpotlightCard class-name="!p-0 border-0 !h-full" spotlight-color="rgba(51, 51, 51, 0.45)">
-            <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 pt-20  "
+            <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 pt-20 bg-white"
             >
               <div class="flex items-center gap-10 border-b pb-10 mb-10">
                 <div>
@@ -57,7 +59,7 @@
                 soigneusement protégées. </p>
               <p class="text-2xl mt-15"><span class="font-bold">performance</span> <br> un processus soigneusement
                 élaboré
-                pour garantir une rapidité optimale </p>
+                pour garantir une rapidité optimale. </p>
             </section>
           </SpotlightCard>
         </TiltedCard>
@@ -73,6 +75,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import TiltedCard from "~/components/TiltedCard/TiltedCard.vue";
 import SpotlightCard from "~/components/SpotlightCard/SpotlightCard.vue";
 import Shape4 from "~/components/icons/Shape4.vue";
+import BackgroundPattern from "~/components/homepage/BackgroundPattern.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);

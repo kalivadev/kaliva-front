@@ -53,7 +53,8 @@
       class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden shadow-[0_-50px_100px_rgba(0,0,0,0.8)] origin-bottom will-change-transform"
     >
       <!-- Card Internals Container -->
-      <div ref="cardRef" class="relative w-full h-full overflow-hidden concrete-texture">
+      <div ref="cardRef" class="relative w-full h-full overflow-hidden">
+        <BackgroundPattern />
         
         <!-- Noise Texture -->
         <div 
@@ -75,7 +76,7 @@
           <!-- Top Label -->
           <div ref="labelRef" class="mb-10 flex flex-col items-center gap-4 opacity-0 will-change-transform">
             <span class="text-xs tracking-[0.3em] font-semibold text-neutral-500 lowercase">
-              cercle privé
+              réseau exclusif
             </span>
             
           </div>
@@ -95,12 +96,10 @@
                    </span>
                 </span>
               </span>
-              <!-- Underline -->
-              <span ref="underlineRef" class="absolute bottom-1 left-0 w-full h-[3px] bg-black/5 rounded-full origin-left"></span>
             </div>
 
             <!-- Rest of the sentence -->
-             <span v-for="(word, i) in 'est le cercle privé qui vous donne accès au marché immobilier caché.'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.5em] py-2">
+             <span v-for="(word, i) in 'est le réseau exclusif qui vous donne accès au marché immobilier caché.'.split(' ')" :key="i" class="inline-block whitespace-nowrap mr-[0.5em] py-2">
                 <span v-for="(char, j) in word.split('')" :key="j" class="inline-block overflow-hidden align-bottom">
                    <span class="char-reveal-2 block transform-gpu will-change-transform text-2xl md:text-5xl text-neutral-800">
                      {{ char }}
@@ -113,9 +112,12 @@
           <div ref="ctaRef" class="relative z-30 opacity-0 will-change-transform">
              <CapsuleTokenButton 
                class="md:scale-110"
-               text="rejoindre KALIVA"
                subtext="accès privé"
-             />
+             >
+               <template #text>
+                 rejoindre <span class="font-dancuq">KALIVA</span>
+               </template>
+             </CapsuleTokenButton>
           </div>
 
         </div>
@@ -131,6 +133,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import CapsuleTokenButton from '../buttons/CapsuleTokenButton.vue';
 import LightRays from '../LightRays/LightRays.vue';
+import BackgroundPattern from './BackgroundPattern.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -144,7 +147,6 @@ const titleLine2Ref = ref<HTMLElement | null>(null);
 
 const labelRef = ref<HTMLElement | null>(null);
 const brandTextContainerRef = ref<HTMLElement | null>(null);
-const underlineRef = ref<HTMLElement | null>(null);
 const ctaRef = ref<HTMLElement | null>(null);
 
 const mouse = ref({ x: 0, y: 0 });
@@ -242,14 +244,6 @@ onMounted(() => {
         );
     }
 
-    if (underlineRef.value) {
-        revealTl.fromTo(underlineRef.value,
-          { scaleX: 0, opacity: 0 },
-          { scaleX: 1, opacity: 1, duration: 1.2, ease: "power3.out" },
-          "-=1.0"
-        );
-    }
-
     if (ctaRef.value) {
         revealTl.fromTo(ctaRef.value,
           { scale: 0.8, opacity: 0, y: 20 },
@@ -263,9 +257,9 @@ onMounted(() => {
       scrollTrigger: {
         trigger: containerRef.value,
         start: "top top",
-        end: "+=150%", 
+        end: "+=100%", 
         pin: true,
-        scrub: 1.5,
+        scrub: 0.5,
         anticipatePin: 1,
         onUpdate: (self) => {
           if (self.progress > 0.55) {

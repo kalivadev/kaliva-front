@@ -76,7 +76,7 @@
       </div>
     </div>
 
-    <Footer/>
+    <Footer id="contact" />
   </section>
 </template>
 

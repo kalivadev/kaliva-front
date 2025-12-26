@@ -1,1 +1,0 @@
-import{_ as r}from"./DlAUqK2U.js";import{c as t,a as o,m as a}from"#entry";const n={};function c(e,s){return o(),t("main",null,[a(e.$slots,"default")])}const _=r(n,[["render",c]]);export{_ as default};

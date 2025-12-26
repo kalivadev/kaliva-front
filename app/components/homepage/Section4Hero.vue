@@ -2,8 +2,10 @@
   <!-- HERO SECTION -->
   <section 
     ref="heroContainer" 
-    class="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-20 pb-12 overflow-hidden bg-background feature-hero concrete-texture"
+    class="relative min-h-screen flex flex-col justify-center px-6 md:px-12 lg:px-20 pt-20 pb-12 overflow-hidden bg-white feature-hero"
   >
+    <BackgroundPattern />
+    
     <div class="hero-content relative z-10 w-full max-w-7xl mx-auto">
       
       <!-- === TITLE SECTION === -->
@@ -24,7 +26,7 @@
         <!-- Line 2: Grey "investisseurs qualifiés." -->
         <div class="flex flex-nowrap items-center gap-[2.5vw] text-[#979797]">
            <div class="text-2xl sm:text-4xl md:text-[70px] lg:text-[100px] leading-none font-bold tracking-tight flex shrink-0">
-              <span v-for="(char, i) in splitText('investisseurs qualifiés.')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform">{{ char }}</span>
+              <span v-for="(char, i) in splitText('investisseurs qualifiés')" :key="i" class="hero-char inline-block whitespace-pre will-change-transform">{{ char }}</span>
            </div>
         </div>
       </div>
@@ -87,6 +89,7 @@
 import { ref, onMounted, onUnmounted } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import BackgroundPattern from './BackgroundPattern.vue';
 
 // --- REF DEFINITIONS ---
 const heroContainer = ref(null);
@@ -116,13 +119,11 @@ onMounted(() => {
     // 1. Initial State
     // 2. Premium Entrance Sequence (Updated with User's Reveal Animation)
     
-    // A. Label/Container Animation (Optional/Adapted if needed, skipping for strictly big text to avoid layout break, or applying just y/opacity if needed)
-    // For now we focus on the char reveal as per instructions.
-
-    // B. Character Reveal (Original: charElements2)
+    // A. Character Reveal (Original: charElements2)
     tl.fromTo(".hero-char",
       { y: 80, opacity: 0, rotate: 2, filter: 'blur(10px)' },
-      { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.02, duration: 1.2, ease: "power4.out" }
+      { y: 0, opacity: 1, rotate: 0, filter: 'blur(0px)', stagger: 0.02, duration: 1.2, ease: "power4.out" },
+      "<+=0.2" // Overlap slightly with background
     );
 
     // C. Underline/Separator Reveal (Original: underlineRef)
@@ -184,21 +185,5 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-/* Concrete Texture */
-.concrete-texture {
-  background-color: #e6e6e4;
-  position: relative;
-}
-.concrete-texture::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0.4;
-  pointer-events: none;
-  filter: contrast(120%) brightness(100%);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 250 250' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter2'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.6' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter2)' opacity='0.5'/%3E%3C/svg%3E");
-}
+/* No extra styles needed */
 </style>

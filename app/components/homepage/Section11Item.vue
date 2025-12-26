@@ -16,7 +16,7 @@
       :class="[
         isActive 
           ? 'bg-black text-white shadow-2xl scale-110 md:scale-125 z-10' 
-          : 'bg-white text-neutral-400 hover:text-neutral-600 hover:border-neutral-300'
+          : 'bg-gradient-to-br from-neutral-50 to-neutral-200 border border-neutral-300 text-neutral-500 shadow-[2px_2px_4px_rgba(0,0,0,0.1),inset_1px_1px_1px_rgba(255,255,255,1)] rounded-full hover:border-neutral-400'
       ]"
       :style="{ rotate: `${textRotation}deg` }"
       @mouseenter="hover = true"

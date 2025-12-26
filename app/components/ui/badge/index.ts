@@ -16,6 +16,8 @@ export const badgeVariants = cva(
          "border-transparent bg-destructive text-white [a&]:hover:bg-destructive/90 focus-visible:ring-destructive/20 dark:focus-visible:ring-destructive/40 dark:bg-destructive/60",
         outline:
           "text-foreground [a&]:hover:bg-accent [a&]:hover:text-accent-foreground",
+        void:
+          "bg-transparent shadow-[inset_2px_2px_8px_rgba(0,0,0,0.4)] text-zinc-500 rounded-4xl border border-white/5 hover:shadow-[inset_4px_4px_12px_rgba(0,0,0,0.6)] transition-shadow duration-300",
       },
     },
     defaultVariants: {

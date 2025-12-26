@@ -283,7 +283,7 @@ export const ScrollStackItem = defineComponent({
       willChange: 'scroll-position',
     }"
   >
-    <div class="px-4 md:px-20 pt-[10vh] pb-20 md:pb-[50rem] min-h-screen scroll-stack-inner">
+    <div class="px-4 md:px-20 pt-[10vh] pb-20 md:pb-20 min-h-screen scroll-stack-inner">
     <!-- <div class="pb-[50rem] min-h-screen scroll-stack-inner"> -->
       <slot />
       <!-- Spacer so the last pin can release cleanly -->

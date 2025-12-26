@@ -67,6 +67,7 @@ interface _GlobalComponents {
     'TabsList': typeof import("../../app/components/ui/tabs/index")['TabsList']
     'TabsTrigger': typeof import("../../app/components/ui/tabs/index")['TabsTrigger']
     'Textarea': typeof import("../../app/components/ui/textarea/index")['Textarea']
+    'BackgroundPattern': typeof import("../../app/components/homepage/BackgroundPattern.vue")['default']
     'ComponentsWrapper': typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']
     'CounterAnimation': typeof import("../../app/components/homepage/CounterAnimation.vue")['default']
     'CustomCursor': typeof import("../../app/components/homepage/CustomCursor.vue")['default']
@@ -89,6 +90,7 @@ interface _GlobalComponents {
     'Section12': typeof import("../../app/components/homepage/Section12.vue")['default']
     'Section2': typeof import("../../app/components/homepage/Section2.vue")['default']
     'Section3': typeof import("../../app/components/homepage/Section3.vue")['default']
+    'Section3About': typeof import("../../app/components/homepage/Section3About.vue")['default']
     'Section3Headline': typeof import("../../app/components/homepage/Section3Headline.vue")['default']
     'Section4': typeof import("../../app/components/homepage/Section4.vue")['default']
     'Section4Hero': typeof import("../../app/components/homepage/Section4Hero.vue")['default']
@@ -99,6 +101,7 @@ interface _GlobalComponents {
     'Section7': typeof import("../../app/components/homepage/Section7.vue")['default']
     'Section8': typeof import("../../app/components/homepage/Section8.vue")['default']
     'Section9': typeof import("../../app/components/homepage/Section9.vue")['default']
+    'TextReveal': typeof import("../../app/components/homepage/TextReveal.vue")['default']
     'Counter': typeof import("../../app/components/homepage/counter/Counter.vue")['default']
     'CounterCustomCursor': typeof import("../../app/components/homepage/counter/CustomCursor.vue")['default']
     'CounterFooterMarquee': typeof import("../../app/components/homepage/counter/FooterMarquee.vue")['default']
@@ -129,6 +132,7 @@ interface _GlobalComponents {
     'LightRays': typeof import("../../app/components/LightRays/LightRays.vue")['default']
     'LiquidEther': typeof import("../../app/components/LiquidEther/LiquidEther.vue")['default']
     'MagicBento': typeof import("../../app/components/MagicBento/MagicBento.vue")['default']
+    'NotableBadge': typeof import("../../app/components/NotableBadge.vue")['default']
     'PixelTransition': typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']
     'PropertyCarousel': typeof import("../../app/components/PropertyCarousel.vue")['default']
     'PropertyDetailsDialog': typeof import("../../app/components/PropertyDetailsDialog.vue")['default']
@@ -148,6 +152,7 @@ interface _GlobalComponents {
     'ThePreloader': typeof import("../../app/components/ThePreloader.vue")['default']
     'TiltedCard': typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']
     'ButtonsCapsuleTokenButton': typeof import("../../app/components/buttons/CapsuleTokenButton.vue")['default']
+    'ButtonsCapsuleTokenButtonJoin': typeof import("../../app/components/buttons/CapsuleTokenButtonJoin.vue")['default']
     'ButtonsCyberBlade': typeof import("../../app/components/buttons/CyberBlade.vue")['default']
     'ButtonsDimensionalRift': typeof import("../../app/components/buttons/DimensionalRift.vue")['default']
     'ButtonsEventHorizon': typeof import("../../app/components/buttons/EventHorizon.vue")['default']
@@ -156,6 +161,7 @@ interface _GlobalComponents {
     'CommonMagneticButton': typeof import("../../app/components/common/MagneticButton.vue")['default']
     'CommonScrollIndicator': typeof import("../../app/components/common/ScrollIndicator.vue")['default']
     'CommonSpinner': typeof import("../../app/components/common/Spinner.vue")['default']
+    'CommonUniverseBackground': typeof import("../../app/components/common/UniverseBackground.vue")['default']
     'CommonFormCDatePicker': typeof import("../../app/components/common/form/CDatePicker.vue")['default']
     'CommonFormCField': typeof import("../../app/components/common/form/CField.vue")['default']
     'CommonFormCForm': typeof import("../../app/components/common/form/CForm.vue")['default']
@@ -282,6 +288,7 @@ interface _GlobalComponents {
     'LazyTabsList': LazyComponent<typeof import("../../app/components/ui/tabs/index")['TabsList']>
     'LazyTabsTrigger': LazyComponent<typeof import("../../app/components/ui/tabs/index")['TabsTrigger']>
     'LazyTextarea': LazyComponent<typeof import("../../app/components/ui/textarea/index")['Textarea']>
+    'LazyBackgroundPattern': LazyComponent<typeof import("../../app/components/homepage/BackgroundPattern.vue")['default']>
     'LazyComponentsWrapper': LazyComponent<typeof import("../../app/components/homepage/ComponentsWrapper.vue")['default']>
     'LazyCounterAnimation': LazyComponent<typeof import("../../app/components/homepage/CounterAnimation.vue")['default']>
     'LazyCustomCursor': LazyComponent<typeof import("../../app/components/homepage/CustomCursor.vue")['default']>
@@ -304,6 +311,7 @@ interface _GlobalComponents {
     'LazySection12': LazyComponent<typeof import("../../app/components/homepage/Section12.vue")['default']>
     'LazySection2': LazyComponent<typeof import("../../app/components/homepage/Section2.vue")['default']>
     'LazySection3': LazyComponent<typeof import("../../app/components/homepage/Section3.vue")['default']>
+    'LazySection3About': LazyComponent<typeof import("../../app/components/homepage/Section3About.vue")['default']>
     'LazySection3Headline': LazyComponent<typeof import("../../app/components/homepage/Section3Headline.vue")['default']>
     'LazySection4': LazyComponent<typeof import("../../app/components/homepage/Section4.vue")['default']>
     'LazySection4Hero': LazyComponent<typeof import("../../app/components/homepage/Section4Hero.vue")['default']>
@@ -314,6 +322,7 @@ interface _GlobalComponents {
     'LazySection7': LazyComponent<typeof import("../../app/components/homepage/Section7.vue")['default']>
     'LazySection8': LazyComponent<typeof import("../../app/components/homepage/Section8.vue")['default']>
     'LazySection9': LazyComponent<typeof import("../../app/components/homepage/Section9.vue")['default']>
+    'LazyTextReveal': LazyComponent<typeof import("../../app/components/homepage/TextReveal.vue")['default']>
     'LazyCounter': LazyComponent<typeof import("../../app/components/homepage/counter/Counter.vue")['default']>
     'LazyCounterCustomCursor': LazyComponent<typeof import("../../app/components/homepage/counter/CustomCursor.vue")['default']>
     'LazyCounterFooterMarquee': LazyComponent<typeof import("../../app/components/homepage/counter/FooterMarquee.vue")['default']>
@@ -344,6 +353,7 @@ interface _GlobalComponents {
     'LazyLightRays': LazyComponent<typeof import("../../app/components/LightRays/LightRays.vue")['default']>
     'LazyLiquidEther': LazyComponent<typeof import("../../app/components/LiquidEther/LiquidEther.vue")['default']>
     'LazyMagicBento': LazyComponent<typeof import("../../app/components/MagicBento/MagicBento.vue")['default']>
+    'LazyNotableBadge': LazyComponent<typeof import("../../app/components/NotableBadge.vue")['default']>
     'LazyPixelTransition': LazyComponent<typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']>
     'LazyPropertyCarousel': LazyComponent<typeof import("../../app/components/PropertyCarousel.vue")['default']>
     'LazyPropertyDetailsDialog': LazyComponent<typeof import("../../app/components/PropertyDetailsDialog.vue")['default']>
@@ -363,6 +373,7 @@ interface _GlobalComponents {
     'LazyThePreloader': LazyComponent<typeof import("../../app/components/ThePreloader.vue")['default']>
     'LazyTiltedCard': LazyComponent<typeof import("../../app/components/TiltedCard/TiltedCard.vue")['default']>
     'LazyButtonsCapsuleTokenButton': LazyComponent<typeof import("../../app/components/buttons/CapsuleTokenButton.vue")['default']>
+    'LazyButtonsCapsuleTokenButtonJoin': LazyComponent<typeof import("../../app/components/buttons/CapsuleTokenButtonJoin.vue")['default']>
     'LazyButtonsCyberBlade': LazyComponent<typeof import("../../app/components/buttons/CyberBlade.vue")['default']>
     'LazyButtonsDimensionalRift': LazyComponent<typeof import("../../app/components/buttons/DimensionalRift.vue")['default']>
     'LazyButtonsEventHorizon': LazyComponent<typeof import("../../app/components/buttons/EventHorizon.vue")['default']>
@@ -371,6 +382,7 @@ interface _GlobalComponents {
     'LazyCommonMagneticButton': LazyComponent<typeof import("../../app/components/common/MagneticButton.vue")['default']>
     'LazyCommonScrollIndicator': LazyComponent<typeof import("../../app/components/common/ScrollIndicator.vue")['default']>
     'LazyCommonSpinner': LazyComponent<typeof import("../../app/components/common/Spinner.vue")['default']>
+    'LazyCommonUniverseBackground': LazyComponent<typeof import("../../app/components/common/UniverseBackground.vue")['default']>
     'LazyCommonFormCDatePicker': LazyComponent<typeof import("../../app/components/common/form/CDatePicker.vue")['default']>
     'LazyCommonFormCField': LazyComponent<typeof import("../../app/components/common/form/CField.vue")['default']>
     'LazyCommonFormCForm': LazyComponent<typeof import("../../app/components/common/form/CForm.vue")['default']>

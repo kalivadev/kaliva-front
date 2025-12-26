@@ -4,10 +4,10 @@
     <!-- Noise Texture Overlay -->
     <div class="absolute inset-0 pointer-events-none z-0" :style="{ backgroundImage: NOISE_BG }"></div>
 
-    <!-- Top Right Header -->
-    <div class="absolute top-0 right-0 p-6 md:p-8 lg:p-12 z-30">
-      <h1 class="text-2xl md:text-4xl lg:text-5xl text-black tracking-tight leading-none opacity-90">
-        Comment ça marche.
+    <!-- Top Left Header -->
+    <div class="absolute top-20 md:top-24 lg:top-32 left-0 w-full px-6 md:px-8 lg:px-12 z-30 pointer-events-none" :style="headerStyle">
+      <h1 class="text-2xl md:text-4xl lg:text-5xl text-black tracking-tight leading-none opacity-90 pointer-events-auto">
+        comment ça marche.
       </h1>
     </div>
 
@@ -66,7 +66,7 @@
 </template>
 
 <script setup lang="ts">
-import { ref, computed, onMounted, onUnmounted, watch, markRaw, nextTick } from 'vue';
+import { ref, computed, onMounted, onUnmounted, watch, markRaw, nextTick, type StyleValue } from 'vue';
 import { Mail, FileCheck, Megaphone, Inbox } from 'lucide-vue-next';
 import Section11Item from './Section11Item.vue';
 import gsap from 'gsap';
@@ -119,8 +119,20 @@ const arcContainerStyle = computed(() => {
 });
 
 const contentContainerStyle = computed(() => {
-  if (layout.value === 'desktop') return { paddingLeft: `${radius.value + 100}px`, paddingRight: '60px' };
+  if (layout.value === 'desktop') return { paddingLeft: `${radius.value + 180}px`, paddingRight: '60px' };
   return { paddingRight: '24px' };
+});
+
+const headerStyle = computed((): StyleValue => {
+  if (layout.value === 'desktop') {
+    return {
+      paddingLeft: `${radius.value + 180}px`,
+      textAlign: 'left'
+    };
+  }
+  return {
+    textAlign: 'center'
+  };
 });
 
 const watermarkStyle = computed(() => {

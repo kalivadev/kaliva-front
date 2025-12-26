@@ -1,137 +1,178 @@
 <template>
-  <section ref="section" class="container font-secondary md:h-screen flex flex-col justify-center items-center">
+  <section 
+    ref="containerRef"
+    class="hero-section relative flex flex-col items-center justify-center px-8 md:px-16 lg:px-24 py-32 overflow-hidden bg-white -mt-[20vh] z-30"
+  >
+    <!-- Dynamic Background Layer -->
+    <div ref="bgLayerRef" class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
+      <BackgroundPattern />
+    </div>
 
-    <Badge ref="badge" class="rounded-full mx-auto flex md:h-16 px-10 md:!text-3xl text-2xl">
-      <!-- <BankIcon class="!w-4 !h-4"/> -->
-      vous êtes investisseur ?
-    </Badge>
+    <!-- Centered Badge -->
+    <NotableBadge>
+      <span class="text-xs font-bold tracking-[0.25em] text-slate-400">
+        vous êtes <span class="text-slate-900 text-xl">investisseur ?</span>
+      </span>
+    </NotableBadge>
 
-    <div class="md:flex max-w-4xl mx-auto mt-20">
-      <h1 ref="headline"
-          class="text-3xl md:text-[90px] mx-auto md:leading-[80px] font-light md:opacity-0 md:translate-y-10">
-        <BlurText
-            v-if="width >  768  ? showHeading : true"
-            text="accédez à l'immobilier autrement."
-            :delay="200"
-            animate-by="words"
-            direction="top"
-            :threshold="0.1"
-            root-margin="0px"
-            :step-duration="0.35"
-            class-name="justify-center md:justify-start"
-        />
-      </h1>
-      <div class="flex justify-between flex-col mt-10 md:mt-0 pl-20">
-        <h5 ref="description" class="text-3xl text-center mx-auto md:mx-0 md:opacity-0 md:translate-y-10">
-          <div class="md:w-[400px]">
+    <div class="relative z-10 w-full max-w-[1700px] grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mt-12">
+      
+      <!-- Left: Swiss Headline -->
+      <div class="lg:col-span-8 flex flex-col gap-12 parallax-left">
+        <h1 
+          ref="headlineRef" 
+          class="text-[14vw] lg:text-[8vw] font-bold leading-[0.82] tracking-[-0.06em] text-black"
+        >
+          <div class="overflow-hidden line-mask">accédez à</div>
+          <div class="overflow-hidden line-mask">l’immobilier</div>
+          <div class="overflow-hidden line-mask text-neutral-300">autrement.</div>
+        </h1>
+      </div>
 
-            <div v-if="width > 768 ? showHeading : true" class="md:text-left">
-              <DecryptedText
-                  text="chez "
-                  :speed="100"
-                  :max-iterations="10"
-                  :sequential="false"
-                  reveal-direction="start"
-                  :use-original-chars-only="false"
-                  animate-on="view"
-                  parent-className="!inline"
-              />
-              <DecryptedText
-                  text="KALIVA"
-                  :speed="100"
-                  :max-iterations="10"
-                  :sequential="false"
-                  reveal-direction="start"
-                  :use-original-chars-only="false"
-                  animate-on="view"
-                  parent-className="!inline font-dancuq"
-              />
-              <DecryptedText
-                  text=", nous supprimons les barrières inutiles entre vous et les opportunités réelles."
-                  :speed="100"
-                  :max-iterations="10"
-                  :sequential="false"
-                  reveal-direction="start"
-                  :use-original-chars-only="false"
-                  animate-on="view"
-                  parent-className="!inline"
-              />
-            </div>
-          </div>
-
-        </h5>
-        <div ref="ctaBtn" class="md:opacity-0 md:translate-y-10 mt-10 md:mt-0">
+      <!-- Right: Premium Detail -->
+      <div 
+        ref="rightContentRef" 
+        class="lg:col-span-4 lg:pt-48 flex flex-col gap-16 lg:pl-16 parallax-right"
+      >
+        <div class="relative overflow-hidden">
+          
+          
+          <p ref="paragraphRef" class="text-xl md:text-2xl leading-[1.55] font-light text-neutral-900 tracking-tight max-w-sm">
+            chez <span class="font-bold text-black border-b-[3px] border-black/5 font-dancuq">KALIVA</span> nous supprimons les barrières inutiles entre vous et les opportunités réelles.
+          </p>
+        </div>
+        
+        <div class="cta-container flex flex-col gap-8">
+          <!-- CTA Button -->
           <NuxtLink to="/signup">
-            <GsapButton variant="outlined"
-                        class="!rounded-full h-16 px-10 !text-3xl !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black"
-                        type="submit">
-              rejoindre <span class="font-dancuq">KALIVA</span>
-            </GsapButton>
+            <CapsuleTokenButton text="rejoindre KALIVA" subtext="accès privé" />
           </NuxtLink>
         </div>
+      </div>
+
+    </div>
+
+    <!-- Floating Detail -->
+    <div class="absolute bottom-12 left-8 md:left-16 flex items-center gap-6 text-black/20 group cursor-none">
+      <div class="w-10 h-10 rounded-full border border-black/5 flex items-center justify-center group-hover:border-black/20 transition-colors">
+          <div class="w-1 h-1 bg-black/40 rounded-full group-hover:scale-150 transition-transform" />
       </div>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
-import {ref, onMounted} from "vue";
-import gsap from "gsap";
-import {ScrollTrigger} from "gsap/ScrollTrigger";
+import { ref, onMounted, onBeforeUnmount } from 'vue';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import SplitType from 'split-type';
+import CapsuleTokenButton from '~/components/buttons/CapsuleTokenButton.vue';
+import BackgroundPattern from '~/components/homepage/BackgroundPattern.vue';
+import NotableBadge from '~/components/NotableBadge.vue';
 
-import BankIcon from "~/components/icons/BankIcon.vue";
-import BlurText from "~/components/BlurText/BlurText.vue";
-import DecryptedText from "~/components/DecryptedText/DecryptedText.vue";
-import GsapButton from "~/components/common/GsapButton.vue";
-import {useWindowSize} from '@vueuse/core'
+// Refs
+const containerRef = ref<HTMLElement | null>(null);
+// badgeRef removed
+const headlineRef = ref<HTMLElement | null>(null);
+const rightContentRef = ref<HTMLElement | null>(null);
+const paragraphRef = ref<HTMLElement | null>(null);
+const bgLayerRef = ref<HTMLElement | null>(null);
 
-if (process.client) {
-  gsap.registerPlugin(ScrollTrigger);
-}
-
-// refs
-const section = ref(null);
-const badge = ref(null);
-const headline = ref(null);
-const description = ref(null);
-const ctaBtn = ref(null);
-const showHeading = ref(false)
-const {width, height} = useWindowSize()
-
+let ctx: gsap.Context;
 
 onMounted(() => {
-  const mm = gsap.matchMedia();
+  gsap.registerPlugin(ScrollTrigger);
 
-  mm.add("(min-width: 768px)", () => {
+  ctx = gsap.context(() => {
+    // Check if refs exist
+    if (!headlineRef.value || !paragraphRef.value) return;
 
+    // Headline Split
+    const headlineSplit = new SplitType(headlineRef.value, { types: 'chars, words' });
+    
+    // Paragraph Split for sophisticated reveal
+    const paragraphSplit = new SplitType(paragraphRef.value, { types: 'lines, words' });
 
-    const tl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section.value,
-        start: "top top",
-        end: "+=500",
-        scrub: true,
-        pin: true
-      },
+    // Initial States
+    gsap.set(headlineSplit.chars, { yPercent: 100 });
+    gsap.set(paragraphSplit.lines, { yPercent: 100, opacity: 0, skewY: 2 });
+    gsap.set(bgLayerRef.value, { opacity: 0 });
+    // badgeRef set removed
+    gsap.set(".cta-container", { opacity: 0, y: 30, filter: "blur(15px)" });
+
+    // 1. PINNING: Lock the section when it hits the top
+    ScrollTrigger.create({
+      trigger: containerRef.value,
+      start: "top top",
+      end: "+=120%",
+      pin: true,
+      pinSpacing: true, 
+      scrub: true,
     });
 
-    gsap
-        .timeline({
-          scrollTrigger: {
-            trigger: section.value, start: "top 50%", end: "bottom 90%", scrub: 1,
-          },
-        }).to(badge.value?.$el || badge.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"})
-        .to(headline.value, {
-          y: 0,
-          opacity: 1,
-          duration: 0.6,
-          ease: "power2.out",
-          onStart: () => (showHeading.value = true),
-          onReverseComplete: () => (showHeading.value = false),
-        },)
-        .to(description.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},)
-        .to(ctaBtn.value, {y: 0, opacity: 1, duration: 0.6, ease: "power2.out"},)
+    // 2. ANIMATIONS: Start when the section slides up (overlap effect)
+    // We want the internal animations to play/scrub as it overlaps the previous section
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: containerRef.value,
+        start: "top 80%", // Start animating when the top of Section6 is at 80% viewport height (entering)
+        end: "top top",   // Finish the entrance animations by the time it locks
+        scrub: 1,
+      },
+      defaults: { ease: "none" }
+    });
 
-  })
+    tl.to(bgLayerRef.value, {
+      opacity: 1,
+      duration: 3,
+      ease: "power2.out"
+    })
+    // Blobs removed, so we just chain the next animations
+
+    .to(headlineSplit.chars, {
+      yPercent: 0,
+      stagger: 0.015,
+      duration: 2,
+      ease: "expo.out"
+    }, "-=2")
+    .to(paragraphSplit.lines, {
+      yPercent: 0,
+      opacity: 1,
+      skewY: 0,
+      stagger: 0.08,
+      duration: 1.8,
+      ease: "expo.out"
+    }, "-=1.8")
+    .to(".cta-container", {
+      opacity: 1,
+      y: 0,
+      duration: 2.2,
+      filter: "blur(0px)" // Animate blur separately if needed, or included in set
+    }, "-=1.5");
+
+  }, containerRef.value || undefined); // Scope to container
+});
+
+onBeforeUnmount(() => {
+  ctx?.revert();
 });
 </script>
+
+<style scoped>
+/* Optional: utility for smooth scrollbar hiding or specific custom styles */
+.line-mask {
+  /* Ensuring the reveal works */
+  overflow: hidden;
+  display: block; /* or inline-block based on layout */
+}
+
+@keyframes slow-pan {
+  0% { transform: scale(1) translate(0, 0); }
+  50% { transform: scale(1.1) translate(-2%, -2%); }
+  100% { transform: scale(1) translate(0, 0); }
+}
+
+.animate-slow-pan {
+  animation: slow-pan 20s infinite ease-in-out;
+}
+</style>

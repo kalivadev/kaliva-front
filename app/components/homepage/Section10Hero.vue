@@ -1,15 +1,23 @@
 <template>
   <div
     ref="rootRef"
-    class="relative w-full min-h-screen text-white antialiased selection:bg-white selection:text-black"
+    class="relative w-full min-h-screen text-black antialiased selection:bg-black selection:text-white"
   >
-    <NoiseOverlay />
     
   <section
       ref="heroContainerRef"
-      class="relative min-h-screen w-full flex flex-col items-center justify-center bg-black text-black px-6 md:px-12 overflow-hidden concrete-texture"
+      class="relative min-h-screen w-full flex flex-col items-center justify-center bg-white text-black px-6 md:px-12 overflow-hidden"
     >
+      <BackgroundPattern />
+
       <div class="max-w-7xl mx-auto text-center z-10 flex flex-col gap-8 md:gap-12" ref="brandTextContainerRef">
+        
+        <NotableBadge>
+            <span class="text-xs font-bold tracking-[0.25em] text-slate-400 uppercase">
+                vous êtes <span class="text-slate-900">propriétaire ?</span>
+            </span>
+        </NotableBadge>
+
         <h1 class="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">
           <span
             v-for="(word, wi) in splitText(title)"
@@ -61,7 +69,8 @@ import { ref, onMounted, onUnmounted, nextTick } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowDown } from 'lucide-vue-next';
-import NoiseOverlay from './NoiseOverlay.vue';
+import BackgroundPattern from '~/components/homepage/BackgroundPattern.vue';
+import NotableBadge from '~/components/NotableBadge.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 

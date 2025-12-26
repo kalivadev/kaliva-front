@@ -1,7 +1,7 @@
 <template>
   <div 
     ref="cursorRef"
-    class="fixed top-0 left-0 pointer-events-none z-[9999] mix-blend-difference flex items-center justify-center will-change-transform"
+    class="fixed top-0 left-0 pointer-events-none z-[9999] flex items-center justify-center will-change-transform"
     style="transform: translate3d(-100px, -100px, 0);"
   >
     <div 
@@ -33,7 +33,7 @@
           <path d="M33.8209 85.3704V87.7341C34.3896 86.7863 35.1005 86.0458 35.9535 85.5126C36.8184 84.9795 37.784 84.7129 38.8503 84.7129C39.2176 84.7129 39.5967 84.7544 39.9877 84.8373C40.3905 84.9202 40.7993 85.0328 41.2139 85.175V88.7115C40.7045 88.4983 40.1891 88.3502 39.6678 88.2672C39.1465 88.1724 38.7022 88.1251 38.3349 88.1251C37.0317 88.1251 35.9772 88.6464 35.1716 89.689C34.3778 90.7316 33.9809 92.0822 33.9809 93.7409V103.853H30V85.3704H33.8209Z" fill="white"/>
           <defs>
             <linearGradient id="paint0_linear_5748_1609" x1="111.5" y1="0" x2="111.5" y2="223" gradientUnits="userSpaceOnUse">
-              <stop stop-color="white" stop-opacity="0"/>
+              <stop stop-color="#000000" stop-opacity="0.5"/>
               <stop offset="1" stop-color="#333333"/>
             </linearGradient>
           </defs>
@@ -46,13 +46,15 @@
         :class="variant === 'default' ? 'opacity-100 scale-100 rotate-0' : 'opacity-0 scale-50 rotate-45'"
       >
         <svg width="64" height="64" viewBox="0 0 345 345" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-16 h-16">
-          <circle cx="172.5" cy="172.5" r="172.5" fill="url(#paint0_linear_5751_1628)"/>
-          <path d="M155.08 241.687L92.4317 169.339L153.825 103H125.725L69.9092 163.733V103H48V242.94H69.9092V176.393L126.771 241.687H155.08Z" fill="white"/>
-          <path d="M296.255 242.264L241.73 103.984H220.795L165.484 242.264H189.975L232.088 134.625L271.762 242.264H296.255Z" fill="white"/>
+          <circle cx="172.5" cy="172.5" r="170" stroke="white" stroke-width="5" fill="url(#paint0_linear_5751_1628)"/>
+          <g transform="translate(172.5 172.5) scale(0.8) translate(-172.5 -172.5)">
+            <path d="M155.08 241.687L92.4317 169.339L153.825 103H125.725L69.9092 163.733V103H48V242.94H69.9092V176.393L126.771 241.687H155.08Z" fill="white"/>
+            <path d="M296.255 242.264L241.73 103.984H220.795L165.484 242.264H189.975L232.088 134.625L271.762 242.264H296.255Z" fill="white"/>
+          </g>
           <defs>
             <linearGradient id="paint0_linear_5751_1628" x1="172.5" y1="345" x2="172.5" y2="0" gradientUnits="userSpaceOnUse">
               <stop stop-color="#333333"/>
-              <stop offset="1" stop-color="white" stop-opacity="0"/>
+              <stop offset="1" stop-color="#000000"/>
             </linearGradient>
           </defs>
         </svg>

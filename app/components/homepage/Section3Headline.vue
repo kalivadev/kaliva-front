@@ -1,5 +1,6 @@
 <template>
-  <div class="relative concrete-texture selection:bg-kaliva-gold/30">
+  <div class="relative bg-[#111111] selection:bg-kaliva-gold/30">
+    <UniverseBackground />
     
     <!-- Intro Indicator -->
     <!-- <ScrollIndicator /> -->
@@ -7,10 +8,7 @@
     <!-- Main Section -->
     <section ref="triggerRef" class="h-screen w-full relative overflow-hidden flex items-center">
       
-      <!-- Parallax Background Elements -->
-      <div class="absolute top-[20%] left-[10%] w-[30vw] h-[30vw] border border-black/5 rounded-full parallax-layer mix-blend-overlay"></div>
-      <div class="absolute bottom-[10%] left-[40%] w-[40vw] h-[40vw] bg-kaliva-gold/5 rounded-full blur-[100px] parallax-layer"></div>
-      <div class="absolute top-[10%] left-[80%] w-[20vw] h-[20vw] border border-kaliva-gold/10 rotate-45 parallax-layer"></div>
+
       
       <!-- The Scrolling Container -->
       <div ref="containerRef" class="flex flex-row items-center h-full pl-[40vw] pr-[10vw] w-max">
@@ -29,7 +27,7 @@
               <div class="absolute w-[200%] h-[200%] border border-kaliva-gold/10 rounded-full"></div>
             </div>
             
-            <div v-else-if="word.shape === 'square'" class="word-shape absolute -top-12 -right-12 w-16 h-16 border border-black/20"></div>
+            <div v-else-if="word.shape === 'square'" class="word-shape absolute -top-12 -right-12 w-16 h-16 border border-white/20"></div>
             
             <div v-else-if="word.shape === 'cross'" class="word-shape absolute -bottom-8 -left-8 text-kaliva-gold text-4xl opacity-60">+</div>
             
@@ -38,17 +36,14 @@
 
           <!-- Main Text Wrapper for masking/transforms -->
           <div class="relative overflow-visible z-10"> 
-             <!-- Index Number -->
-             <span class="absolute -top-6 left-0 text-[10px] font-mono text-black/30 tracking-widest">
-                {{ (index + 1).toString().padStart(2, '0') }}
-             </span>
+
 
             <span 
               class="word-text block text-6xl md:text-8xl lg:text-[11rem] leading-none whitespace-nowrap relative"
               :class="[
                 word.text.includes('KALIVA') ? 'font-dancuq' : (word.font === 'font-dancuq' ? 'font-dancuq' : 'font-bold'),
                 word.italic ? 'italic' : '',
-                word.color || 'text-black'
+                word.color || 'text-white'
               ]"
             >
               {{ word.text }}
@@ -59,7 +54,7 @@
       </div>
 
       <!-- Progress Bar -->
-      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-black/5">
+      <div class="absolute bottom-0 left-0 w-full h-[2px] bg-white/5">
          <div class="h-full bg-kaliva-gold origin-left" id="progress-bar"></div> 
       </div>
 
@@ -72,6 +67,7 @@ import { ref, onMounted, onUnmounted } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollIndicator from '@/components/common/ScrollIndicator.vue';
+import UniverseBackground from '@/components/common/UniverseBackground.vue';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -93,13 +89,13 @@ const triggerRef = ref<HTMLElement | null>(null);
 // Configuration for each word's behavior
 const words: WordConfig[] = [
   { text: "chez", type: "slideUp", shape: "circle", font: "sans" },
-  { text: "KALIVA,", type: "zoom", shape: "line", font: "font-dancuq", color: "text-[#333333]" },
+  { text: "KALIVA", type: "zoom", shape: "none", font: "font-dancuq", color: "text-white" },
   { text: "nous", type: "slideDown", shape: "none", font: "sans" },
-  { text: "pensons", type: "slideUp", shape: "square", font: "serif" },
+  { text: "pensons", type: "slideUp", shape: "none", font: "serif" },
   { text: "que", type: "blurIn", shape: "none", font: "sans" },
   { text: "l'immobilier", type: "reveal", shape: "cross", font: "serif" },
   { text: "mérite", type: "slideDown", shape: "none", font: "sans" },
-  { text: "mieux.", type: "zoom", shape: "circle", font: "serif", color: "text-black" }
+  { text: "mieux.", type: "zoom", shape: "circle", font: "serif", color: "text-white" }
 ];
 
 let ctx: gsap.Context;

@@ -61,7 +61,7 @@ onUnmounted(() => {
         />
       </div>
 
-      <div class="pointer-events-auto font-syne font-bold">
+      <div class="pointer-events-auto font-bold">
          <StatBlock 
           :value="24" 
           suffix="h" 
@@ -72,7 +72,6 @@ onUnmounted(() => {
           :parallaxX="mouseX"
           :parallaxY="mouseY"
           :intensity="40"
-          variant="outline"
         />
       </div>
 

@@ -49,7 +49,7 @@ gsap.registerPlugin(ScrollTrigger)
 const menuItems = [
   { label: 'notre ADN', ariaLabel: 'notre ADN', link: '#about' },
   { label: 'investisseurs', ariaLabel: 'investisseurs', link: '#investors' },
-  { label: 'propriétés', ariaLabel: 'propriétés', link: '/property' },
+  { label: 'propriétaires', ariaLabel: 'propriétaires', link: '#owners' },
   { label: 'contact', ariaLabel: 'contact', link: '#contact' }
 ]
 

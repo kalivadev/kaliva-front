@@ -1,12 +1,14 @@
 <template>
   <button class="btn-kaliva-token btn-kaliva-token--ultimate-v4" type="button">
     <span class="btn-kaliva-token__text">
-      <span class="btn-kaliva-token__main font-dancuq">{{ text }}</span>
+      <span class="btn-kaliva-token__main">
+        <slot name="text">{{ text }}</slot>
+      </span>
       <span class="btn-kaliva-token__hint">{{ subtext }}</span>
     </span>
     <span class="btn-kaliva-token__badge">
       <span class="btn-kaliva-token__badge-inner">
-        <span class="btn-kaliva-token__badge-label font-dancuq">KΛ</span>
+        <span class="btn-kaliva-token__badge-label font-dancuq">KA</span>
       </span>
     </span>
   </button>
@@ -20,7 +22,7 @@ interface Props {
 
 withDefaults(defineProps<Props>(), {
   text: 'rejoindre KALIVA',
-  subtext: 'Auto Hover Loop' // Default from the design, but likely to be overridden e.g. "accès privé"
+  subtext: 'accès privé' // Default from the design, but likely to be overridden e.g. "accès privé"
 });
 </script>
 
@@ -47,7 +49,7 @@ withDefaults(defineProps<Props>(), {
   cursor: pointer;
   box-shadow:
     0 0 0 1px rgba(255, 0, 0, 0.08),
-    0 18px 25px rgba(142, 142, 142, 0.95);
+    0 0 25px rgba(142, 142, 142, 0.95);
   transform: translateY(0);
   transition:
     transform 0.4s cubic-bezier(0.19, 1, 0.22, 1),
@@ -108,7 +110,7 @@ withDefaults(defineProps<Props>(), {
 
 .btn-kaliva-token__badge-label {
   position: relative;
-  font-size: 0.7rem;
+  font-size: 0.95rem;
   font-weight: 700;
   letter-spacing: 0.12em;
 }
@@ -219,7 +221,7 @@ withDefaults(defineProps<Props>(), {
 }
 
 .btn-kaliva-token--ultimate-v4 .btn-kaliva-token__badge-inner {
-  animation: kaliva-token-float-soft 3.4s ease-in-out infinite;
+  /* Animation removed to keep 'KA' centered and static */
   will-change: transform;
 }
 

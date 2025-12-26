@@ -1,18 +1,11 @@
 <template>
-  <div class="w-full bg-background text-foreground min-h-screen">
+  <div class="relative w-full min-h-screen bg-black text-white antialiased selection:bg-white selection:text-black">
+    <NoiseOverlay />
     
     <!-- HERO SECTION -->
 
-
-
     <!-- FEATURES SECTION -->
-    <div ref="featuresComponent" class="relative bg-background text-foreground overflow-hidden">
-      
-      <!-- Alive Gradient Background -->
-      <div 
-        ref="bg"
-        class="absolute inset-0 alive-bg pointer-events-none z-0 opacity-0"
-      ></div>
+    <div ref="featuresComponent" class="relative bg-[#111] text-white overflow-hidden">
       
       <!-- Viewport Container -->
       <div class="h-screen w-full flex items-center relative z-10">
@@ -29,15 +22,21 @@
                 <div class="mb-8 flex justify-center text-white/30">
                   <ArrowLeft :size="64" :stroke-width="0.5" class="animate-pulse" />
                 </div>
-                <h2 class="text-6xl md:text-9xl font-bold text-white tracking-tighter mb-10 leading-[0.85]">
-                  rejoindre <br/> le cercle.
+                <h2 class="text-6xl md:text-8xl font-bold text-white tracking-tighter mb-10 leading-[0.85]">
+                  rejoindre le<br/> réseau exclusif
                 </h2>
-                <NuxtLink to="https://app.kaliva.ch/register">
-                  <button class="group relative px-10 py-5 rounded-full bg-white text-black overflow-hidden transition-all hover:scale-105">
-                  <span class="relative z-10 text-xl font-bold tracking-tight">rejoindre <span class="font-dancuq">KALIVA</span></span>
-                  <div class="absolute inset-0 bg-neutral-200 translate-y-full group-hover:translate-y-0 transition-transform duration-300 ease-out" />
-                </button>
-                </NuxtLink>
+                <div ref="ctaRef" class="relative z-30 opacity-0 will-change-transform">
+                   <NuxtLink to="https://app.kaliva.ch/register">
+                     <CapsuleTokenButton 
+                       class="md:scale-110"
+                       subtext="accès privé"
+                     >
+                       <template #text>
+                         rejoindre <span class="font-dancuq">KALIVA</span>
+                       </template>
+                     </CapsuleTokenButton>
+                   </NuxtLink>
+                </div>
         
              </div>
           </div>
@@ -79,14 +78,6 @@
 
         </div>
 
-        <!-- Scroll Hint -->
-        <!-- <div class="absolute bottom-12 right-12 z-50 mix-blend-difference pointer-events-none">
-           <div class="text-white text-xs font-bold tracking-[0.2em] uppercase opacity-40 flex items-center gap-4 animate-pulse">
-            
-            <span class="block w-16 h-[1px] bg-white"></span>
-          </div>
-        </div> -->
-
       </div>
     </div>
 
@@ -105,13 +96,15 @@ import { ref, onMounted, onUnmounted, computed } from 'vue';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowLeft } from 'lucide-vue-next';
+import CapsuleTokenButton from '../buttons/CapsuleTokenButton.vue';
+import NoiseOverlay from './NoiseOverlay.vue';
 
 // --- REF DEFINITIONS ---
 
 
 const featuresComponent = ref(null);
 const slider = ref(null);
-const bg = ref(null);
+const ctaRef = ref(null);
 
 // --- DATA ---
 const features = [
@@ -147,9 +140,9 @@ onMounted(() => {
     // ========================
     const sliderEl = slider.value;
     const componentEl = featuresComponent.value;
-    const bgEl = bg.value;
+    const ctaEl = ctaRef.value;
 
-    if (sliderEl && componentEl && bgEl) {
+    if (sliderEl && componentEl) {
       
       const getScrollAmount = () => {
         return -(sliderEl.scrollWidth - window.innerWidth);
@@ -212,20 +205,21 @@ onMounted(() => {
           );
       });
 
-      // Background Fade In
-      gsap.fromTo(bgEl, 
-        { opacity: 0 }, 
-        { 
+      // CTA Animation
+      if (ctaEl) {
+        gsap.to(ctaEl, { 
           opacity: 1, 
-          duration: 0.6,
+          duration: 1, 
+          ease: "power2.out",
           scrollTrigger: {
-            trigger: componentEl,
-            start: "top 40%",
-            end: "top 10%",
-            scrub: true,
+            trigger: ctaEl,
+            containerAnimation: tween,
+            start: "left 0%", 
+            end: "center center",
+            toggleActions: "play none none reverse",
           }
-        }
-      );
+        });
+      }
     }
 
   }, featuresComponent.value); // Scope
@@ -237,15 +231,5 @@ onUnmounted(() => {
 </script>
 
 <style scoped>
-@keyframes aliveGradient {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
-}
-
-.alive-bg {
-  background: linear-gradient(-45deg, #000000, #1a1a1a, #2b2b2b, #333333);
-  background-size: 300% 300%;
-  animation: aliveGradient 10s ease infinite;
-}
+/* No specific styles needed anymore */
 </style>

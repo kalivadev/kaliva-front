@@ -2,21 +2,10 @@
   <div ref="containerRef" class="relative h-[300vh] w-full bg-stone-900">
     <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
       
-      <!-- Layer 0: Blur Background (Context for the Text phase) -->
-      <div class="absolute inset-0 z-0">
-        <img 
-          src="/properties/7.png" 
-          alt="Blur Base" 
-          class="w-full h-full object-cover blur-2xl opacity-40 grayscale"
-        />
-        <div class="absolute inset-0 bg-black/50" />
-      </div>
-
-      <!-- Layer 1: The Final Image (Revealed in Phase 2) -->
+      <!-- Layer 1: The Final Image (Revealed underneath) -->
       <div 
         ref="finalImageRef"
-        class="absolute inset-0 z-10 opacity-0"
-        style="transform: scale(1.5)"
+        class="absolute inset-0 z-0"
       >
         <img 
            src="/properties/7.png" 
@@ -25,10 +14,27 @@
         />
       </div>
 
-      <!-- Layer 2: The Text Mask (Phase 1) -->
+      <!-- Layer 2: The Curtain (Gray Background ONLY) -->
+      <!-- Moves UP to reveal Layer 1 -->
       <div 
-        ref="textMaskRef"
-        class="relative z-20 flex flex-col items-center justify-center pointer-events-none"
+        ref="curtainRef"
+        class="absolute inset-0 z-10 flex flex-col items-center justify-center bg-stone-900"
+      >
+        <!-- Inner Background of Curtain (Blur) -->
+        <div class="absolute inset-0 z-0">
+          <img 
+            src="/properties/7.png" 
+            alt="Blur Base" 
+            class="w-full h-full object-cover blur-2xl opacity-40 grayscale"
+          />
+          <div class="absolute inset-0 bg-black/50" />
+        </div>
+      </div>
+
+      <!-- Layer 3: The Text (Fixed on top, disappears at end) -->
+      <div 
+        ref="textRef"
+        class="absolute inset-0 z-20 flex flex-col items-center justify-center pointer-events-none"
       >
         <h1 
           class="font-black text-[18vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-dancuq"
@@ -41,17 +47,6 @@
         >
           KALIVA
         </h1>
-        
-        <!-- Subtitle inside the mask to share scale animation -->
-        <!-- <div class="font-black text-[2.8vw] leading-none tracking-tighter text-transparent bg-clip-text bg-center bg-cover select-none font-syne uppercase"
-          :style="{ 
-            backgroundImage: `url('/properties/7.png')`,
-            WebkitBackgroundClip: 'text',
-            backgroundClip: 'text',
-            WebkitTextFillColor: 'transparent',
-          }">
-          L'immobilier, approché différemment.
-        </div> -->
       </div>
 
     </div>
@@ -66,14 +61,15 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 gsap.registerPlugin(ScrollTrigger);
 
 const containerRef = ref<HTMLElement | null>(null);
-const textMaskRef = ref<HTMLElement | null>(null);
+const curtainRef = ref<HTMLElement | null>(null);
 const finalImageRef = ref<HTMLElement | null>(null);
+const textRef = ref<HTMLElement | null>(null);
 
 let ctx: gsap.Context;
 
 onMounted(() => {
   ctx = gsap.context(() => {
-    if (!containerRef.value || !textMaskRef.value || !finalImageRef.value) return;
+    if (!containerRef.value || !curtainRef.value || !finalImageRef.value || !textRef.value) return;
 
     const tl = gsap.timeline({
       scrollTrigger: {
@@ -84,38 +80,20 @@ onMounted(() => {
       }
     });
 
-    // Phase 1: Text Zoom In
-    // Scale goes from 1 to 80 (massive)
-    // Range: [0, 0.6]
-    tl.to(textMaskRef.value, {
-      scale: 80,
-      duration: 0.6,
-      ease: "none"
-    }, 0);
+    // Curtain Lift Animation
+    // The curtain (gray bg) moves UP to reveal the image behind
+    tl.to(curtainRef.value, {
+      yPercent: -100,
+      ease: "none" // Linear movement linked to scroll
+    }, 0); // Start at 0
 
-    // Text Opacity
-    // Range: [0.5, 0.6] -> 1 to 0
-    tl.to(textMaskRef.value, {
+    // Text Fade Out
+    // Text fades out early so it's gone by the time the image is largely revealed
+    tl.to(textRef.value, {
       opacity: 0,
-      duration: 0.1, // 0.6 - 0.5
-      ease: "none"
-    }, 0.5);
-
-    // Phase 2: Image Opacity (The "Landing")
-    // Range: [0.55, 0.6] -> 0 to 1
-    tl.fromTo(finalImageRef.value, 
-      { opacity: 0 },
-      { opacity: 1, duration: 0.05, ease: "none" }, 
-      0.55
-    );
-
-    // Image Scale
-    // Range: [0.6, 1] -> 1.5 to 1
-    tl.fromTo(finalImageRef.value,
-      { scale: 1.5 },
-      { scale: 1, duration: 0.4, ease: "none" },
-      0.6
-    );
+      duration: 0.3, 
+      ease: "power1.out"
+    }, 0.1); // Start at 10% of scroll, gone by 40%
 
   }, containerRef.value);
 });

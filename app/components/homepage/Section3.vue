@@ -1,11 +1,13 @@
 <template>
-  <div class="mt-20 md:mt-20 w-full bg-[#F5F5F5]">
-    <section ref="section" class="container py-10 font-secondary md:h-screen flex flex-col items-center justify-center">
+  <div class="w-full bg-white relative overflow-hidden">
+    <BackgroundPattern />
+    
+    <section ref="section" class="container pt-10 font-secondary md:h-screen flex flex-col items-center justify-center relative z-10">
 
 
 
       <div class="w-full flex-1 relative h-full flex items-center justify-center">
-        <ScrollStack ref="scrollStackRef" :controlled="true" :item-distance="1000" :item-scale="0.05"
+        <ScrollStack ref="scrollStackRef" :controlled="true" :item-distance="300" :item-scale="0.05"
           :item-stack-distance="40" :rotation-amount="1">
           <ScrollStackItem v-for="(card, index) in cards" :key="index"
             :item-class-name="`flex flex-col justify-center items-center !h-[400px] shadow-lg transition-colors duration-500 ${index % 2 !== 0 ? 'bg-[#111] border border-white/10' : 'bg-white border border-black/10'}`">
@@ -73,26 +75,6 @@
       </div>
 
     </section>
-
-    <div ref="aboutWrapper" class="flex flex-col items-center justify-center w-full min-h-screen">
-      <Badge ref="badge"
-        class="rounded-full md:h-16 px-10 md:!text-3xl mx-auto flex md:translate-y-10 mt-10 md:mt-0 text-2xl">
-        à propos de <span class="font-dancuq">KALIVA</span>
-      </Badge>
-
-      <section ref="bgSection" class="md:container flex items-center justify-center">
-        <div
-          class="mt-10 md:mt-[50px] m-2 md:mx-0 rounded-3xl w-full bg-[url('/homepage/section3-bg.png')] bg-cover bg-no-repeat h-full py-20 md:py-0 md:h-[618px] flex items-center justify-center md:scale-95">
-
-          <h1 ref="aboutTextRef"
-            class="text-muted-foreground text-2xl px-2 md:text-5xl max-w-6xl text-center md:leading-[60px]">
-            <span class="font-bold font-dancuq">KALIVA</span> est né d'une idée simple : connecter
-            directement les propriétaires et les investisseurs sérieux, sans
-            intermédiaire, sans pourcentage, et sans perte de valeur.
-          </h1>
-        </div>
-      </section>
-    </div>
   </div>
 </template>
 
@@ -105,16 +87,13 @@ import SheildIcon from "~/components/icons/SheildIcon.vue";
 import BlurText from "~/components/BlurText/BlurText.vue";
 import ScrollStack, { ScrollStackItem } from "~/components/ScrollStack/ScrollStack.vue";
 import { useWindowSize } from '@vueuse/core'
+import BackgroundPattern from "~/components/homepage/BackgroundPattern.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);
 }
 
 const section = ref(null);
-const badge = ref(null);
-const bgSection = ref(null);
-const aboutWrapper = ref(null);
-const aboutTextRef = ref(null);
 const scrollStackRef = ref(null);
 
 const { width, height } = useWindowSize()
@@ -135,8 +114,8 @@ onMounted(() => {
   mm.add("(min-width: 768px)", () => {
 
 
-    const itemDist = 1000;
-    const totalDistance = cards.value.length * itemDist;
+    // Adjusted distance to ensure full completion of stack before unpin
+    const totalDistance = 1500;
     const tl = gsap.timeline({
       scrollTrigger: {
         pinnedContainer: section.value,
@@ -152,74 +131,6 @@ onMounted(() => {
         },
       },
     });
-
-    // Separate animation for Badge (No Scrub)
-    const introTl = gsap.timeline({
-      scrollTrigger: {
-        trigger: section.value,
-        start: "top 60%", // Starts when section is partially visible
-        toggleActions: "play none none reverse",
-      }
-    });
-
-    introTl.to(badge.value?.$el, {
-      y: 0,
-      opacity: 1,
-      duration: 0.6,
-      ease: "power2.out",
-    });
-
-
-    // === Text split + letter animation for aboutTextRef ===
-    const aboutText = aboutTextRef.value;
-    if (aboutText) {
-      const text = aboutText.textContent?.trim() || "";
-      const hasProcessed = aboutText.querySelector(".letter");
-
-      if (!hasProcessed) {
-        // Replace content with wrapped spans, keeping font-dancuq on KALIVA
-        const tempDiv = document.createElement('div');
-        tempDiv.innerHTML = aboutText.innerHTML;
-        const kalivaSpan = tempDiv.querySelector('.font-dancuq');
-
-        aboutText.innerHTML =
-          text
-            .split(" ")
-            .map(
-              (word, idx) => {
-                const wordClass = word === "KALIVA" ? 'word font-dancuq' : 'word';
-                return `<span class="${wordClass}" style="will-change: opacity; display: inline-block;">${word
-                  .split("")
-                  .map(
-                    (letter) =>
-                      `<span class="letter text-white" style="will-change: opacity; display: inline-block;">${letter}</span>`
-                  )
-                  .join("")}</span>`
-              }
-            )
-            .join(" ") + " ";
-
-        const letters = aboutText.querySelectorAll(".letter");
-        gsap.set(letters, { opacity: 0.2 });
-
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: aboutWrapper.value,
-              start: "top top",
-              end: "+=1500",
-              scrub: true,
-              pin: true,
-            },
-          })
-          .to(letters, {
-            opacity: 1,
-            duration: 1,
-            stagger: 0.1,
-            ease: "power2.out",
-          });
-      }
-    }
 
   })
 
