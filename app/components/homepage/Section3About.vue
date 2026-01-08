@@ -4,7 +4,7 @@
 
     <NotableBadge class="mx-auto mt-10 md:mt-0 relative z-10">
       <span class="text-xs font-bold tracking-[0.25em] text-slate-400">
-        notre <span class="font-dancuq text-slate-900">ADN</span>
+        notre <span class="font-dancuq text-slate-900 text-xl uppercase">ADN</span>
       </span>
     </NotableBadge>
 

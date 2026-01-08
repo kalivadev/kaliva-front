@@ -89,7 +89,7 @@ const triggerRef = ref<HTMLElement | null>(null);
 // Configuration for each word's behavior
 const words: WordConfig[] = [
   { text: "chez", type: "slideUp", shape: "circle", font: "sans" },
-  { text: "KALIVA", type: "zoom", shape: "none", font: "font-dancuq", color: "text-white" },
+  { text: "KALIVA,", type: "zoom", shape: "none", font: "font-dancuq", color: "text-white" },
   { text: "nous", type: "slideDown", shape: "none", font: "sans" },
   { text: "pensons", type: "slideUp", shape: "none", font: "serif" },
   { text: "que", type: "blurIn", shape: "none", font: "sans" },

@@ -38,7 +38,7 @@
       <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-12 md:gap-24">
         
         <!-- Left: Text Content -->
-        <div class="flex-1 max-w-3xl">
+        <div class="flex-1 max-w-4xl">
           <div class="overflow-hidden">
             <p class="hero-desc-line text-xl md:text-3xl font-semibold leading-[1.3] text-black">
               notre plateforme propose un réseau réservé aux membres qualifiés, avec un processus clair et rapide :

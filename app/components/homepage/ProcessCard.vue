@@ -37,8 +37,7 @@
           </div>
 
           <div class="relative z-10">
-              <p class="text-gray-600 text-sm md:text-lg leading-relaxed mb-6 md:mb-8">
-                  {{ step.description }}
+              <p class="text-gray-600 text-sm md:text-lg leading-relaxed mb-6 md:mb-8" v-html="step.description">
               </p>
               
               <div class="w-full h-px bg-gray-200 mb-6 origin-left transform scale-x-0 group-hover:scale-x-100 transition-transform duration-700 delay-100" />

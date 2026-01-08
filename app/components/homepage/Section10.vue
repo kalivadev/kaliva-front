@@ -41,8 +41,8 @@
 
             <p
               class="text-lg md:text-2xl lg:text-3xl max-w-3xl text-center leading-relaxed text-gray-400 z-10 font-light"
+              v-html="item.desc"
             >
-              {{ item.desc }}
             </p>
           </div>
         </div>
@@ -80,12 +80,12 @@ const manifestoItems = [
     desc: "votre bien est présenté à un réseau privé d'investisseurs qualifiés, sans vitrine publique inutile.",
   },
   {
-    title: "discrétion & efficacité",
+    title: "discrétion et efficacité",
     desc: "chaque annonce est diffusée en toute confidentialité. vous recevez des offres fermes d'acheteurs sérieux en un délai limité.",
   },
   {
     title: "prix de réserve",
-    desc: "un prix de réserve est fixé entre vous et kaliva. si atteint, la vente se réalise. sinon, vous décidez d'accepter ou non.",
+    desc: "un prix de réserve est fixé entre vous et <span class='font-dancuq'>KALIVA</span>. si atteint, la vente se réalise. sinon, vous décidez d'accepter ou non.",
   },
   ];
 

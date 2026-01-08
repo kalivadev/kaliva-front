@@ -41,7 +41,7 @@
             :display-overlay-content="false"
         >
           <SpotlightCard class-name="!p-0 border-0 !h-full" spotlight-color="rgba(51, 51, 51, 0.45)">
-            <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 pt-20 bg-white"
+            <section class="border-8 h-full border-muted-foreground/20 rounded-3xl p-10 bg-white"
             >
               <div class="flex items-center gap-10 border-b pb-10 mb-10">
                 <div>
@@ -51,15 +51,9 @@
                   </div>
                 </div>
                 <h1 class="text-5xl font-bold">nos <br> valeurs</h1></div>
-              <p class="text-2xl"><span class="font-bold">transparence</span> <br> aucune commission superflue, aucun
-                frais
-                imprévu : une transparence totale. </p>
-              <p class="text-2xl mt-15"><span class="font-bold">discrétion</span> <br> vos informations et transactions
-                sont
-                soigneusement protégées. </p>
-              <p class="text-2xl mt-15"><span class="font-bold">performance</span> <br> un processus soigneusement
-                élaboré
-                pour garantir une rapidité optimale. </p>
+              <p class="text-2xl"><span class="font-bold">transparence</span> <br> une clarté absolue. aucune commission cachée ni frais imprévu : nous vous offrons une visibilité totale pour une relation de confiance sans compromis. </p>
+              <p class="text-2xl mt-15"><span class="font-bold">discrétion</span> <br> votre vie privée est sacrée. nous protégeons rigoureusement vos données et vos échanges pour vous garantir une confidentialité et une sérénité totales. </p>
+              <p class="text-2xl mt-15"><span class="font-bold">performance</span> <br> l'efficacité avant tout. chaque étape de notre processus est optimisée pour éliminer les frictions et garantir une rapidité d'exécution exceptionnelle. </p>
             </section>
           </SpotlightCard>
         </TiltedCard>

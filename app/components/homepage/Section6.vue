@@ -9,13 +9,13 @@
     </div>
 
     <!-- Centered Badge -->
-    <NotableBadge>
+    <NotableBadge class="mx-auto relative z-10">
       <span class="text-xs font-bold tracking-[0.25em] text-slate-400">
-        vous êtes <span class="text-slate-900 text-xl">investisseur ?</span>
+        vous êtes <span class="font-dancuq text-slate-900 text-xl uppercase">investisseur ?</span>
       </span>
     </NotableBadge>
 
-    <div class="relative z-10 w-full max-w-[1700px] grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 mt-12">
+    <div class="relative z-10 w-full max-w-[1700px] grid grid-cols-1 lg:grid-cols-12 items-end gap-16 lg:gap-8 mt-12">
       
       <!-- Left: Swiss Headline -->
       <div class="lg:col-span-8 flex flex-col gap-12 parallax-left">
@@ -32,7 +32,7 @@
       <!-- Right: Premium Detail -->
       <div 
         ref="rightContentRef" 
-        class="lg:col-span-4 lg:pt-48 flex flex-col gap-16 lg:pl-16 parallax-right"
+        class="lg:col-span-4 flex flex-col gap-16 lg:pl-16 parallax-right"
       >
         <div class="relative overflow-hidden">
           
@@ -45,7 +45,7 @@
         <div class="cta-container flex flex-col gap-8">
           <!-- CTA Button -->
           <NuxtLink to="/signup">
-            <CapsuleTokenButton text="rejoindre KALIVA" subtext="accès privé" />
+            <CapsuleTokenButton subtext="accès privé" />
           </NuxtLink>
         </div>
       </div>

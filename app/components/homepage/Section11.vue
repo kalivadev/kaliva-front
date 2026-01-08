@@ -46,8 +46,8 @@
               </h3>
 
               <p
-                class="text-base md:text-xl lg:text-2xl text-neutral-600 font-light leading-relaxed max-w-[300px] md:max-w-xl mx-auto md:mx-0">
-                {{ activeStep.description }}
+                class="text-base md:text-xl lg:text-2xl text-neutral-600 font-light leading-relaxed max-w-[300px] md:max-w-[500px] mx-auto md:mx-0"
+                v-html="activeStep.description">
               </p>
             </div>
           </Transition>
@@ -84,7 +84,7 @@ const VISUAL_CONFIG = {
 const RAW_STEPS = [
   { id: 1, number: '01', title: 'contactez-nous', description: "nous organisons une visite en vue d’évoquer votre bien immobilier.", icon: markRaw(Mail) },
   { id: 2, number: '02', title: "validons l’annonce", description: 'nous finalisons ensemble le dossier complet, les photos et le prix de réserve.', icon: markRaw(FileCheck) },
-  { id: 3, number: '03', title: 'diffusons le bien', description: 'nous le présentons aux investisseurs Kaliva durant 30 jours, en toute confidentialité.', icon: markRaw(Megaphone) },
+  { id: 3, number: '03', title: 'diffusons le bien', description: 'nous le présentons aux investisseurs <span class="font-dancuq">KALIVA</span> durant 30 jours, en toute confidentialité.', icon: markRaw(Megaphone) },
   { id: 4, number: '04', title: 'recevez les offres', description: "nous vous laissons choisir la meilleure, sans obligation si le prix n'est pas atteint.", icon: markRaw(Inbox) },
 ];
 

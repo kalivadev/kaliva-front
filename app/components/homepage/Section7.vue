@@ -88,7 +88,7 @@ const steps = [
     id: "01",
     title: "rejoindre",
     subtitle: "l'accès",
-    description: "créer votre profil KALIVA et accédez à son réseau exclusif d'opportunités off-market.",
+    description: "créer votre profil <span class='font-dancuq'>KALIVA</span> et accédez à son réseau exclusif d'opportunités off-market.",
     icon: Globe,
     color: "bg-[#e9e9e9]"
   },

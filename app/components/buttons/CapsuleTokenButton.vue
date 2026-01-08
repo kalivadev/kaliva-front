@@ -2,7 +2,7 @@
   <button class="btn-kaliva-token btn-kaliva-token--ultimate-v4" type="button">
     <span class="btn-kaliva-token__text">
       <span class="btn-kaliva-token__main">
-        <slot name="text">{{ text }}</slot>
+        <slot name="text"><span v-html="text"></span></slot>
       </span>
       <span class="btn-kaliva-token__hint">{{ subtext }}</span>
     </span>
@@ -21,7 +21,7 @@ interface Props {
 }
 
 withDefaults(defineProps<Props>(), {
-  text: 'rejoindre KALIVA',
+  text: 'rejoindre <span class="font-dancuq">KALIVA</span>',
   subtext: 'accès privé' // Default from the design, but likely to be overridden e.g. "accès privé"
 });
 </script>

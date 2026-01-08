@@ -12,9 +12,9 @@
 
       <div class="max-w-7xl mx-auto text-center z-10 flex flex-col gap-8 md:gap-12" ref="brandTextContainerRef">
         
-        <NotableBadge>
-            <span class="text-xs font-bold tracking-[0.25em] text-slate-400 uppercase">
-                vous êtes <span class="text-slate-900">propriétaire ?</span>
+        <NotableBadge class="mx-auto relative z-10">
+            <span class="text-xs font-bold tracking-[0.25em] text-slate-400">
+                vous êtes <span class="font-dancuq uppercase text-xl text-slate-900">proprietaire ?</span>
             </span>
         </NotableBadge>
 
