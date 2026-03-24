@@ -10,19 +10,30 @@ import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js'
 
 const container = ref(null)
 
+let renderer = null
+let animationFrameId = null
+let isVisible = false
+let intersectionObs = null
+
 onMounted(() => {
   if (!container.value) return
 
   // Scene / camera / renderer
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(50, 1, 0.1, 1000)
-  const renderer = new THREE.WebGLRenderer({alpha: true, antialias: true})
+  renderer = new THREE.WebGLRenderer({alpha: true, antialias: true})
   renderer.setSize(400, 400)
-  renderer.setPixelRatio(window.devicePixelRatio)
-  // improve lighting/color accuracy
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.outputEncoding = THREE.sRGBEncoding
   renderer.physicallyCorrectLights = true
   container.value.appendChild(renderer.domElement)
+
+  // IntersectionObserver: pause Three.js render when not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  intersectionObs.observe(container.value);
 
   const ttfLoader = new TTFLoader()
   const fontLoader = new FontLoader()
@@ -43,8 +54,6 @@ onMounted(() => {
           bevelEnabled: true
         })
 
-
-        // center + make sure normals exist for correct lighting
         textGeo.computeBoundingBox()
         if (typeof textGeo.center === 'function') {
           textGeo.center()
@@ -58,9 +67,8 @@ onMounted(() => {
         }
         textGeo.computeVertexNormals()
 
-        // Material that reacts to lights
         const mat = new THREE.MeshStandardMaterial({
-          color: 0x000000, // light color so lights are visible
+          color: 0x000000,
           metalness: 0.2,
           roughness: 0.4
         })
@@ -70,7 +78,6 @@ onMounted(() => {
         mesh.receiveShadow = true
         scene.add(mesh)
 
-        // Better lighting setup
         const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 0.6)
         scene.add(hemi)
 
@@ -83,14 +90,14 @@ onMounted(() => {
         point.position.set(-40, -20, 60)
         scene.add(point)
 
-        // small ambient so shadows aren't pitch black
         scene.add(new THREE.AmbientLight(0xffffff, 0.3))
 
         camera.position.z = 150
 
-        // simple auto-rotate
         const animate = () => {
-          requestAnimationFrame(animate)
+          animationFrameId = requestAnimationFrame(animate)
+          // Skip rendering when not visible
+          if (!isVisible) return
           mesh.rotation.y += 0.02
           renderer.render(scene, camera)
         }
@@ -99,5 +106,14 @@ onMounted(() => {
       undefined,
       err => console.error('TTFLoader failed:', err)
   )
+})
+
+onUnmounted(() => {
+  if (animationFrameId) cancelAnimationFrame(animationFrameId)
+  if (intersectionObs) intersectionObs.disconnect()
+  if (renderer) {
+    renderer.dispose()
+    renderer = null
+  }
 })
 </script>

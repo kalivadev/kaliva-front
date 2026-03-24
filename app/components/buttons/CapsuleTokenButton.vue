@@ -94,12 +94,18 @@ withDefaults(defineProps<Props>(), {
     0 0 0 1px rgba(255, 255, 255, 0.4),
     0 0 24px rgba(255, 255, 255, 0.5);
   overflow: hidden;
+  /* Fix Safari border-radius overflow bug */
+  -webkit-mask-image: -webkit-radial-gradient(white, black);
+  mask-image: radial-gradient(white, black);
+  isolation: isolate;
+  transform: translateZ(0);
 }
 
 .btn-kaliva-token__badge::before {
   content: "";
   position: absolute;
   inset: 0;
+  border-radius: 999px;
   background: linear-gradient(125deg,
     rgba(255, 255, 255, 0.45),
     rgba(255, 255, 255, 0)
@@ -229,7 +235,7 @@ withDefaults(defineProps<Props>(), {
   content: "";
   position: absolute;
   inset: -35%;
-  border-radius: inherit;
+  border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: conic-gradient(from 0deg,
     rgba(255, 255, 255, 0.35),

@@ -9,12 +9,10 @@
       </AccordionContent>
     </AccordionItem>
 
-    <div class="mt-6 text-center">
-      <Button variant="outlined" class="!rounded-full h-16 px-10 !text-3xl !border border-black
-         bg-gradient-to-b from-black to-[#333]
-         hover:from-white hover:to-white hover:text-black">
-        rejoindre <span class="font-dancuq">KALIVA</span>
-      </Button>
+    <div class="mt-6 flex justify-center">
+      <a href="https://app.kaliva.ch" target="_blank">
+        <CapsuleTokenButton />
+      </a>
     </div>
 
   </Accordion>
@@ -29,9 +27,10 @@ import {
   AccordionItem,
   AccordionTrigger
 } from '@/components/ui/accordion'
+import CapsuleTokenButton from '~/components/buttons/CapsuleTokenButton.vue'
 
 export default {
-  components: {Search, Accordion, AccordionContent, AccordionItem, AccordionTrigger},
+  components: {Search, Accordion, AccordionContent, AccordionItem, AccordionTrigger, CapsuleTokenButton},
   data() {
     return {
       questions: [

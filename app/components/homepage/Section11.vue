@@ -25,7 +25,7 @@
 
     <!-- CONTENT SECTION -->
     <div class="relative w-full h-full flex flex-col z-20 pointer-events-none transition-all duration-500" :class="layout === 'mobile'
-      ? 'items-center justify-start pt-[15vh] px-6 text-center'
+      ? 'items-center justify-center pb-24 px-6 text-center'
       : 'justify-center items-start px-12 text-left'" :style="contentContainerStyle">
       <div class="relative max-w-4xl w-full pointer-events-auto">
         <div class="absolute font-serif leading-none text-neutral-100 select-none -z-10 overflow-hidden"
@@ -41,7 +41,7 @@
           <Transition mode="out-in" @enter="enterContent" @leave="leaveContent">
             <div :key="activeIndex" class="flex flex-col relative w-full">
               <h3
-                class="text-3xl md:text-5xl lg:text-7xl font-bold mb-3 md:mb-6 text-neutral-900 leading-[0.95] md:leading-[0.9]">
+                class="text-4xl md:text-5xl lg:text-7xl font-bold mb-3 md:mb-6 text-neutral-900 leading-[0.95] md:leading-[0.9]">
                 {{ activeStep.title }}
               </h3>
 

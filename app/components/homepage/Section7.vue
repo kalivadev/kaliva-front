@@ -1,28 +1,28 @@
 <template>
-  <section ref="sectionRef" class="concrete-texture relative md:h-screen overflow-hidden flex flex-col justify-center py-20 md:py-0">
+  <section ref="sectionRef" class="concrete-texture relative h-screen overflow-hidden flex flex-col justify-center py-0">
     
     <!-- Background Huge Text - Parallax Layer -->
     <div 
       ref="bgTextRef"
-      class="hidden md:block absolute top-1/2 left-0 -translate-y-1/2 w-[200vw] pointer-events-none select-none z-0 whitespace-nowrap"
+      class="absolute top-1/2 left-0 -translate-y-1/2 w-[200vw] pointer-events-none select-none z-0 whitespace-nowrap"
     >
       <span class="font-display font-black text-[35vh] leading-none text-white mix-blend-overlay opacity-50 font-dancuq">
         KALIVA
       </span>
     </div>
 
-    <!-- Intro Header (Desktop) -->
-    <div class="absolute top-12 left-6 md:left-20 z-20 md:block hidden">
+    <!-- Intro Header -->
+    <div class="absolute top-12 left-6 md:left-20 z-20">
        <h2 ref="introLabelRef" class="text-xl md:text-[32px] font-bold font-display tracking-tight text-kaliva-black">
            comment ça fonctionne ?
        </h2>
     </div>
 
     <!-- Main Track -->
-    <div ref="trackRef" class="flex flex-col md:flex-row items-start md:items-center px-6 md:px-[10vw] relative z-10 gap-16 md:gap-[5vw]">
+    <div ref="trackRef" class="flex flex-row items-center px-6 md:px-[10vw] relative z-10 gap-8 md:gap-[5vw]">
       
       <!-- Intro Card / Text Block -->
-      <div class="w-full md:w-[30vw] flex-shrink-0 md:pr-10 mb-8 md:mb-0">
+      <div class="w-[85vw] md:w-[30vw] flex-shrink-0 md:pr-10 mb-0">
           <h2 class="md:hidden text-sm font-bold font-display tracking-widest text-gray-400 mb-4">le modèle</h2>
           
           <h3 class="font-display font-bold text-4xl md:text-7xl mb-6 leading-[0.95] text-kaliva-black">
@@ -62,12 +62,12 @@
         :index="index" 
       />
       
-      <!-- Outro space (Desktop only) -->
-      <div class="hidden md:block w-[10vw] flex-shrink-0" />
+      <!-- Outro space -->
+      <div class="w-[10vw] flex-shrink-0" />
     </div>
 
-    <!-- Progress Bar (Desktop only) -->
-    <div class="hidden md:block absolute bottom-12 left-20 right-20 h-[2px] bg-gray-300 z-20 overflow-hidden mix-blend-multiply">
+    <!-- Progress Bar -->
+    <div class="absolute bottom-8 md:bottom-12 left-6 right-6 md:left-20 md:right-20 h-[2px] bg-gray-300 z-20 overflow-hidden mix-blend-multiply">
       <div ref="progressRef" class="h-full w-full bg-black origin-left transform scale-x-0" />
     </div>
 
@@ -178,8 +178,8 @@ onMounted(() => {
       )
 
 
-    // DESKTOP: Horizontal Scroll
-    mm.add("(min-width: 768px)", () => {
+    // ALL SCREENS: Horizontal Scroll
+    mm.add("all", () => {
       const track = trackRef.value
       if (!track || !sectionRef.value) return
 
@@ -241,23 +241,6 @@ onMounted(() => {
           toggleActions: "play none none reverse"
         }
       })
-    })
-
-    // MOBILE: Vertical Stack (Simple Fade Up)
-    mm.add("(max-width: 767px)", () => {
-        const cards = gsap.utils.toArray<HTMLElement>('.process-card-wrapper')
-        cards.forEach(card => {
-           gsap.from(card, {
-               y: 50,
-               opacity: 0,
-               duration: 0.8,
-               ease: "power2.out",
-               scrollTrigger: {
-                   trigger: card,
-                   start: "top 85%",
-               }
-           })
-        })
     })
 
   }, sectionRef.value)

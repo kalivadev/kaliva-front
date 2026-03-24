@@ -46,6 +46,8 @@ const targetMouse = ref({ x: 0, y: 0 });
 let renderer: THREE.WebGLRenderer | null = null;
 let animationFrameId: number;
 let ctx: gsap.Context;
+let isVisible = false;
+let intersectionObs: IntersectionObserver | null = null;
 
 // Handle Mouse Move
 const onMouseMove = (event: MouseEvent) => {
@@ -177,6 +179,12 @@ onMounted(() => {
   const flightSpeed = 0.08;
 
   const animate = () => {
+    // Skip rendering when section is not visible
+    if (!isVisible) {
+      animationFrameId = requestAnimationFrame(animate);
+      return;
+    }
+
     const time = clock.getElapsedTime();
 
     // Mouse Parallax Logic
@@ -239,14 +247,22 @@ onMounted(() => {
   };
   window.addEventListener('resize', resizeHandler.value);
 
+  // IntersectionObserver: pause Three.js render when section is not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  if (containerRef.value) intersectionObs.observe(containerRef.value);
+
   // --- 7. GSAP SCROLL LOGIC ---
   ctx = gsap.context(() => {
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: containerRef.value,
         start: "top top",
-        end: "bottom bottom",
+        end: "+=600%",
         scrub: 1.5,
+        pin: true,
       }
     });
 
@@ -294,15 +310,10 @@ onMounted(() => {
 
     // Hero Out
     if(heroRef.value) {
-      gsap.to(heroRef.value, {
-          scrollTrigger: {
-              trigger: containerRef.value,
-              start: "top top",
-              end: "500px",
-              scrub: true
-          },
+      tl.to(heroRef.value, {
           autoAlpha: 0, y: -50, filter: "blur(20px)",
-      });
+          duration: 0.1, ease: "power2.in"
+      }, 0);
     }
 
     if (section1Ref.value) animateDirectional(section1Ref.value, 'top', 0.15, 0.35);
@@ -328,14 +339,12 @@ onUnmounted(() => {
   
   if (renderer) renderer.dispose();
   if (ctx) ctx.revert();
+  if (intersectionObs) intersectionObs.disconnect();
 });
 </script>
 
 <template>
-  <div ref="containerRef" class="relative w-full h-[700vh]">
-    
-    <!-- STICKY VIEWPORT -->
-    <div class="sticky top-0 left-0 w-full h-screen overflow-hidden">
+  <div ref="containerRef" class="relative w-full h-screen overflow-hidden bg-[#e5e5e5]">
       
       <!-- LOCAL BACKGROUNDS -->
       <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#e5e5e5_100%)] z-0 pointer-events-none opacity-40"></div>
@@ -413,7 +422,6 @@ onUnmounted(() => {
          </div>
       </div>
 
-    </div>
   </div>
 </template>
 

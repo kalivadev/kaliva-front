@@ -1,47 +1,49 @@
 <template>
   <section class="md:mt-40 mt-10 pt-10 md:pt-20 font-secondary text-white border-t border-white/15">
     <div class="md:container px-4 md:px-0 md:py-[112px]">
-      <div class="md:grid grid-cols-3 space-y-10 md:space-y-0">
-        <h1 class="text-lg max-w-lg"><span class="font-dancuq">KALIVA</span> a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
-          et transparent. nous
-          connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
-          commissions inutiles.</h1>
-        <div class="mx-auto">
-          <h1 class="font-bold text-lg">navigation</h1>
-          <div class="mt-8 ">
-            <ul class="mt-4 space-y-2">
-              <li>
-                <NuxtLink to="/" class="hover:underline">accueil</NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="#about" class="hover:underline">à propos</NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="#investors" class="hover:underline">investisseurs</NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="#owners" class="hover:underline">propriétaires</NuxtLink>
-              </li>
-              <li>
-                <NuxtLink to="#contact" class="hover:underline">contact</NuxtLink>
-              </li>
-            </ul>
-          </div>
+      <div class="flex flex-col md:grid md:grid-cols-12 md:gap-8 space-y-16 md:space-y-0">
+        <div class="md:col-span-4 md:ml-10">
+          <p class="text-lg leading-relaxed text-white/70 font-light">
+            <span class="font-dancuq text-white text-xl pr-1">KALIVA</span> a été créé pour une raison simple : rendre l'immobilier plus juste, rapide
+            et transparent. nous
+            connectons directement les propriétaires et les investisseurs, en supprimant les intermédiaires et les
+            commissions inutiles.
+          </p>
         </div>
-        <div class="mx-auto">
-          <h1 class="font-bold text-lg">contact</h1>
-          <div class="mt-8">
-            <h5>+xx xxxx xxxxx</h5>
-            <h5>hello@kaliva.com</h5>
-          </div>
-          <div class="mt-8">
-            <h5 class="text-lg">suivez-nous</h5>
-            <div class="flex items-center gap-4 mt-2">
-              <InstagramIcon/>
-              <XIcon/>
-              <YoutubeIcon/>
+        
+        <div class="md:col-span-3 md:col-start-7 mt-12 md:mt-0">
+          <h3 class="text-white/40 text-sm tracking-[0.2em] mb-8 font-medium">navigation</h3>
+          <ul class="space-y-4">
+            <li>
+              <NuxtLink to="/" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">accueil</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="#about" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">à propos</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="#investors" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">investisseurs</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="#owners" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">propriétaires</NuxtLink>
+            </li>
+            <li>
+              <NuxtLink to="#contact" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">contact</NuxtLink>
+            </li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="text-white/40 text-sm tracking-[0.2em] mb-8 font-medium">contact</h3>
+          <a href="mailto:contact@kaliva.ch" class="text-lg text-white hover:text-white/60 transition-colors duration-300 block w-fit">contact@kaliva.ch</a>
+          
+          <!-- <div class="mt-12">
+            <h3 class="text-white/40 text-sm tracking-[0.2em] uppercase mb-6 font-medium">suivez-nous</h3>
+            <div class="flex items-center gap-5">
+              <InstagramIcon class="text-white hover:text-white/60 transition-colors duration-300 cursor-pointer"/>
+              <XIcon class="text-white hover:text-white/60 transition-colors duration-300 cursor-pointer"/>
+              <YoutubeIcon class="text-white hover:text-white/60 transition-colors duration-300 cursor-pointer"/>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </div>

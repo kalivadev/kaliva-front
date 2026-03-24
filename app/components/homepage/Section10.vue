@@ -22,7 +22,7 @@
             </span>
 
             <div class="max-w-5xl text-center mb-8 md:mb-12 z-10 mix-blend-difference">
-              <h2 class="s10-manifesto-title text-3xl md:text-5xl lg:text-7xl font-bold leading-tight overflow-hidden">
+              <h2 class="s10-manifesto-title text-5xl md:text-7xl lg:text-8xl font-bold leading-tight overflow-hidden">
                 <span
                   v-for="(word, wi) in splitText(item.title)"
                   :key="wi"
@@ -115,24 +115,30 @@ onMounted(async () => {
     const slides = Array.from(q('.s10-manifesto-slide')) as HTMLElement[];
 
     if (manifestoTriggerRef.value && slides.length) {
-      const snapValue = slides.length > 1 ? 1 / (slides.length - 1) : 1;
+      const snapValue = slides.length > 0 ? 1 / slides.length : 1;
 
-      const scrollTween = gsap.to(slides, {
-        xPercent: -100 * (slides.length - 1),
-        ease: 'none',
-        scrollTrigger: {
-          id: 'section10-manifesto',
-          trigger: manifestoTriggerRef.value,
-          start: 'top top',
-          pin: true,
-          pinSpacing: true,
-          scrub: 1,
-          snap: snapValue,
-          end: () => '+=' + (manifestoTriggerRef.value?.offsetWidth || 0),
-          invalidateOnRefresh: true,
-          anticipatePin: 1,
+      const scrollTween = gsap.fromTo(
+        slides,
+        {
+          xPercent: 100,
         },
-      });
+        {
+          xPercent: -100 * (slides.length - 1),
+          ease: 'none',
+          scrollTrigger: {
+            id: 'section10-manifesto',
+            trigger: manifestoTriggerRef.value,
+            start: 'top top',
+            pin: true,
+            pinSpacing: true,
+            scrub: 1,
+            snap: snapValue,
+            end: () => '+=' + (manifestoTriggerRef.value?.offsetWidth || 0),
+            invalidateOnRefresh: true,
+            anticipatePin: 1,
+          },
+        }
+      );
 
       slides.forEach((slide) => {
         const chars = slide.querySelectorAll('.s10-manifesto-title .s10-manifesto-char');

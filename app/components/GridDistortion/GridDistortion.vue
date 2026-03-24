@@ -54,6 +54,8 @@ const cameraRef = ref<THREE.OrthographicCamera | null>(null);
 const initialDataRef = ref<Float32Array | null>(null);
 
 let cleanupAnimation: () => void = () => {};
+let isVisible = true;
+let intersectionObs: IntersectionObserver | null = null;
 
 const setupAnimation = () => {
   const container = containerRef.value;
@@ -172,8 +174,13 @@ const setupAnimation = () => {
   window.addEventListener("resize", handleResize);
   handleResize();
 
+  let rafId: number;
+
   const animate = () => {
-    requestAnimationFrame(animate);
+    rafId = requestAnimationFrame(animate);
+    // Skip rendering when not visible
+    if (!isVisible) return;
+
     uniforms.time.value += 0.05;
 
     const data = dataTexture.image.data as Float32Array;
@@ -205,6 +212,7 @@ const setupAnimation = () => {
   animate();
 
   cleanupAnimation = () => {
+    cancelAnimationFrame(rafId);
     container.removeEventListener("mousemove", handleMouseMove);
     container.removeEventListener("mouseleave", handleMouseLeave);
     window.removeEventListener("resize", handleResize);
@@ -219,6 +227,13 @@ const setupAnimation = () => {
 onMounted(() => {
   cleanupAnimation();
   setupAnimation();
+
+  // IntersectionObserver: pause rendering when not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  if (containerRef.value) intersectionObs.observe(containerRef.value);
 });
 
 onUnmounted(() => {
@@ -227,6 +242,7 @@ onUnmounted(() => {
     container.innerHTML = "";
   }
   cleanupAnimation();
+  if (intersectionObs) intersectionObs.disconnect();
 });
 
 watch(

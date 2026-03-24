@@ -42,32 +42,38 @@ onMounted(() => {
     :style="transformStyle"
   >
     <div 
-      class="flex flex-col relative opacity-0 transition-opacity duration-1000"
+      class="flex flex-col relative opacity-0 transition-opacity duration-1000 w-full"
       :class="[
-        align === 'right' ? 'items-end text-right' : 
-        align === 'center' ? 'items-center text-center' : 'items-start text-left',
+        align === 'right' ? 'items-center text-center md:items-end md:text-right' : 
+        align === 'center' ? 'items-center text-center' : 'items-center text-center md:items-start md:text-left',
         { 'opacity-100': isVisible }
       ]"
       :style="{ transitionDelay: `${delay}s` }"
     >
-      <div class="group cursor-default relative">
+      <div class="group cursor-default relative w-full flex flex-col items-center" :class="[
+        align === 'right' ? 'md:items-end' : 
+        align === 'center' ? 'md:items-center' : 'md:items-start'
+      ]">
         
         <!-- Animated Line -->
         <div 
-          class="h-[1px] bg-black mb-2 opacity-30 origin-left transform scale-x-0 transition-transform duration-1000 ease-out"
-          :class="{ 'scale-x-100': isVisible }"
-          :style="{ transitionDelay: `${delay + 0.2}s`, transformOrigin: align === 'right' ? 'right' : 'left' }"
-          style="width: 100%;"
+          class="h-[1px] bg-black mb-2 opacity-30 origin-center transform scale-x-0 transition-transform duration-1000 ease-out"
+          :class="[
+            { 'scale-x-100': isVisible },
+            align === 'right' ? 'md:origin-right' : 
+            align === 'center' ? 'md:origin-center' : 'md:origin-left'
+          ]"
+          :style="{ transitionDelay: `${delay + 0.2}s`, width: '100%' }"
         />
 
         <!-- Label -->
-        <h4 class="text-[10px] md:text-xs tracking-[0.2em] mb-1 text-gray-500 font-bold">
+        <h4 class="text-xs md:text-sm tracking-[0.2em] mb-1 text-gray-500 font-bold">
           {{ label }}
         </h4>
 
         <!-- Huge Number -->
         <div 
-          class="display-font text-[12vw] md:text-[8vw] leading-[0.85] font-bold tracking-tighter select-none transition-all duration-300"
+          class="display-font text-[18vw] md:text-[9vw] leading-[0.85] font-bold tracking-tighter select-none transition-all duration-300"
           :class="[
             variant === 'outline' 
               ? 'text-transparent stroke-text group-hover:text-black' 
@@ -82,7 +88,7 @@ onMounted(() => {
 
         <!-- Description -->
         <p 
-          class="text-xs md:text-sm mt-2 font-medium text-gray-800 opacity-0 translate-y-2 transition-all duration-700"
+          class="text-sm md:text-base md:max-w-xs mt-2 font-medium text-gray-800 opacity-0 translate-y-2 transition-all duration-700"
           :class="{ '!opacity-100 !translate-y-0': isVisible }"
           :style="{ transitionDelay: `${delay + 0.8}s` }"
         >

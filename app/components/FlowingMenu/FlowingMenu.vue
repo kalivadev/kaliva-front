@@ -10,6 +10,7 @@
         <a
           class="flex items-center justify-center h-full relative cursor-pointer no-underline font-semibold text-black text-[4vh] hover:text-[#555] focus:text-black focus-visible:text-[#555]"
           :href="item.link"
+          @click="emit('itemClick')"
           @mouseenter="ev => handleMouseEnter(ev, idx)"
           @mouseleave="ev => handleMouseLeave(ev, idx)"
         >
@@ -69,6 +70,8 @@ interface Props {
 withDefaults(defineProps<Props>(), {
   items: () => []
 });
+
+const emit = defineEmits(['itemClick']);
 
 const itemRefs = ref<(HTMLDivElement | null)[]>([]);
 const marqueeRefs = ref<(HTMLDivElement | null)[]>([]);

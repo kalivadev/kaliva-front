@@ -1,7 +1,7 @@
 <template>
   <section 
     ref="containerRef"
-    class="hero-section relative flex flex-col items-center justify-center px-8 md:px-16 lg:px-24 py-32 overflow-hidden bg-white -mt-[20vh] z-30"
+    class="hero-section relative flex flex-col items-center justify-center px-8 md:px-16 lg:px-24 py-32 overflow-hidden bg-white z-30"
   >
     <!-- Dynamic Background Layer -->
     <div ref="bgLayerRef" class="absolute inset-0 pointer-events-none z-0 overflow-hidden">
@@ -9,19 +9,21 @@
     </div>
 
     <!-- Centered Badge -->
-    <NotableBadge class="mx-auto relative z-10">
+    <NotableBadge class="mx-auto mt-10 md:mt-0 relative z-10">
       <span class="text-xs font-bold tracking-[0.25em] text-slate-400">
         vous êtes <span class="font-dancuq text-slate-900 text-xl uppercase">investisseur ?</span>
       </span>
     </NotableBadge>
 
-    <div class="relative z-10 w-full max-w-[1700px] grid grid-cols-1 lg:grid-cols-12 items-end gap-16 lg:gap-8 mt-12">
+
+
+    <div class="relative z-10 w-full max-w-[1700px] grid grid-cols-1 lg:grid-cols-12 items-end gap-16 lg:gap-8 mt-12 text-center lg:text-left">
       
       <!-- Left: Swiss Headline -->
-      <div class="lg:col-span-8 flex flex-col gap-12 parallax-left">
+      <div class="lg:col-span-8 flex flex-col items-center lg:items-start gap-12 parallax-left w-full">
         <h1 
           ref="headlineRef" 
-          class="text-[14vw] lg:text-[8vw] font-bold leading-[0.82] tracking-[-0.06em] text-black"
+          class="text-[14vw] lg:text-[8vw] font-bold leading-[0.82] tracking-[-0.06em] text-black w-full"
         >
           <div class="overflow-hidden line-mask">accédez à</div>
           <div class="overflow-hidden line-mask">l’immobilier</div>
@@ -32,9 +34,9 @@
       <!-- Right: Premium Detail -->
       <div 
         ref="rightContentRef" 
-        class="lg:col-span-4 flex flex-col gap-16 lg:pl-16 parallax-right"
+        class="lg:col-span-4 flex flex-col items-center lg:items-start gap-16 lg:pl-16 parallax-right w-full"
       >
-        <div class="relative overflow-hidden">
+        <div class="relative overflow-hidden w-full flex justify-center lg:justify-start">
           
           
           <p ref="paragraphRef" class="text-xl md:text-2xl leading-[1.55] font-light text-neutral-900 tracking-tight max-w-sm">
@@ -42,7 +44,7 @@
           </p>
         </div>
         
-        <div class="cta-container flex flex-col gap-8">
+        <div class="cta-container flex flex-col items-center lg:items-start gap-8 w-full">
           <!-- CTA Button -->
           <NuxtLink to="/signup">
             <CapsuleTokenButton subtext="accès privé" />

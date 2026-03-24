@@ -10,11 +10,13 @@
     </AccordionItem>
 
     <div class="mt-6 text-center">
-      <Button variant="outlined" class="!rounded-full h-16 px-10 !text-3xl !border border-black
-         bg-gradient-to-b from-black to-[#333]
-         hover:from-white hover:to-white hover:text-black">
-        nous contactez
-      </Button>
+      <a href="mailto:contact@kaliva.ch">
+        <Button variant="outlined" class="!rounded-full h-16 px-10 !text-3xl !border border-black
+           bg-gradient-to-b from-black to-[#333]
+           hover:from-white hover:to-white hover:text-black">
+          nous contacter
+        </Button>
+      </a>
     </div>
     
   </Accordion>

@@ -8,7 +8,10 @@ const mouseX = ref(0);
 const mouseY = ref(0);
 const targetX = ref(0);
 const targetY = ref(0);
+const sectionRoot = ref(null);
 let animationFrameId: number;
+let isVisible = false;
+let intersectionObs: IntersectionObserver | null = null;
 
 const lerp = (start: number, end: number, factor: number) => {
   return start + (end - start) * factor;
@@ -21,26 +24,36 @@ const handleMouseMove = (e: MouseEvent) => {
 };
 
 const animate = () => {
+  animationFrameId = requestAnimationFrame(animate);
+  // Skip computation when not visible
+  if (!isVisible) return;
   // Facteur 0.1 pour un lissage très doux
   mouseX.value = lerp(mouseX.value, targetX.value, 0.1);
   mouseY.value = lerp(mouseY.value, targetY.value, 0.1);
-  animationFrameId = requestAnimationFrame(animate);
 };
 
 onMounted(() => {
   window.addEventListener('mousemove', handleMouseMove);
   animate();
+
+  // IntersectionObserver: pause parallax when section is not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  if (sectionRoot.value) intersectionObs.observe(sectionRoot.value);
 });
 
 onUnmounted(() => {
   window.removeEventListener('mousemove', handleMouseMove);
   cancelAnimationFrame(animationFrameId);
+  if (intersectionObs) intersectionObs.disconnect();
 });
 </script>
 
 <template>
-  <section class="relative w-full h-full flex items-center justify-center z-10 pointer-events-none">
-    <div class="relative w-full max-w-[1600px] h-[60vh] md:h-[70vh] flex flex-row justify-between items-center px-4 md:px-16">
+  <section ref="sectionRoot" class="relative w-full h-full flex items-center justify-center z-10 pointer-events-none">
+    <div class="relative w-full max-w-[1600px] min-h-[60vh] md:h-[70vh] flex flex-col md:flex-row justify-center md:justify-between items-center px-4 md:px-16 gap-12 md:gap-0 py-12 md:py-0">
       
       <!-- Lignes décoratives d'arrière-plan -->
       <div class="absolute top-0 bottom-0 left-[20%] w-[1px] bg-black/5 z-0" />

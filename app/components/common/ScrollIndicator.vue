@@ -1,7 +1,7 @@
 <template>
   <div 
     ref="container"
-    class="fixed bottom-12 right-8 z-50 flex flex-col items-center justify-end w-24 h-40 mix-blend-difference pointer-events-none"
+    class="fixed bottom-8 right-2 md:bottom-12 md:right-8 z-50 flex flex-col items-center justify-end w-12 h-24 md:w-24 md:h-40 mix-blend-difference pointer-events-none scale-75 md:scale-100"
   >
     <!-- SCROLL INDICATOR -->
     <div ref="scrollContainer" class="absolute bottom-0 flex flex-col items-center gap-3 w-full">

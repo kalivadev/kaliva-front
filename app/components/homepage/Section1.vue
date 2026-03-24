@@ -2,7 +2,7 @@
   <section ref="containerRef" class="relative w-full h-screen overflow-hidden font-medium bg-black opacity-0">
     
     <!-- LightRays en Background (Preserved) -->
-    <div class="absolute inset-0 z-0 pointer-events-none">
+    <div class="hidden md:block absolute inset-0 z-0 pointer-events-none">
       <LightRays
         rays-origin="top-center"
         rays-color="#ffffff"
@@ -22,27 +22,32 @@
     <div 
       ref="introSectionRef"
       class="absolute inset-0 z-10 flex flex-col items-center justify-center text-white overflow-hidden"
-      style="background: radial-gradient(circle at 50% 40%, rgba(42,42,42,0.5) 0%, rgba(0,0,0,0.8) 70%);"
+      style="background: radial-gradient(circle at 50% 40%, rgba(95,95,95,0.65) 0%, rgba(10,10,10,0.9) 70%);"
     >
-      <!-- Content Wrapper (Target for Exit Animation) -->
-      <div 
-        ref="textWrapperRef"
-        class="relative z-10 px-6 md:px-20 text-center max-w-7xl mx-auto will-change-transform"
-      >
-        <!-- Line 1 -->
-        <div ref="titleLine1Ref" class="flex flex-wrap justify-center gap-[0.05em] text-3xl md:text-7xl tracking-tight leading-none mb-4 md:mb-6 text-white/90 lowercase font-light">
-          <span v-for="(char, i) in 'les meilleures opportunités'.split('')" :key="i" class="inline-block overflow-hidden py-4">
-            <span class="char-reveal block transform-gpu will-change-transform min-w-[0.2em]">{{ char === ' ' ? '\u00A0' : char }}</span>
+      <!-- Text Parallax Wrapper to prevent GSAP conflicts -->
+      <div ref="parallaxWrapperRef" class="relative z-10 px-6 md:px-20 text-center max-w-7xl mx-auto">
+        <!-- Content Wrapper (Target for Exit Animation) -->
+        <div 
+          ref="textWrapperRef"
+          class="will-change-transform"
+        >
+          <!-- Line 1 -->
+        <div ref="titleLine1Ref" class="flex flex-wrap justify-center text-[2.6rem] sm:text-4xl md:text-7xl tracking-tight leading-none mb-4 md:mb-6 text-white/90 lowercase font-light">
+          <span v-for="(word, wi) in 'les meilleures opportunités'.split(' ')" :key="wi" class="inline-flex whitespace-nowrap mx-[0.15em] py-3">
+            <span v-for="(char, i) in word.split('')" :key="i" class="inline-block overflow-hidden">
+              <span class="char-reveal block transform-gpu will-change-transform min-w-[0.2em]">{{ char }}</span>
+            </span>
           </span>
         </div>
         
         <!-- Line 2 -->
         <div ref="titleLine2Ref" class="relative">
-           <h2 class="text-4xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-transparent opacity-90 lowercase">
+           <h2 class="text-5xl md:text-7xl font-bold tracking-tighter text-transparent bg-clip-text bg-gradient-to-b from-white via-white/80 to-transparent opacity-90 lowercase">
              sont invisibles.
            </h2>
            <!-- Glow reflection -->
-           <div class="absolute inset-0 blur-3xl bg-white/5 -z-10 rounded-full scale-y-50 opacity-30" />
+           <div class="hidden md:block absolute inset-0 blur-3xl bg-white/5 -z-10 rounded-full scale-y-50 opacity-30" />
+        </div>
         </div>
       </div>
     </div>
@@ -50,15 +55,15 @@
     <!-- --- SECTION 2: THE REVEAL (White Card) --- -->
     <div 
       ref="cardSectionRef"
-      class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden shadow-[0_-50px_100px_rgba(0,0,0,0.8)] origin-bottom will-change-transform"
+      class="absolute inset-0 z-20 flex flex-col items-center justify-center bg-white overflow-hidden shadow-[0_-15px_30px_rgba(0,0,0,0.6)] md:shadow-[0_-50px_100px_rgba(0,0,0,0.8)] origin-bottom will-change-transform"
     >
       <!-- Card Internals Container -->
       <div ref="cardRef" class="relative w-full h-full overflow-hidden">
-        <BackgroundPattern />
+        <BackgroundPattern class="hidden md:block" />
         
         <!-- Noise Texture -->
         <div 
-          class="absolute inset-0 z-50 pointer-events-none opacity-[0.12] mix-blend-overlay"
+          class="hidden md:block absolute inset-0 z-50 pointer-events-none opacity-[0.12] mix-blend-overlay"
           :style="{ backgroundImage: `url('${noiseSvg}')` }" 
         />
 
@@ -141,6 +146,7 @@ const containerRef = ref<HTMLElement | null>(null);
 const introSectionRef = ref<HTMLElement | null>(null);
 const cardSectionRef = ref<HTMLElement | null>(null);
 const cardRef = ref<HTMLElement | null>(null);
+const parallaxWrapperRef = ref<HTMLElement | null>(null);
 const textWrapperRef = ref<HTMLElement | null>(null);
 const titleLine1Ref = ref<HTMLElement | null>(null);
 const titleLine2Ref = ref<HTMLElement | null>(null);
@@ -152,6 +158,8 @@ const ctaRef = ref<HTMLElement | null>(null);
 const mouse = ref({ x: 0, y: 0 });
 const delayedMouse = ref({ x: 0, y: 0 });
 const rafId = ref<number | null>(null);
+let isVisible = false;
+let intersectionObs: IntersectionObserver | null = null;
 
 const noiseSvg = `data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E`;
 
@@ -162,19 +170,23 @@ const handleMouseMove = (e: MouseEvent) => {
 };
 
 const animateLoop = () => {
+  // Skip computation when not visible
+  if (!isVisible) {
+    rafId.value = requestAnimationFrame(animateLoop);
+    return;
+  }
+
   delayedMouse.value = {
     x: lerp(delayedMouse.value.x, mouse.value.x, 0.075),
     y: lerp(delayedMouse.value.y, mouse.value.y, 0.075)
   };
 
-
-
-  // 2. Parallax for Intro Text
-  if (textWrapperRef.value) {
+  // 2. Parallax for Intro Text (Use parallaxWrapperRef to avoid ScrollTrigger conflict)
+  if (parallaxWrapperRef.value && window.innerWidth > 768) {
     const xOffset = (window.innerWidth / 2 - delayedMouse.value.x) / 60;
     const yOffset = (window.innerHeight / 2 - delayedMouse.value.y) / 60;
     
-    gsap.set(textWrapperRef.value, {
+    gsap.set(parallaxWrapperRef.value, {
       x: xOffset,
       y: yOffset
     });
@@ -187,7 +199,15 @@ onMounted(() => {
   window.addEventListener('mousemove', handleMouseMove);
   animateLoop();
 
+  // IntersectionObserver: pause parallax when section is not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  if (containerRef.value) intersectionObs.observe(containerRef.value);
+
   const ctx = gsap.context(() => {
+    const isMobile = window.innerWidth <= 768;
       
     // 0. Initial Setup
     gsap.set(textWrapperRef.value, { opacity: 1, y: 0, filter: 'blur(0px)' });
@@ -276,8 +296,8 @@ onMounted(() => {
         scrollTl.to(textWrapperRef.value, {
             y: -200,
             opacity: 0,
-            filter: 'blur(20px)',
-            scale: 0.95,
+            filter: isMobile ? 'blur(0px)' : 'blur(20px)',
+            scale: isMobile ? 1 : 0.95,
             duration: 0.8,
             ease: "power2.in",
             immediateRender: false 
@@ -287,7 +307,7 @@ onMounted(() => {
     // Step B: Card Rises
     if (cardSectionRef.value) {
         scrollTl.fromTo(cardSectionRef.value, 
-            { y: '100%', scale: 0.7, borderRadius: '60px' },
+            { y: '100%', scale: isMobile ? 0.9 : 0.7, borderRadius: isMobile ? '30px' : '60px' },
             { y: '0%', scale: 1, borderRadius: '0px', duration: 1.2, ease: "power2.inOut" },
             0 
         );
@@ -299,6 +319,7 @@ onMounted(() => {
     ctx.revert();
     window.removeEventListener('mousemove', handleMouseMove);
     if (rafId.value) cancelAnimationFrame(rafId.value);
+    if (intersectionObs) intersectionObs.disconnect();
   });
 });
 </script>

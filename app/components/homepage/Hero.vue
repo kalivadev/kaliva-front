@@ -67,7 +67,7 @@
       @mouseleave="setVariant('default')"
     >
       <div
-        class="h-full bg-cover flex-1 relative rounded-tl-2xl gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between select-none"
+        class="h-full bg-cover flex-1 relative rounded-tl-2xl gap-2 md:gap-6 rounded-bl-2xl overflow-hidden flex flex-col items-center justify-between select-none"
         ref="heroSection">
         <Carousel class="w-full absolute top-0 left-0 h-full" :opts="{ align: 'start', loop: true, }"
           :plugins="[Autoplay({ delay: 3000, })]" @init-api="setApi">
@@ -83,20 +83,42 @@
 
 
         <div class="text-center">
-          <div class="anime-elements">
-            <RotatingText text="5" />
+          <div class="anime-elements hero-rotating-text">
+            <RotatingText text="5" :width="isMobile ? 350 : 400" :height="isMobile ? 350 : 400" :size="isMobile ? 80 : 80" />
           </div>
 
-          <div class="anime-elements">
-            <h1 class="text-6xl font-secondary">opportunités</h1>
+          <div class="anime-elements hero-text-block">
+            <h1 class="text-4xl md:text-6xl font-secondary">opportunités</h1>
           </div>
           <div class="anime-elements">
-            <h1 class="text-6xl font-secondary font-bold">off market</h1>
+            <h1 class="text-4xl md:text-6xl font-secondary font-bold">off-market</h1>
           </div>
           <div class="anime-elements">
-            <EyeLock class="mx-auto mt-6" />
+            <EyeLock class="mx-auto mt-2 md:mt-6 w-[60px] h-[47px] md:w-[114px] md:h-[89px]" />
           </div>
         </div>
+
+        <!-- Mobile-only CTA section -->
+        <div class="md:hidden flex flex-col items-center w-full px-6 gap-2 anime-elements">
+          <h2 class="text-lg text-center leading-tight">
+            accédez à un réseau <span class="font-semibold">exclusif&nbsp;!</span>
+          </h2>
+          <NuxtLink href="https://app.kaliva.ch/register" class="w-full max-w-[320px]">
+            <GsapButton variant="outlined"
+              class="!rounded-full h-10 px-10 !text-[14px] !border border-black bg-gradient-to-b from-black to-[#333] w-full hover:text-black font-dancuq"
+              type="submit">
+              rejoindre KALIVA
+            </GsapButton>
+          </NuxtLink>
+          <NuxtLink href="https://app.kaliva.ch/login" class="w-full max-w-[320px]">
+            <GsapButton variant="filled"
+              class="!rounded-full h-10 px-10 !text-[14px] !border border-black w-full hover:text-white font-dancuq"
+              flair-class="bg-black" type="submit">
+              se connecter
+            </GsapButton>
+          </NuxtLink>
+        </div>
+
         <div class="anime-elements">
           <HeroDescription class="mb-6 w-full px-6 relative" />
         </div>
@@ -144,8 +166,19 @@ const container = ref(null)
 const headerLogo = ref(null)
 const heroSection = ref(null)
 const itemRefs = ref([])
+const isMobile = ref(false)
 
 const { setVariant } = useCursor()
+
+// Detect mobile for responsive RotatingText sizing
+const checkMobile = () => {
+  isMobile.value = window.innerWidth < 768
+}
+
+if (process.client) {
+  checkMobile()
+  window.addEventListener('resize', checkMobile)
+}
 
 // Cities Logic
 const cities = [
@@ -259,8 +292,22 @@ defineExpose({
   animateHeroElements
 })
 
+onUnmounted(() => {
+  if (process.client) {
+    window.removeEventListener('resize', checkMobile)
+  }
+})
+
 </script>
 
 <style scoped>
-/* Scoped styles if any */
+/* Mobile: pull "opportunités" text closer to the 3D "5" */
+@media (max-width: 767px) {
+  .hero-rotating-text {
+    margin-bottom: -40px;
+  }
+  .hero-text-block {
+    margin-top: -10px;
+  }
+}
 </style>

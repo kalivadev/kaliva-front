@@ -1,6 +1,6 @@
 <template>
-  <div ref="containerRef" class="relative h-[300vh] w-full bg-stone-900">
-    <div class="sticky top-0 h-screen w-full flex items-center justify-center overflow-hidden">
+  <div ref="containerRef" class="relative w-full bg-stone-900">
+    <div class="h-screen w-full flex items-center justify-center overflow-hidden relative">
       
       <!-- Layer 1: The Final Image (Revealed underneath) -->
       <div 
@@ -75,8 +75,9 @@ onMounted(() => {
       scrollTrigger: {
         trigger: containerRef.value,
         start: "top top",
-        end: "bottom bottom",
+        end: "+=200%",
         scrub: true,
+        pin: true,
       }
     });
 
@@ -84,7 +85,8 @@ onMounted(() => {
     // The curtain (gray bg) moves UP to reveal the image behind
     tl.to(curtainRef.value, {
       yPercent: -100,
-      ease: "none" // Linear movement linked to scroll
+      ease: "none", // Linear movement linked to scroll
+      duration: 1
     }, 0); // Start at 0
 
     // Text Fade Out
@@ -95,7 +97,7 @@ onMounted(() => {
       ease: "power1.out"
     }, 0.1); // Start at 10% of scroll, gone by 40%
 
-  }, containerRef.value);
+  }, containerRef.value || undefined);
 });
 
 onUnmounted(() => {

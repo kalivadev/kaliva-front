@@ -9,22 +9,6 @@
     <!--HeroSection -->
     <Hero ref="heroRef" :isPageLoading="isPageLoading" />
 
-    <!-- Staggered Menu System -->
-    <div class="fixed inset-0 z-50 pointer-events-none">
-       <StaggeredMenu
-         position="right"
-         :items="menuItems"
-         :display-item-numbering="true"
-         menu-button-color="#000"
-         open-menu-button-color="#000"
-         :change-menu-color-on-open="true"
-         :colors="['#333333', '#333333']"
-         accent-color="#333333"
-         @menu-open="handleMenuOpen"
-         @menu-close="handleMenuClose"
-       />
-    </div>
-
     <!-- Scroll Indicator -->
     <ScrollIndicator :is-bottom="isBottom" @scroll-to-top="scrollToTop" />
 
@@ -36,13 +20,13 @@
 <script setup>
 import FullLogo from '~/components/icons/FullLogo.vue'
 import Hero from '~/components/homepage/Hero.vue'
-import StaggeredMenu from '~/components/StaggeredMenu/StaggeredMenu.vue'
 import ComponentsWrapper from "~/components/homepage/ComponentsWrapper.vue";
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ref, onMounted, nextTick, watch } from 'vue'
 import { useRouter, useState } from '#imports'
 import ScrollIndicator from '~/components/common/ScrollIndicator.vue';
+
 
 gsap.registerPlugin(ScrollTrigger)
 

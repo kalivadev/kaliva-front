@@ -10,8 +10,11 @@ const currentRef = { x: 0, y: 0 };
 const sceneRef = ref<HTMLElement | null>(null);
 const bgRef = ref<HTMLElement | null>(null);
 const contentRef = ref<HTMLElement | null>(null);
+const sectionRoot = ref<HTMLElement | null>(null);
 
 let animId: number;
+let isVisible = false;
+let intersectionObs: IntersectionObserver | null = null;
 
 const handleMouseMove = (e: MouseEvent) => {
   mouseRef.x = (e.clientX / window.innerWidth) - 0.5;
@@ -19,6 +22,12 @@ const handleMouseMove = (e: MouseEvent) => {
 };
 
 const update = () => {
+  // Skip computation when not visible
+  if (!isVisible) {
+    animId = requestAnimationFrame(update);
+    return;
+  }
+
   // Smooth LERP for fluid camera movement
   const lerp = (start: number, end: number, factor: number) => start + (end - start) * factor;
   currentRef.x = lerp(currentRef.x, mouseRef.x, 0.05);
@@ -59,16 +68,24 @@ const update = () => {
 onMounted(() => {
   window.addEventListener('mousemove', handleMouseMove);
   animId = requestAnimationFrame(update);
+
+  // IntersectionObserver: pause parallax when section is not visible
+  intersectionObs = new IntersectionObserver(
+    (entries) => { isVisible = entries[0].isIntersecting; },
+    { threshold: 0 }
+  );
+  if (sectionRoot.value) intersectionObs.observe(sectionRoot.value);
 });
 
 onUnmounted(() => {
   window.removeEventListener('mousemove', handleMouseMove);
   cancelAnimationFrame(animId);
+  if (intersectionObs) intersectionObs.disconnect();
 });
 </script>
 
 <template>
-  <section class="relative w-full h-full flex items-center justify-center z-10 pointer-events-none">
+  <section ref="sectionRoot" class="relative w-full h-full flex items-center justify-center z-10 pointer-events-none">
     <div class="relative w-full max-w-[1600px] h-[60vh] md:h-[70vh] flex flex-row justify-between items-center px-4 md:px-16">
       
       <!-- Lignes décoratives d'arrière-plan -->

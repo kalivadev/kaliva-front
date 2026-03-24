@@ -19,49 +19,6 @@
         />
       </div>
 
-      <header
-        class="top-0 left-0 z-20 absolute flex justify-start md:justify-between items-center bg-transparent py-5 px-4 md:p-[2em] w-full pointer-events-none staggered-menu-header"
-        aria-label="Main navigation header"
-      >
-        <div class="flex items-center pointer-events-none select-none sm-logo w-[118px] md:w-auto mr-4 md:mr-0" aria-label="Logo">
-          <!-- <img
-            :src="logoUrl || '/homepage/ka.png'"
-            alt="Logo"
-            class="block w-auto h-8 object-contain sm-logo-img"
-            :draggable="false"
-            width="110"
-            height="24"
-          /> -->
-        </div>
-
-        <button
-          ref="toggleBtnRef"
-          class="inline-flex relative items-center gap-[0.3rem] bg-transparent border-0 overflow-visible font-medium text-[#e9e9ef] leading-none cursor-pointer pointer-events-auto sm-toggle"
-          :aria-label="open ? 'Close menu' : 'Open menu'"
-          :aria-expanded="open"
-          aria-controls="staggered-menu-panel"
-          @click="toggleMenu"
-          type="button"
-        >
-
-
-          <span
-            ref="iconRef"
-            class="inline-flex relative justify-center items-center w-[14px] h-[14px] sm-icon shrink-0 [will-change:transform]"
-            aria-hidden="true"
-          >
-            <span
-              ref="plusHRef"
-              class="top-1/2 left-1/2 absolute bg-current rounded-[2px] w-full h-[2px] -translate-x-1/2 -translate-y-1/2 sm-icon-line [will-change:transform]"
-            />
-            <span
-              ref="plusVRef"
-              class="top-1/2 left-1/2 absolute bg-current rounded-[2px] w-full h-[2px] -translate-x-1/2 -translate-y-1/2 sm-icon-line sm-icon-line-v [will-change:transform]"
-            />
-          </span>
-        </button>
-      </header>
-
       <aside
         id="staggered-menu-panel"
         ref="panelRef"
@@ -70,7 +27,7 @@
         :aria-hidden="!open"
       >
         <div class="flex flex-col flex-1 gap-5 sm-panel-inner">
-          <FlowingMenu ref="flowingMenuRef" :items="flowingMenuItems" />
+          <FlowingMenu ref="flowingMenuRef" :items="flowingMenuItems" @itemClick="handleItemClick" />
 
           <div
             v-if="displaySocials && socialItems && socialItems.length > 0"
@@ -85,6 +42,7 @@
                   target="_blank"
                   rel="noopener noreferrer"
                   class="inline-block relative py-[2px] font-medium text-[#111] text-[1.2rem] no-underline transition-[color,opacity] duration-300 ease-linear sm-socials-link"
+                  @click="handleItemClick"
                 >
                   {{ social.label }}
                 </a>
@@ -159,10 +117,6 @@ const panelRef = useTemplateRef('panelRef');
 const preLayersRef = useTemplateRef('preLayersRef');
 const preLayerElsRef = ref<HTMLElement[]>([]);
 
-const plusHRef = useTemplateRef('plusHRef');
-const plusVRef = useTemplateRef('plusVRef');
-const iconRef = useTemplateRef('iconRef');
-
 const flowingMenuRef = ref<InstanceType<typeof FlowingMenu> | null>(null);
 
 const openTlRef = ref<gsap.core.Timeline | null>(null);
@@ -170,7 +124,6 @@ const closeTweenRef = ref<gsap.core.Tween | null>(null);
 const spinTweenRef = ref<gsap.core.Timeline | null>(null);
 const colorTweenRef = ref<gsap.core.Tween | null>(null);
 
-const toggleBtnRef = useTemplateRef('toggleBtnRef');
 const busyRef = ref(false);
 
 const itemEntranceTweenRef = ref<gsap.core.Tween | null>(null);
@@ -191,11 +144,8 @@ const initializeGSAP = () => {
   gsapContext = gsap.context(() => {
     const panel = panelRef.value;
     const preContainer = preLayersRef.value;
-    const plusH = plusHRef.value;
-    const plusV = plusVRef.value;
-    const icon = iconRef.value;
 
-    if (!panel || !plusH || !plusV || !icon) return;
+    if (!panel) return;
 
     let preLayers: HTMLElement[] = [];
     if (preContainer) {
@@ -205,17 +155,6 @@ const initializeGSAP = () => {
 
     const offscreen = props.position === 'left' ? -100 : 100;
     gsap.set([panel, ...preLayers], { xPercent: offscreen });
-
-    // Initial state: Closed (=), standard hamburger
-    // plusH moved up, plusV rotated to 0 and moved down
-    // Increase gap for larger size
-    gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0, y: -5 });
-    gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 0, y: 5 });
-    gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
-
-    if (toggleBtnRef.value) {
-      gsap.set(toggleBtnRef.value, { color: props.menuButtonColor });
-    }
   });
 };
 
@@ -349,42 +288,7 @@ const playClose = () => {
   });
 };
 
-const animateIcon = (opening: boolean) => {
-  const icon = iconRef.value;
-  const h = plusHRef.value;
-  const v = plusVRef.value;
-  if (!icon || !h || !v) return;
-
-  spinTweenRef.value?.kill();
-
-  if (opening) {
-    // To X
-    gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
-    spinTweenRef.value = gsap
-      .timeline({ defaults: { ease: 'power4.out' } })
-      .to(h, { rotate: 45, y: 0, duration: 0.5 }, 0)
-      .to(v, { rotate: -45, y: 0, duration: 0.5 }, 0);
-  } else {
-    // To =
-    spinTweenRef.value = gsap
-      .timeline({ defaults: { ease: 'power3.inOut' } })
-      .to(h, { rotate: 0, y: -5, duration: 0.35 }, 0)
-      .to(v, { rotate: 0, y: 5, duration: 0.35 }, 0)
-      .to(icon, { rotate: 0, duration: 0.001 }, 0);
-  }
-};
-
-const animateColor = (opening: boolean) => {
-  const btn = toggleBtnRef.value;
-  if (!btn) return;
-  colorTweenRef.value?.kill();
-  if (props.changeMenuColorOnOpen) {
-    const targetColor = opening ? props.openMenuButtonColor : props.menuButtonColor;
-    colorTweenRef.value = gsap.to(btn, { color: targetColor, delay: 0.18, duration: 0.3, ease: 'power2.out' });
-  } else {
-    gsap.set(btn, { color: props.menuButtonColor });
-  }
-};
+// Icon and color animations are now handled externally via the exposed open state
 
 
 const toggleMenu = () => {
@@ -400,27 +304,16 @@ const toggleMenu = () => {
     playClose();
   }
 
-  animateIcon(target);
-  animateColor(target);
-  // animateText(target);
+};
+
+const handleItemClick = () => {
+  if (open.value) {
+    toggleMenu();
+  }
 };
 
 watch(
-  () => [props.changeMenuColorOnOpen, props.menuButtonColor, props.openMenuButtonColor],
-  () => {
-    if (toggleBtnRef.value) {
-      if (props.changeMenuColorOnOpen) {
-        const targetColor = openRef.value ? props.openMenuButtonColor : props.menuButtonColor;
-        gsap.set(toggleBtnRef.value, { color: targetColor });
-      } else {
-        gsap.set(toggleBtnRef.value, { color: props.menuButtonColor });
-      }
-    }
-  }
-);
-
-watch(
-  () => [props.menuButtonColor, props.position],
+  () => props.position,
   () => {
     nextTick(() => {
       if (gsapContext) {
@@ -449,6 +342,9 @@ onBeforeUnmount(() => {
     gsapContext.revert();
   }
 });
+
+// Expose toggleMenu and open state to parent
+defineExpose({ toggleMenu, open });
 </script>
 
 <style scoped>

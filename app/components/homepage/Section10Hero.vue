@@ -18,7 +18,7 @@
             </span>
         </NotableBadge>
 
-        <h1 class="text-3xl md:text-5xl lg:text-7xl font-bold tracking-tight">
+        <h1 class="text-5xl md:text-5xl lg:text-7xl font-bold tracking-tight">
           <span
             v-for="(word, wi) in splitText(title)"
             :key="wi"
@@ -34,8 +34,8 @@
           </span>
         </h1>
 
-        <div class="overflow-hidden">
-          <h2 class="text-sm md:text-xl lg:text-2xl font-medium tracking-widest text-[#333333]">
+        <div class="overflow-hidden mt-10">
+          <h2 class="text-lg md:text-xl lg:text-2xl font-medium tracking-widest text-[#333333]">
             <span
               v-for="(word, wi) in splitText(subtitle)"
               :key="wi"

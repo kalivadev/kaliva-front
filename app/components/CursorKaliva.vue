@@ -79,17 +79,19 @@ let rafId: number;
 
 const animate = () => {
   // Linear interpolation (Lerp) for smoothness
-  // 0.15 is the "weight" factor - lower is slower/smoother, higher is snappier
   const ease = 0.3;
   
   const dx = mousePos.x - cursorPos.x;
   const dy = mousePos.y - cursorPos.y;
   
-  cursorPos.x += dx * ease;
-  cursorPos.y += dy * ease;
+  // Skip DOM update if cursor hasn't moved significantly
+  if (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01) {
+    cursorPos.x += dx * ease;
+    cursorPos.y += dy * ease;
 
-  if (cursorRef.value) {
-    cursorRef.value.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
+    if (cursorRef.value) {
+      cursorRef.value.style.transform = `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0)`;
+    }
   }
 
   rafId = requestAnimationFrame(animate);

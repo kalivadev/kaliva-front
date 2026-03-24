@@ -22,7 +22,7 @@
                 <div class="mb-8 flex justify-center text-white/30">
                   <ArrowLeft :size="64" :stroke-width="0.5" class="animate-pulse" />
                 </div>
-                <h2 class="text-6xl md:text-8xl font-bold text-white tracking-tighter mb-10 leading-[0.85]">
+                <h2 class="text-5xl md:text-8xl font-bold text-white tracking-tighter mb-10 leading-[0.85]">
                   rejoindre le<br/> réseau exclusif
                 </h2>
                 <div ref="ctaRef" class="relative z-30 opacity-0 will-change-transform">
@@ -41,21 +41,21 @@
              </div>
           </div>
 
-          <!-- CARDS (Reverse Order 3->1) -->
+          <!-- CARDS (Reversed Order 3->2->1) -->
           <div 
             v-for="(item, index) in reversedFeatures" 
             :key="index" 
             class="feature-card relative w-[85vw] md:w-[50vw] h-[70vh] shrink-0 mx-[2.5vw] md:mx-[5vw] flex flex-col justify-center items-center"
           >
-            <div class="relative w-full h-full flex flex-col justify-center items-end px-4 md:px-12">
+            <div class="relative w-full h-full flex flex-col justify-center items-start px-6 md:px-12">
               
               <!-- Number -->
-              <div class="feature-number absolute top-0 right-0 md:right-8 text-[15vw] md:text-[8vw] font-bold text-white/10 select-none leading-none z-0 tracking-tighter">
+              <div class="feature-number absolute top-4 left-4 md:top-0 md:left-8 text-[15vw] md:text-[8vw] font-bold text-white/10 select-none leading-none z-0 tracking-tighter">
                 {{ item.id }}
               </div>
 
               <!-- Content Container -->
-              <div class="relative z-10 py-4 flex flex-col items-end text-right max-w-2xl mt-12 md:mt-0 ml-auto">
+              <div class="relative z-10 py-4 flex flex-col items-start text-left max-w-2xl mt-12 md:mt-0 mr-auto">
                 
                 <h3 class="anim-title text-4xl md:text-7xl font-bold text-white mb-6 md:mb-8 tracking-tighter lowercase leading-none">
                   {{ item.title }}
@@ -67,14 +67,13 @@
               </div>
 
               <!-- Separators -->
-              <div class="feature-line absolute top-10 bottom-10 right-0 w-[1px] bg-white/20 origin-bottom hidden md:block"></div>
-              <div class="feature-line absolute bottom-0 left-10 right-10 h-[1px] bg-white/20 origin-left md:hidden"></div>
+              <div class="feature-line absolute top-10 bottom-10 left-0 w-[1px] bg-white/20 origin-bottom"></div>
 
             </div>
           </div>
 
           <!-- End Spacer -->
-          <div class="shrink-0 w-[5vw] md:w-[20vw]" />
+          <div class="shrink-0 w-[5vw] md:w-[40vw]" />
 
         </div>
 
@@ -157,7 +156,7 @@ onMounted(() => {
           ease: "none",
           scrollTrigger: {
             trigger: componentEl,
-            start: "top top",
+            start: "top top",  // Pin cleanly at the top to prevent background bleeding
             end: () => `+=${Math.abs(scrollAmount)}`,
             pin: true,
             scrub: 1,
@@ -167,21 +166,32 @@ onMounted(() => {
         }
       );
 
-      // Card Animations
+      // Card Animations - elements enter from the left
       gsap.utils.toArray(".feature-card").forEach((card) => {
         const title = card.querySelector(".anim-title");
         const desc = card.querySelector(".anim-desc");
         const number = card.querySelector(".feature-number");
         const line = card.querySelector(".feature-line");
 
-        const tlCard = gsap.timeline({
-          scrollTrigger: {
-            trigger: card,
-            containerAnimation: tween,
-            start: "left 15%", 
+        // The first visible feature (01) is triggered by the vertical scroll of the section so it appears 
+        // as soon as 40% of the section is visible (top 60%). Other element entrances are triggered horizontally.
+        const isFirstVisible = number.innerText.trim() === "01";
+
+        const scrollTriggerConfig = isFirstVisible ? {
+            trigger: componentEl,
+            start: "top 60%", // Triggers when 40% of the section is visible
             end: "center center",
             toggleActions: "play none none reverse",
-          }
+          } : {
+            trigger: card,
+            containerAnimation: tween,
+            start: "right 20%",  // trigger when card's right edge emerges from the left
+            end: "center center",
+            toggleActions: "play none none reverse",
+          };
+
+        const tlCard = gsap.timeline({
+          scrollTrigger: scrollTriggerConfig
         });
 
         tlCard.fromTo(line, 
@@ -189,17 +199,17 @@ onMounted(() => {
             { scaleY: 1, duration: 0.5, ease: "power2.out" }
           )
           .fromTo(number, 
-            { opacity: 0, x: 20, y: -20 }, 
+            { opacity: 0, x: -30, y: -20 }, 
             { opacity: 1, x: 0, y: 0, duration: 0.6, ease: "power2.out" }, 
             "-=0.4"
           )
           .fromTo(title, 
-            { x: 30, opacity: 0 }, 
+            { x: -40, opacity: 0 }, 
             { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 
             "-=0.5"
           )
           .fromTo(desc, 
-            { x: 20, opacity: 0 }, 
+            { x: -30, opacity: 0 }, 
             { x: 0, opacity: 1, duration: 0.5, ease: "power2.out" }, 
             "-=0.4"
           );
@@ -214,7 +224,7 @@ onMounted(() => {
           scrollTrigger: {
             trigger: ctaEl,
             containerAnimation: tween,
-            start: "left 0%", 
+            start: "right 40%", // trigger as CTA starts emerging from the left
             end: "center center",
             toggleActions: "play none none reverse",
           }
