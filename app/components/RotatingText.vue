@@ -64,8 +64,8 @@ const createScene = () => {
   renderer = new THREE.WebGLRenderer({alpha: true, antialias: true})
   renderer.setSize(props.width, props.height)
   renderer.setPixelRatio(window.devicePixelRatio)
-  renderer.outputEncoding = THREE.sRGBEncoding
-  renderer.physicallyCorrectLights = true
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.useLegacyLights = false
   container.value.appendChild(renderer.domElement)
 
   const ttfLoader = new TTFLoader()

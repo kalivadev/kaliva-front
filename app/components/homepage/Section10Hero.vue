@@ -72,7 +72,7 @@ import { ArrowDown } from 'lucide-vue-next';
 import BackgroundPattern from '~/components/homepage/BackgroundPattern.vue';
 import NotableBadge from '~/components/NotableBadge.vue';
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 // --- HELPER UTILS ---
 const splitText = (text: string) => {

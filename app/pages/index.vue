@@ -28,7 +28,9 @@ import { useRouter, useState } from '#imports'
 import ScrollIndicator from '~/components/common/ScrollIndicator.vue';
 
 
-gsap.registerPlugin(ScrollTrigger)
+if (process.client) {
+  gsap.registerPlugin(ScrollTrigger)
+}
 
 const menuItems = [
   { label: 'notre ADN', ariaLabel: 'notre ADN', link: '#about' },

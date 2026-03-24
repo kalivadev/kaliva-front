@@ -7,7 +7,7 @@ import { ArrowRight } from 'lucide-vue-next';
 import GsapButton from '~/components/common/GsapButton.vue';
 import CyberBlade from '~/components/buttons/CyberBlade.vue';
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 // --- CONSTANTS & CONFIG ---
 const BACKGROUND_COLOR = 0xffffff; // White background

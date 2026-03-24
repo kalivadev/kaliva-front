@@ -142,7 +142,7 @@ import Logo from '~/components/icons/Logo.vue'
 import GsapButton from "~/components/common/GsapButton.vue"
 import HeroDescription from '~/components/icons/HeroDescription.vue'
 import EyeLock from '~/components/icons/EyeLock.vue'
-import RotatingText from "~/components/RotatingText.vue"
+import RotatingText from "~/components/RotatingText.client.vue"
 import FadeContent from "~/components/FadeContent/FadeContent.vue"
 import {
   Carousel,

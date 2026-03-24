@@ -21,7 +21,7 @@
 import { ref, onMounted } from "vue";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import RotatingText from "~/components/RotatingText.vue";
+import RotatingText from "~/components/RotatingText.client.vue";
 
 if (process.client) {
   gsap.registerPlugin(ScrollTrigger);

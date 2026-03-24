@@ -37,7 +37,8 @@ if (process.client) {
 
 const {toggleTransitionComplete} = useTransitionComposable();
 
-onBeforeMount(() => {
+onMounted(() => {
+  if (!process.client) return;
   const lenis = new Lenis({lerp: 0.2, allowNestedScroll: true});
   lenis.on('scroll', ScrollTrigger.update);
 

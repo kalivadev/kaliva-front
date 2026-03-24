@@ -136,6 +136,7 @@ interface _GlobalComponents {
   PixelTransition: typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']
   PropertyCarousel: typeof import("../../app/components/PropertyCarousel.vue")['default']
   PropertyDetailsDialog: typeof import("../../app/components/PropertyDetailsDialog.vue")['default']
+  RotatingText: typeof import("../../app/components/RotatingText.client.vue")['default']
   RotatingText: typeof import("../../app/components/RotatingText.vue")['default']
   ScrollReveal: typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']
   ScrollStack: typeof import("../../app/components/ScrollStack/ScrollStack.vue")['default']
@@ -356,6 +357,7 @@ interface _GlobalComponents {
   LazyPixelTransition: LazyComponent<typeof import("../../app/components/PixelTransition/PixelTransition.vue")['default']>
   LazyPropertyCarousel: LazyComponent<typeof import("../../app/components/PropertyCarousel.vue")['default']>
   LazyPropertyDetailsDialog: LazyComponent<typeof import("../../app/components/PropertyDetailsDialog.vue")['default']>
+  LazyRotatingText: LazyComponent<typeof import("../../app/components/RotatingText.client.vue")['default']>
   LazyRotatingText: LazyComponent<typeof import("../../app/components/RotatingText.vue")['default']>
   LazyScrollReveal: LazyComponent<typeof import("../../app/components/ScrollReveal/ScrollReveal.vue")['default']>
   LazyScrollStack: LazyComponent<typeof import("../../app/components/ScrollStack/ScrollStack.vue")['default']>

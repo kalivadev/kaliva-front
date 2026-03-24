@@ -14,7 +14,7 @@ import StatsSection from './counter/StatsSection.vue';
 import BackgroundPattern from '~/components/homepage/BackgroundPattern.vue';
 
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 const isLoaded = ref(false);
 const container = ref<HTMLElement | null>(null);

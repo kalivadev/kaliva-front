@@ -69,7 +69,7 @@ import BlurText from '@/components/BlurText/BlurText.vue'
 import GsapButton from "~/components/common/GsapButton.vue";
 import CircularText from "~/components/CircularText/CircularText.vue";
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 const sectionRef = ref<HTMLElement | null>(null);
 

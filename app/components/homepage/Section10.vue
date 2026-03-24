@@ -59,7 +59,7 @@ import { ArrowDown } from 'lucide-vue-next';
 import NoiseOverlay from './NoiseOverlay.vue';
 import CustomCursor from './CustomCursor.vue';
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 // --- HELPER UTILS ---
 const splitText = (text: string) => {

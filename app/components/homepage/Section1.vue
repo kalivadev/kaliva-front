@@ -140,7 +140,7 @@ import CapsuleTokenButton from '../buttons/CapsuleTokenButton.vue';
 import LightRays from '../LightRays/LightRays.vue';
 import BackgroundPattern from './BackgroundPattern.vue';
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 const containerRef = ref<HTMLElement | null>(null);
 const introSectionRef = ref<HTMLElement | null>(null);

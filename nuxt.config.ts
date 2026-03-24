@@ -13,6 +13,7 @@ export default defineNuxtConfig({
         ]
     },
     nitro: {
+    debug: true,
     devProxy: {
       '/kaliva-api/': { target: 'http://kaliva.test/', changeOrigin: true },
     },

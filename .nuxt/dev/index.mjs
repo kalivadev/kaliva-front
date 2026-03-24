@@ -15,7 +15,7 @@ import { snakeCase } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/
 import { createHead as createHead$1, propsToString, renderSSRHead } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/unhead/dist/server.mjs';
 import { stringify, uneval } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/devalue/index.js';
 import { isVNode, isRef, toValue } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/vue/index.mjs';
-import { createHooks } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/hookable/dist/index.mjs';
+import { createDebugger, createHooks } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/hookable/dist/index.mjs';
 import { createFetch, Headers as Headers$1 } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/ofetch/dist/node.mjs';
 import { fetchNodeRequestHandler, callNodeRequestHandler } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/node-mock-http/dist/index.mjs';
 import { createStorage, prefixStorage } from 'file://C:/xampp/htdocs/kaliva-app-front/node_modules/unstorage/dist/index.mjs';
@@ -656,7 +656,7 @@ const _inlineRuntimeConfig = {
     }
   },
   "public": {
-    "apiBase": "https://app.kaliva.ch/api/v1",
+    "apiBase": "https://app.kaliva.ch",
     "vgsap": {
       "presets": [],
       "breakpoint": 768,
@@ -2156,9 +2156,18 @@ function onConsoleLog(callback) {
 	consola$1.wrapConsole();
 }
 
+function defineNitroPlugin(def) {
+  return def;
+}
+
+const _adBrYu9GVIa3IwMapMXyMfSmq9PJh2XKQb8H5SkV23w = defineNitroPlugin((nitro) => {
+  createDebugger(nitro.hooks, { tag: "nitro-runtime" });
+});
+
 const plugins = [
   __39nvzvLsUBP8KDgSKH2M4IUEUa0dZbkUQFPktYmR0Q,
-_yXcgs6XJfXWLbtdP7pDTTqCavagpRe3gu0BkLFRbB5s
+_yXcgs6XJfXWLbtdP7pDTTqCavagpRe3gu0BkLFRbB5s,
+_adBrYu9GVIa3IwMapMXyMfSmq9PJh2XKQb8H5SkV23w
 ];
 
 const assets = {};

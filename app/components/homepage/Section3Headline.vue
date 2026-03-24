@@ -69,7 +69,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import ScrollIndicator from '@/components/common/ScrollIndicator.vue';
 import UniverseBackground from '@/components/common/UniverseBackground.vue';
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 type AnimationType = 'slideUp' | 'slideDown' | 'reveal' | 'zoom' | 'blurIn';
 type ShapeType = 'circle' | 'line' | 'square' | 'cross' | 'none';

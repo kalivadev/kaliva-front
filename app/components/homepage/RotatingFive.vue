@@ -24,8 +24,8 @@ onMounted(() => {
   renderer = new THREE.WebGLRenderer({alpha: true, antialias: true})
   renderer.setSize(400, 400)
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
-  renderer.outputEncoding = THREE.sRGBEncoding
-  renderer.physicallyCorrectLights = true
+  renderer.outputColorSpace = THREE.SRGBColorSpace
+  renderer.useLegacyLights = false
   container.value.appendChild(renderer.domElement)
 
   // IntersectionObserver: pause Three.js render when not visible

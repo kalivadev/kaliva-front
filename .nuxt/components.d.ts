@@ -136,6 +136,7 @@ export const NotableBadge: typeof import("../app/components/NotableBadge.vue")['
 export const PixelTransition: typeof import("../app/components/PixelTransition/PixelTransition.vue")['default']
 export const PropertyCarousel: typeof import("../app/components/PropertyCarousel.vue")['default']
 export const PropertyDetailsDialog: typeof import("../app/components/PropertyDetailsDialog.vue")['default']
+export const RotatingText: typeof import("../app/components/RotatingText.client.vue")['default']
 export const RotatingText: typeof import("../app/components/RotatingText.vue")['default']
 export const ScrollReveal: typeof import("../app/components/ScrollReveal/ScrollReveal.vue")['default']
 export const ScrollStack: typeof import("../app/components/ScrollStack/ScrollStack.vue")['default']
@@ -356,6 +357,7 @@ export const LazyNotableBadge: LazyComponent<typeof import("../app/components/No
 export const LazyPixelTransition: LazyComponent<typeof import("../app/components/PixelTransition/PixelTransition.vue")['default']>
 export const LazyPropertyCarousel: LazyComponent<typeof import("../app/components/PropertyCarousel.vue")['default']>
 export const LazyPropertyDetailsDialog: LazyComponent<typeof import("../app/components/PropertyDetailsDialog.vue")['default']>
+export const LazyRotatingText: LazyComponent<typeof import("../app/components/RotatingText.client.vue")['default']>
 export const LazyRotatingText: LazyComponent<typeof import("../app/components/RotatingText.vue")['default']>
 export const LazyScrollReveal: LazyComponent<typeof import("../app/components/ScrollReveal/ScrollReveal.vue")['default']>
 export const LazyScrollStack: LazyComponent<typeof import("../app/components/ScrollStack/ScrollStack.vue")['default']>

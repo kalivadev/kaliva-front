@@ -81,7 +81,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Globe, Lock, Clock, Zap } from 'lucide-vue-next'
 import ProcessCard from './ProcessCard.vue'
 
-gsap.registerPlugin(ScrollTrigger)
+if (process.client) gsap.registerPlugin(ScrollTrigger)
 
 const steps = [
   {

@@ -62,7 +62,7 @@ import XIcon from "~/components/icons/XIcon.vue";
 import YoutubeIcon from "~/components/icons/YoutubeIcon.vue";
 import FooterText from "~/components/icons/FooterText.vue";
 
-gsap.registerPlugin(ScrollTrigger);
+if (process.client) gsap.registerPlugin(ScrollTrigger);
 
 const footerText = ref(null);
 let ctx: gsap.Context;
